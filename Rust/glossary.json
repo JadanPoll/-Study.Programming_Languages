@@ -1,0 +1,768 @@
+{
+  "schema": 1,
+  "domain": "Software.ProgrammingLanguages.Rust",
+  "terms": [
+    {
+      "id": "rust-rust",
+      "label": "Rust",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Recognition",
+      "aliases": [
+        "rustlang"
+      ],
+      "related_ids": [],
+      "description": "A systems programming language with ownership-based memory safety.\n\n```rust\nfn main() {\n    println!(\"hello, Rust\");\n}\n```"
+    },
+    {
+      "id": "rust-ownership",
+      "label": "ownership",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Ownership and borrowing",
+      "aliases": [
+        "owned value"
+      ],
+      "related_ids": [
+        "rust-move-semantics",
+        "rust-immutable-borrow",
+        "rust-mutable-borrow",
+        "rust-borrow-checker",
+        "rust-lifetime-parameter",
+        "rust-copy-trait"
+      ],
+      "description": "Assignment of a non-Copy value transfers ownership; the original binding can no longer be used.\n\n```rust\nlet a = String::from(\"hello\");\nlet b = a;\nprintln!(\"{b}\");\n// println!(\"{a}\"); // moved value\n```"
+    },
+    {
+      "id": "rust-move-semantics",
+      "label": "move semantics",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Ownership and borrowing",
+      "aliases": [
+        "move"
+      ],
+      "related_ids": [
+        "rust-ownership",
+        "rust-immutable-borrow",
+        "rust-mutable-borrow",
+        "rust-borrow-checker",
+        "rust-lifetime-parameter",
+        "rust-copy-trait"
+      ],
+      "description": "Passing an owned value consumes it unless the type implements Copy or ownership is returned.\n\n```rust\nfn consume(s: String) { println!(\"{s}\"); }\nlet s = String::from(\"hi\");\nconsume(s);\n// consume(s); // use after move\n```"
+    },
+    {
+      "id": "rust-immutable-borrow",
+      "label": "immutable borrow",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Ownership and borrowing",
+      "aliases": [
+        "shared reference",
+        "&T"
+      ],
+      "related_ids": [
+        "rust-ownership",
+        "rust-move-semantics",
+        "rust-mutable-borrow",
+        "rust-borrow-checker",
+        "rust-lifetime-parameter",
+        "rust-copy-trait"
+      ],
+      "description": "A shared reference borrows a value without transferring ownership.\n\n```rust\nfn len(s: &str) -> usize { s.len() }\nlet s = String::from(\"abc\");\nassert_eq!(len(&s), 3);\n```"
+    },
+    {
+      "id": "rust-mutable-borrow",
+      "label": "mutable borrow",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Ownership and borrowing",
+      "aliases": [
+        "exclusive reference",
+        "&mut"
+      ],
+      "related_ids": [
+        "rust-ownership",
+        "rust-move-semantics",
+        "rust-immutable-borrow",
+        "rust-borrow-checker",
+        "rust-lifetime-parameter",
+        "rust-copy-trait"
+      ],
+      "description": "A mutable reference permits mutation and excludes conflicting borrows during its live range.\n\n```rust\nfn bump(x: &mut i32) { *x += 1; }\nlet mut n = 0;\nbump(&mut n);\nassert_eq!(n, 1);\n```"
+    },
+    {
+      "id": "rust-borrow-checker",
+      "label": "borrow checker",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Ownership and borrowing",
+      "aliases": [
+        "borrowing"
+      ],
+      "related_ids": [
+        "rust-ownership",
+        "rust-move-semantics",
+        "rust-immutable-borrow",
+        "rust-mutable-borrow",
+        "rust-lifetime-parameter",
+        "rust-copy-trait"
+      ],
+      "description": "The compiler checks reference validity and aliasing. Non-lexical lifetimes can end a borrow at its last use.\n\n```rust\nlet mut s = String::from(\"abc\");\nlet r = &s;\nprintln!(\"{r}\");\ns.push('d'); // r no longer used\n```"
+    },
+    {
+      "id": "rust-lifetime-parameter",
+      "label": "lifetime parameter",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Ownership and borrowing",
+      "aliases": [
+        "lifetime",
+        "'a"
+      ],
+      "related_ids": [
+        "rust-ownership",
+        "rust-move-semantics",
+        "rust-immutable-borrow",
+        "rust-mutable-borrow",
+        "rust-borrow-checker",
+        "rust-copy-trait"
+      ],
+      "description": "A lifetime parameter relates reference validity; it does not extend the lifetime of an object.\n\n```rust\nfn first<'a>(x: &'a str, _: &str) -> &'a str {\n    x\n}\n```"
+    },
+    {
+      "id": "rust-copy-trait",
+      "label": "Copy trait",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Ownership and borrowing",
+      "aliases": [
+        "Copy"
+      ],
+      "related_ids": [
+        "rust-ownership",
+        "rust-move-semantics",
+        "rust-immutable-borrow",
+        "rust-mutable-borrow",
+        "rust-borrow-checker",
+        "rust-lifetime-parameter"
+      ],
+      "description": "Copy values are implicitly duplicated on assignment instead of moved.\n\n```rust\nlet x: i32 = 7;\nlet y = x;\nassert_eq!(x, y);\n```"
+    },
+    {
+      "id": "rust-clone-trait",
+      "label": "Clone trait",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Ownership and borrowing",
+      "aliases": [
+        "Clone"
+      ],
+      "related_ids": [
+        "rust-ownership",
+        "rust-move-semantics",
+        "rust-immutable-borrow",
+        "rust-mutable-borrow",
+        "rust-borrow-checker",
+        "rust-lifetime-parameter"
+      ],
+      "description": "Clone explicitly produces another value; its cost and semantics depend on the implementation.\n\n```rust\nlet a = String::from(\"abc\");\nlet b = a.clone();\nassert_eq!(a, b);\n```"
+    },
+    {
+      "id": "rust-drop-trait",
+      "label": "Drop trait",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [
+        "RAII",
+        "destructor"
+      ],
+      "related_ids": [
+        "rust-box",
+        "rust-rc",
+        "rust-arc",
+        "rust-refcell",
+        "rust-mutex"
+      ],
+      "description": "Drop runs when a value is destroyed, making resource cleanup scope-driven.\n\n```rust\nstruct Guard;\nimpl Drop for Guard {\n    fn drop(&mut self) { println!(\"released\"); }\n}\nlet _g = Guard;\n```"
+    },
+    {
+      "id": "rust-box",
+      "label": "Box",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [
+        "Box<T>"
+      ],
+      "related_ids": [
+        "rust-drop-trait",
+        "rust-rc",
+        "rust-arc",
+        "rust-refcell",
+        "rust-mutex"
+      ],
+      "description": "Box owns a heap allocation, allowing recursive types with finite-sized representation.\n\n```rust\nenum List {\n    Cons(i32, Box<List>),\n    Nil,\n}\nlet xs = List::Cons(1, Box::new(List::Nil));\n```"
+    },
+    {
+      "id": "rust-rc",
+      "label": "Rc",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [
+        "Rc<T>",
+        "reference counting"
+      ],
+      "related_ids": [
+        "rust-drop-trait",
+        "rust-box",
+        "rust-arc",
+        "rust-refcell",
+        "rust-mutex"
+      ],
+      "description": "Rc shares ownership within one thread; cloning increments the strong reference count.\n\n```rust\nuse std::rc::Rc;\nlet a = Rc::new(String::from(\"shared\"));\nlet b = Rc::clone(&a);\nassert_eq!(Rc::strong_count(&b), 2);\n```"
+    },
+    {
+      "id": "rust-arc",
+      "label": "Arc",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [
+        "Arc<T>",
+        "atomic reference counting"
+      ],
+      "related_ids": [
+        "rust-drop-trait",
+        "rust-box",
+        "rust-rc",
+        "rust-refcell",
+        "rust-mutex"
+      ],
+      "description": "Arc shares ownership across threads when the contained type permits it; it does not itself make mutation safe.\n\n```rust\nuse std::sync::Arc;\nlet a = Arc::new(42);\nlet b = Arc::clone(&a);\nlet t = std::thread::spawn(move || *b);\nassert_eq!(t.join().unwrap(), 42);\n```"
+    },
+    {
+      "id": "rust-refcell",
+      "label": "RefCell",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [
+        "interior mutability"
+      ],
+      "related_ids": [
+        "rust-drop-trait",
+        "rust-box",
+        "rust-rc",
+        "rust-arc",
+        "rust-mutex"
+      ],
+      "description": "RefCell checks borrow rules at runtime instead of compile time; conflicting borrows panic.\n\n```rust\nuse std::cell::RefCell;\nlet x = RefCell::new(1);\n*x.borrow_mut() += 1;\nassert_eq!(*x.borrow(), 2);\n```"
+    },
+    {
+      "id": "rust-mutex",
+      "label": "Mutex",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [
+        "Mutex<T>"
+      ],
+      "related_ids": [
+        "rust-drop-trait",
+        "rust-box",
+        "rust-rc",
+        "rust-arc",
+        "rust-refcell"
+      ],
+      "description": "Mutex guards exclusive access to shared state across threads; the guard releases the lock on drop.\n\n```rust\nuse std::sync::Mutex;\nlet x = Mutex::new(0);\n{ let mut g = x.lock().unwrap(); *g += 1; }\nassert_eq!(*x.lock().unwrap(), 1);\n```"
+    },
+    {
+      "id": "rust-slice",
+      "label": "slice",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Data representation",
+      "aliases": [
+        "borrowed slice",
+        "&[T]"
+      ],
+      "related_ids": [
+        "rust-string-and-str",
+        "rust-vec",
+        "rust-struct",
+        "rust-enum",
+        "rust-pattern-matching"
+      ],
+      "description": "A slice is a borrowed view of contiguous elements, not an owning collection.\n\n```rust\nfn sum(xs: &[i32]) -> i32 { xs.iter().sum() }\nlet xs = [1, 2, 3];\nassert_eq!(sum(&xs[1..]), 5);\n```"
+    },
+    {
+      "id": "rust-string-and-str",
+      "label": "String and str",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Data representation",
+      "aliases": [
+        "String",
+        "str",
+        "&str"
+      ],
+      "related_ids": [
+        "rust-slice",
+        "rust-vec",
+        "rust-struct",
+        "rust-enum",
+        "rust-pattern-matching"
+      ],
+      "description": "String owns UTF-8 data; &str borrows a UTF-8 string slice. Byte length need not equal character count.\n\n```rust\nlet s = String::from(\"é\");\nlet view: &str = &s;\nassert_eq!(view.len(), 2);\nassert_eq!(view.chars().count(), 1);\n```"
+    },
+    {
+      "id": "rust-vec",
+      "label": "Vec",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Data representation",
+      "aliases": [
+        "Vec<T>",
+        "vector"
+      ],
+      "related_ids": [
+        "rust-slice",
+        "rust-string-and-str",
+        "rust-struct",
+        "rust-enum",
+        "rust-pattern-matching"
+      ],
+      "description": "Vec owns a growable contiguous buffer; growth may invalidate addresses, which borrowing rules protect.\n\n```rust\nlet mut xs = vec![1, 2];\nxs.push(3);\nassert_eq!(xs.as_slice(), &[1, 2, 3]);\n```"
+    },
+    {
+      "id": "rust-struct",
+      "label": "struct",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Data representation",
+      "aliases": [
+        "struct definition"
+      ],
+      "related_ids": [
+        "rust-slice",
+        "rust-string-and-str",
+        "rust-vec",
+        "rust-enum",
+        "rust-pattern-matching"
+      ],
+      "description": "A named product type groups fields; methods are defined in an impl block.\n\n```rust\nstruct Point { x: i32, y: i32 }\nimpl Point {\n    fn sum(&self) -> i32 { self.x + self.y }\n}\nassert_eq!(Point { x: 1, y: 2 }.sum(), 3);\n```"
+    },
+    {
+      "id": "rust-enum",
+      "label": "enum",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Data representation",
+      "aliases": [
+        "sum type",
+        "tagged union"
+      ],
+      "related_ids": [
+        "rust-slice",
+        "rust-string-and-str",
+        "rust-vec",
+        "rust-struct",
+        "rust-pattern-matching"
+      ],
+      "description": "An enum expresses alternatives with variant-specific data.\n\n```rust\nenum Message { Quit, Text(String) }\nlet m = Message::Text(\"hi\".into());\nmatch m {\n    Message::Quit => (),\n    Message::Text(s) => println!(\"{s}\"),\n}\n```"
+    },
+    {
+      "id": "rust-option",
+      "label": "Option",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Error handling",
+      "aliases": [
+        "Option<T>",
+        "Some",
+        "None"
+      ],
+      "related_ids": [
+        "rust-result",
+        "rust-question-mark-operator"
+      ],
+      "description": "Represent absence explicitly rather than using a null reference.\n\n```rust\nlet x: Option<i32> = Some(3);\nassert_eq!(x.map(|n| n * 2), Some(6));\nassert_eq!(None::<i32>.unwrap_or(0), 0);\n```"
+    },
+    {
+      "id": "rust-result",
+      "label": "Result",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Error handling",
+      "aliases": [
+        "Result<T,E>",
+        "Ok",
+        "Err"
+      ],
+      "related_ids": [
+        "rust-option",
+        "rust-question-mark-operator"
+      ],
+      "description": "Represent success and failure as values.\n\n```rust\nfn parse(s: &str) -> Result<i32, std::num::ParseIntError> {\n    s.parse::<i32>()\n}\nassert!(parse(\"oops\").is_err());\n```"
+    },
+    {
+      "id": "rust-question-mark-operator",
+      "label": "question mark operator",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Error handling",
+      "aliases": [
+        "? operator",
+        "error propagation"
+      ],
+      "related_ids": [
+        "rust-option",
+        "rust-result"
+      ],
+      "description": "The ? operator returns early on a residual such as Err, converting the error when needed.\n\n```rust\nfn twice(s: &str) -> Result<i32, std::num::ParseIntError> {\n    let n: i32 = s.parse()?;\n    Ok(n * 2)\n}\n```"
+    },
+    {
+      "id": "rust-pattern-matching",
+      "label": "pattern matching",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Data representation",
+      "aliases": [
+        "match",
+        "if let",
+        "let else"
+      ],
+      "related_ids": [
+        "rust-slice",
+        "rust-string-and-str",
+        "rust-vec",
+        "rust-struct",
+        "rust-enum"
+      ],
+      "description": "Patterns destructure values and can express exhaustive branching.\n\n```rust\nlet x = Some(7);\nif let Some(n) = x { println!(\"{n}\"); }\nmatch x { Some(n) => println!(\"{n}\"), None => () }\n```"
+    },
+    {
+      "id": "rust-trait",
+      "label": "trait",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [
+        "trait definition"
+      ],
+      "related_ids": [
+        "rust-trait-bound",
+        "rust-trait-object",
+        "rust-associated-type",
+        "rust-iterator",
+        "rust-closure",
+        "rust-macro-rules"
+      ],
+      "description": "A trait specifies behavior that different types can implement.\n\n```rust\ntrait Area { fn area(&self) -> u32; }\nstruct Square(u32);\nimpl Area for Square {\n    fn area(&self) -> u32 { self.0 * self.0 }\n}\n```"
+    },
+    {
+      "id": "rust-trait-bound",
+      "label": "trait bound",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [
+        "generic bound",
+        "where clause"
+      ],
+      "related_ids": [
+        "rust-trait",
+        "rust-trait-object",
+        "rust-associated-type",
+        "rust-iterator",
+        "rust-closure",
+        "rust-macro-rules"
+      ],
+      "description": "Constrain a generic type to operations guaranteed by traits.\n\n```rust\nfn twice<T>(x: T) -> T\nwhere T: Copy + std::ops::Add<Output = T> {\n    x + x\n}\n```"
+    },
+    {
+      "id": "rust-trait-object",
+      "label": "trait object",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [
+        "dyn Trait",
+        "dynamic dispatch"
+      ],
+      "related_ids": [
+        "rust-trait",
+        "rust-trait-bound",
+        "rust-associated-type",
+        "rust-iterator",
+        "rust-closure",
+        "rust-macro-rules"
+      ],
+      "description": "A reference or owning pointer to dyn Trait permits runtime dispatch to different concrete types.\n\n```rust\nfn show(x: &dyn std::fmt::Display) {\n    println!(\"{x}\");\n}\nshow(&42);\nshow(&\"hello\");\n```"
+    },
+    {
+      "id": "rust-associated-type",
+      "label": "associated type",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [
+        "associated types"
+      ],
+      "related_ids": [
+        "rust-trait",
+        "rust-trait-bound",
+        "rust-trait-object",
+        "rust-iterator",
+        "rust-closure",
+        "rust-macro-rules"
+      ],
+      "description": "A trait implementation selects a type associated with the implementation.\n\n```rust\ntrait Source {\n    type Item;\n    fn get(&self) -> Self::Item;\n}\nimpl Source for i32 {\n    type Item = i32;\n    fn get(&self) -> i32 { *self }\n}\n```"
+    },
+    {
+      "id": "rust-iterator",
+      "label": "iterator",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [
+        "Iterator",
+        "iter",
+        "into_iter"
+      ],
+      "related_ids": [
+        "rust-trait",
+        "rust-trait-bound",
+        "rust-trait-object",
+        "rust-associated-type",
+        "rust-closure",
+        "rust-macro-rules"
+      ],
+      "description": "Iterator adapters describe lazy transformations; a consumer drives iteration.\n\n```rust\nlet xs = vec![1, 2, 3, 4];\nlet ys: Vec<_> = xs.iter().filter(|&&x| x % 2 == 0)\n    .map(|&x| x * 10).collect();\nassert_eq!(ys, vec![20, 40]);\n```"
+    },
+    {
+      "id": "rust-closure",
+      "label": "closure",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [
+        "Fn",
+        "FnMut",
+        "FnOnce"
+      ],
+      "related_ids": [
+        "rust-trait",
+        "rust-trait-bound",
+        "rust-trait-object",
+        "rust-associated-type",
+        "rust-iterator",
+        "rust-macro-rules"
+      ],
+      "description": "Closures capture environment variables by borrow or move; the capture affects callable traits.\n\n```rust\nlet mut n = 0;\nlet mut bump = || { n += 1; };\nbump();\nassert_eq!(n, 1);\n```"
+    },
+    {
+      "id": "rust-async-await",
+      "label": "async await",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [
+        "async",
+        "await",
+        "Future"
+      ],
+      "related_ids": [
+        "rust-send-and-sync",
+        "rust-thread-spawn",
+        "rust-channel"
+      ],
+      "description": "Calling an async function constructs a future; an executor polls it to make progress.\n\n```rust\nasync fn fetch_value() -> u32 { 42 }\nasync fn doubled() -> u32 {\n    fetch_value().await * 2\n}\n// Execute with an async runtime.\n```"
+    },
+    {
+      "id": "rust-send-and-sync",
+      "label": "Send and Sync",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [
+        "Send",
+        "Sync"
+      ],
+      "related_ids": [
+        "rust-async-await",
+        "rust-thread-spawn",
+        "rust-channel"
+      ],
+      "description": "Send permits ownership transfer across threads; Sync permits shared references across threads.\n\n```rust\nfn assert_send_sync<T: Send + Sync>() {}\nassert_send_sync::<std::sync::Arc<u32>>();\n// assert_send_sync::<std::rc::Rc<u32>>(); // rejected\n```"
+    },
+    {
+      "id": "rust-thread-spawn",
+      "label": "thread spawn",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [
+        "std::thread::spawn"
+      ],
+      "related_ids": [
+        "rust-async-await",
+        "rust-send-and-sync",
+        "rust-channel"
+      ],
+      "description": "A spawned thread takes an owned closure; join waits for its result.\n\n```rust\nlet text = String::from(\"hello\");\nlet handle = std::thread::spawn(move || text.len());\nassert_eq!(handle.join().unwrap(), 5);\n```"
+    },
+    {
+      "id": "rust-channel",
+      "label": "channel",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [
+        "mpsc",
+        "message passing"
+      ],
+      "related_ids": [
+        "rust-async-await",
+        "rust-send-and-sync",
+        "rust-thread-spawn"
+      ],
+      "description": "Transfer values between threads through a channel instead of sharing mutable data.\n\n```rust\nlet (tx, rx) = std::sync::mpsc::channel();\nstd::thread::spawn(move || tx.send(7).unwrap());\nassert_eq!(rx.recv().unwrap(), 7);\n```"
+    },
+    {
+      "id": "rust-unsafe-rust",
+      "label": "unsafe Rust",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [
+        "unsafe",
+        "raw pointer"
+      ],
+      "related_ids": [
+        "rust-no-std",
+        "rust-ffi"
+      ],
+      "description": "Unsafe operations require the programmer to uphold invariants the compiler cannot verify.\n\n```rust\nlet x = 42;\nlet p = &x as *const i32;\n// SAFETY: p points to a live, aligned i32.\nassert_eq!(unsafe { *p }, 42);\n```"
+    },
+    {
+      "id": "rust-no-std",
+      "label": "no_std",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [
+        "#![no_std]"
+      ],
+      "related_ids": [
+        "rust-unsafe-rust",
+        "rust-ffi"
+      ],
+      "description": "A no_std crate uses core rather than the standard library; a binary needs target-specific startup and panic support.\n\n```rust\n#![no_std]\npub fn checksum(bytes: &[u8]) -> u8 {\n    bytes.iter().fold(0, |a, &b| a.wrapping_add(b))\n}\n```"
+    },
+    {
+      "id": "rust-ffi",
+      "label": "FFI",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [
+        "foreign function interface",
+        "extern C"
+      ],
+      "related_ids": [
+        "rust-unsafe-rust",
+        "rust-no-std"
+      ],
+      "description": "An extern C function uses a C-compatible calling convention; cross-language types and ownership require care.\n\n```rust\npub extern \"C\" fn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n```"
+    },
+    {
+      "id": "rust-cargo",
+      "label": "Cargo",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Tooling",
+      "aliases": [
+        "cargo build",
+        "Cargo.toml"
+      ],
+      "related_ids": [
+        "rust-rustc",
+        "rust-unit-test"
+      ],
+      "description": "Cargo manages packages, builds, dependencies and tests.\n\n```sh\ncargo new hello\ncd hello\ncargo run\ncargo test\n```"
+    },
+    {
+      "id": "rust-rustc",
+      "label": "rustc",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Tooling",
+      "aliases": [
+        "Rust compiler"
+      ],
+      "related_ids": [
+        "rust-cargo",
+        "rust-unit-test"
+      ],
+      "description": "rustc compiles Rust; emitting assembly or MIR exposes intermediate artifacts.\n\n```sh\nrustc --emit=asm main.rs\nrustc --emit=mir main.rs\n```"
+    },
+    {
+      "id": "rust-unit-test",
+      "label": "unit test",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Tooling",
+      "aliases": [
+        "#[test]",
+        "cargo test"
+      ],
+      "related_ids": [
+        "rust-cargo",
+        "rust-rustc"
+      ],
+      "description": "A test function can assert behavior; cfg(test) includes test-only modules.\n\n```rust\n#[cfg(test)]\nmod tests {\n    #[test]\n    fn addition() { assert_eq!(2 + 2, 4); }\n}\n```"
+    },
+    {
+      "id": "rust-macro-rules",
+      "label": "macro_rules",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [
+        "macro_rules!",
+        "declarative macro"
+      ],
+      "related_ids": [
+        "rust-trait",
+        "rust-trait-bound",
+        "rust-trait-object",
+        "rust-associated-type",
+        "rust-iterator",
+        "rust-closure"
+      ],
+      "description": "A declarative macro expands matched token patterns into syntax.\n\n```rust\nmacro_rules! twice {\n    ($x:expr) => {{ let v = $x; v + v }};\n}\nassert_eq!(twice!(3), 6);\n```"
+    }
+  ],
+  "sources": [
+    {
+      "name": "The Rust Programming Language",
+      "url": "https://doc.rust-lang.org/book/",
+      "coverage": "Ownership and borrowing section verified; language mechanisms and original recall examples curated from standard Rust semantics. Not a complete book survey."
+    },
+    {
+      "name": "Rustonomicon — lifetimes",
+      "url": "https://doc.rust-lang.org/nomicon/lifetimes.html",
+      "coverage": "Lifetime reference; advanced unsafe material not exhaustively surveyed."
+    },
+    {
+      "name": "Rust project",
+      "url": "https://github.com/rust-lang/rust",
+      "coverage": "Existing Research.md reference; implementation exploration remains future work."
+    }
+  ]
+}
