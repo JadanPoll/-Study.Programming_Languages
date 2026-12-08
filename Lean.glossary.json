@@ -1,0 +1,2057 @@
+{
+  "schema": 1,
+  "domain": "Software.ProgrammingLanguages.Lean",
+  "terms": [
+    {
+      "id": "lean-lean",
+      "label": "Lean",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Recognition",
+      "aliases": [
+        "Lean 4",
+        "Lean theorem prover"
+      ],
+      "related_ids": []
+    },
+    {
+      "id": "lean-def",
+      "label": "def",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Functions and types",
+      "aliases": [
+        "definition"
+      ],
+      "related_ids": [
+        "lean-function-abstraction",
+        "lean-dependent-function-type",
+        "lean-implicit-argument",
+        "lean-universe",
+        "lean-typeclass"
+      ],
+      "description": "Introduces a named definition."
+    },
+    {
+      "id": "lean-function-abstraction",
+      "label": "function abstraction",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Functions and types",
+      "aliases": [
+        "fun",
+        "lambda"
+      ],
+      "related_ids": [
+        "lean-def",
+        "lean-dependent-function-type",
+        "lean-implicit-argument",
+        "lean-universe",
+        "lean-typeclass"
+      ]
+    },
+    {
+      "id": "lean-dependent-function-type",
+      "label": "dependent function type",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Functions and types",
+      "aliases": [
+        "Pi type",
+        "∀",
+        "dependent type"
+      ],
+      "related_ids": [
+        "lean-def",
+        "lean-function-abstraction",
+        "lean-implicit-argument",
+        "lean-universe",
+        "lean-typeclass"
+      ],
+      "description": "The result type can depend on the input; universal propositions are dependent functions into Prop.\n\n```lean\ndef idDep : (α : Type) → α → α :=\n  fun _ x => x\n#check idDep Nat 3\n```"
+    },
+    {
+      "id": "lean-implicit-argument",
+      "label": "implicit argument",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Functions and types",
+      "aliases": [
+        "implicit parameter"
+      ],
+      "related_ids": [
+        "lean-def",
+        "lean-function-abstraction",
+        "lean-dependent-function-type",
+        "lean-universe",
+        "lean-typeclass"
+      ],
+      "description": "Curly braces let elaboration infer arguments from surrounding types.\n\n```lean\ndef myId {α : Type} (x : α) : α := x\n#check myId 3\n#check @myId Nat 3\n```"
+    },
+    {
+      "id": "lean-universe",
+      "label": "universe",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Functions and types",
+      "aliases": [
+        "Type u",
+        "universe polymorphism"
+      ],
+      "related_ids": [
+        "lean-def",
+        "lean-function-abstraction",
+        "lean-dependent-function-type",
+        "lean-implicit-argument",
+        "lean-typeclass"
+      ],
+      "description": "Types are stratified by universe level; this prevents a type from containing itself."
+    },
+    {
+      "id": "lean-inductive-type",
+      "label": "inductive type",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Data and recursion",
+      "aliases": [
+        "inductive",
+        "constructor"
+      ],
+      "related_ids": [
+        "lean-structure",
+        "lean-pattern-matching",
+        "lean-structural-recursion",
+        "lean-deriving"
+      ],
+      "description": "Define a type by constructors; recursive occurrences enable structural recursion and induction.\n\n```lean\ninductive Tree where\n  | leaf : Nat → Tree\n  | node : Tree → Tree → Tree\n#check Tree.node\n```"
+    },
+    {
+      "id": "lean-structure",
+      "label": "structure",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Data and recursion",
+      "aliases": [
+        "structure definition"
+      ],
+      "related_ids": [
+        "lean-inductive-type",
+        "lean-pattern-matching",
+        "lean-structural-recursion",
+        "lean-deriving"
+      ]
+    },
+    {
+      "id": "lean-pattern-matching",
+      "label": "pattern matching",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Data and recursion",
+      "aliases": [
+        "match"
+      ],
+      "related_ids": [
+        "lean-inductive-type",
+        "lean-structure",
+        "lean-structural-recursion",
+        "lean-deriving"
+      ]
+    },
+    {
+      "id": "lean-structural-recursion",
+      "label": "structural recursion",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Data and recursion",
+      "aliases": [
+        "recursive definition",
+        "termination"
+      ],
+      "related_ids": [
+        "lean-inductive-type",
+        "lean-structure",
+        "lean-pattern-matching",
+        "lean-deriving",
+        "lean-well-founded-recursion",
+        "lean-termination-checking",
+        "lean-termination-by",
+        "lean-decreasing-by"
+      ],
+      "description": "Lean accepts recursive calls on structurally smaller inputs, ensuring termination for ordinary logical definitions.\n\n```lean\ndef myLen : List Nat → Nat\n  | [] => 0\n  | _ :: xs => 1 + myLen xs\n#eval myLen [1, 2, 3]\n```"
+    },
+    {
+      "id": "lean-typeclass",
+      "label": "typeclass",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Functions and types",
+      "aliases": [
+        "class",
+        "instance"
+      ],
+      "related_ids": [
+        "lean-def",
+        "lean-function-abstraction",
+        "lean-dependent-function-type",
+        "lean-implicit-argument",
+        "lean-universe"
+      ],
+      "description": "A class describes operations; instance synthesis resolves implementations from types.\n\n```lean\nclass DefaultValue (α : Type) where\n  value : α\ninstance : DefaultValue Nat where\n  value := 0\n#eval (DefaultValue.value : Nat)\n```"
+    },
+    {
+      "id": "lean-deriving",
+      "label": "deriving",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Data and recursion",
+      "aliases": [
+        "deriving Repr",
+        "DecidableEq"
+      ],
+      "related_ids": [
+        "lean-inductive-type",
+        "lean-structure",
+        "lean-pattern-matching",
+        "lean-structural-recursion"
+      ]
+    },
+    {
+      "id": "lean-proposition",
+      "label": "proposition",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Proof foundations",
+      "aliases": [
+        "Prop"
+      ],
+      "related_ids": [
+        "lean-theorem",
+        "lean-proof-term",
+        "lean-tactic-mode",
+        "lean-existential-witness",
+        "lean-contradiction"
+      ],
+      "description": "A type in Prop; a proof inhabits it."
+    },
+    {
+      "id": "lean-theorem",
+      "label": "theorem",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Proof foundations",
+      "aliases": [
+        "example",
+        "lemma"
+      ],
+      "related_ids": [
+        "lean-proposition",
+        "lean-proof-term",
+        "lean-tactic-mode",
+        "lean-existential-witness",
+        "lean-contradiction"
+      ],
+      "description": "Declares a proposition together with its proof."
+    },
+    {
+      "id": "lean-proof-term",
+      "label": "proof term",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Proof foundations",
+      "aliases": [
+        "Curry-Howard correspondence"
+      ],
+      "related_ids": [
+        "lean-proposition",
+        "lean-theorem",
+        "lean-tactic-mode",
+        "lean-existential-witness",
+        "lean-contradiction"
+      ],
+      "description": "A proof is a term checked by the kernel, whether written directly or generated by tactics.\n\n```lean\nexample (p q : Prop) (hp : p) (hq : q) : p ∧ q :=\n  And.intro hp hq\n```"
+    },
+    {
+      "id": "lean-tactic-mode",
+      "label": "tactic mode",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Proof foundations",
+      "aliases": [
+        "by",
+        "goal state"
+      ],
+      "related_ids": [
+        "lean-proposition",
+        "lean-theorem",
+        "lean-proof-term",
+        "lean-existential-witness",
+        "lean-contradiction"
+      ],
+      "description": "A by block runs tactics that construct a proof term and transform goals.\n\n```lean\nexample (p : Prop) : p → p := by\n  intro hp\n  exact hp\n```"
+    },
+    {
+      "id": "lean-rfl",
+      "label": "rfl",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Equality",
+      "aliases": [
+        "reflexivity",
+        "definitional equality"
+      ],
+      "related_ids": [
+        "lean-rw",
+        "lean-simp",
+        "lean-calc"
+      ]
+    },
+    {
+      "id": "lean-rw",
+      "label": "rw",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Equality",
+      "aliases": [
+        "rewrite",
+        "rw tactic"
+      ],
+      "related_ids": [
+        "lean-rfl",
+        "lean-simp",
+        "lean-calc"
+      ],
+      "description": "Rewrite a goal or hypothesis using an equality, in the chosen direction.\n\n```lean\nexample (a b : Nat) (h : a = b) : a + 1 = b + 1 := by\n  rw [h]\n```"
+    },
+    {
+      "id": "lean-simp",
+      "label": "simp",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Equality",
+      "aliases": [
+        "simplifier",
+        "simp tactic"
+      ],
+      "related_ids": [
+        "lean-rfl",
+        "lean-rw",
+        "lean-calc"
+      ],
+      "description": "simp repeatedly applies selected simplification lemmas; specify lemmas or use simp only for controlled rewriting.\n\n```lean\nexample (xs : List Nat) : [] ++ xs = xs := by\n  simp\n```"
+    },
+    {
+      "id": "lean-calc",
+      "label": "calc",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Equality",
+      "aliases": [
+        "calculational proof"
+      ],
+      "related_ids": [
+        "lean-rfl",
+        "lean-rw",
+        "lean-simp"
+      ],
+      "description": "A calc block chains justified relations.\n\n```lean\nexample (a b c : Nat) (h₁ : a = b) (h₂ : b = c) : a = c :=\n  calc\n    a = b := h₁\n    _ = c := h₂\n```"
+    },
+    {
+      "id": "lean-intro",
+      "label": "intro",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [
+        "intros",
+        "introduction"
+      ],
+      "related_ids": [
+        "lean-exact",
+        "lean-apply",
+        "lean-constructor-tactic",
+        "lean-cases",
+        "lean-induction",
+        "lean-have"
+      ]
+    },
+    {
+      "id": "lean-exact",
+      "label": "exact",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [
+        "exact tactic"
+      ],
+      "related_ids": [
+        "lean-intro",
+        "lean-apply",
+        "lean-constructor-tactic",
+        "lean-cases",
+        "lean-induction",
+        "lean-have"
+      ]
+    },
+    {
+      "id": "lean-apply",
+      "label": "apply",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [
+        "apply tactic"
+      ],
+      "related_ids": [
+        "lean-intro",
+        "lean-exact",
+        "lean-constructor-tactic",
+        "lean-cases",
+        "lean-induction",
+        "lean-have"
+      ],
+      "description": "Use a theorem or constructor whose conclusion unifies with the target, leaving its premises as goals.\n\n```lean\nexample (p q : Prop) (hp : p) (hq : q) : p ∧ q := by\n  apply And.intro\n  · exact hp\n  · exact hq\n```"
+    },
+    {
+      "id": "lean-constructor-tactic",
+      "label": "constructor tactic",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [
+        "constructor"
+      ],
+      "related_ids": [
+        "lean-intro",
+        "lean-exact",
+        "lean-apply",
+        "lean-cases",
+        "lean-induction",
+        "lean-have"
+      ]
+    },
+    {
+      "id": "lean-cases",
+      "label": "cases",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [
+        "case analysis",
+        "cases tactic"
+      ],
+      "related_ids": [
+        "lean-intro",
+        "lean-exact",
+        "lean-apply",
+        "lean-constructor-tactic",
+        "lean-induction",
+        "lean-have"
+      ],
+      "description": "Split an inductive value or hypothesis into constructor cases.\n\n```lean\nexample (p q : Prop) (h : p ∨ q) : q ∨ p := by\n  cases h with\n  | inl hp => exact Or.inr hp\n  | inr hq => exact Or.inl hq\n```"
+    },
+    {
+      "id": "lean-induction",
+      "label": "induction",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [
+        "induction tactic",
+        "induction hypothesis"
+      ],
+      "related_ids": [
+        "lean-intro",
+        "lean-exact",
+        "lean-apply",
+        "lean-constructor-tactic",
+        "lean-cases",
+        "lean-have"
+      ],
+      "description": "Induction supplies a hypothesis for recursive constructor arguments.\n\n```lean\nexample (n : Nat) : 0 + n = n := by\n  induction n with\n  | zero => rfl\n  | succ n ih => simpa [Nat.add_succ] using congrArg Nat.succ ih\n```"
+    },
+    {
+      "id": "lean-have",
+      "label": "have",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [
+        "local lemma"
+      ],
+      "related_ids": [
+        "lean-intro",
+        "lean-exact",
+        "lean-apply",
+        "lean-constructor-tactic",
+        "lean-cases",
+        "lean-induction"
+      ],
+      "description": "Establish an intermediate fact and use it in the remaining proof.\n\n```lean\nexample (p q : Prop) (hp : p) (hq : q) : q ∧ p := by\n  have h : p ∧ q := ⟨hp, hq⟩\n  exact ⟨h.2, h.1⟩\n```"
+    },
+    {
+      "id": "lean-obtain",
+      "label": "obtain",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [
+        "rcases",
+        "destructuring"
+      ],
+      "related_ids": [
+        "lean-intro",
+        "lean-exact",
+        "lean-apply",
+        "lean-constructor-tactic",
+        "lean-cases",
+        "lean-induction"
+      ],
+      "description": "Extract witnesses or fields from evidence using patterns.\n\n```lean\nexample (h : ∃ n : Nat, n = 3) : ∃ n : Nat, 3 = n := by\n  obtain ⟨n, hn⟩ := h\n  exact ⟨n, hn.symm⟩\n```"
+    },
+    {
+      "id": "lean-existential-witness",
+      "label": "existential witness",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Proof foundations",
+      "aliases": [
+        "Exists",
+        "∃",
+        "use tactic"
+      ],
+      "related_ids": [
+        "lean-proposition",
+        "lean-theorem",
+        "lean-proof-term",
+        "lean-tactic-mode",
+        "lean-contradiction"
+      ],
+      "description": "An existential proof contains a witness and evidence that it satisfies the predicate.\n\n```lean\nexample : ∃ n : Nat, n + 1 = 4 :=\n  ⟨3, rfl⟩\n```"
+    },
+    {
+      "id": "lean-contradiction",
+      "label": "contradiction",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Proof foundations",
+      "aliases": [
+        "False.elim",
+        "ex falso"
+      ],
+      "related_ids": [
+        "lean-proposition",
+        "lean-theorem",
+        "lean-proof-term",
+        "lean-tactic-mode",
+        "lean-existential-witness"
+      ]
+    },
+    {
+      "id": "lean-decide",
+      "label": "decide",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Automation",
+      "aliases": [
+        "decidable proposition",
+        "decide tactic"
+      ],
+      "related_ids": [
+        "lean-omega",
+        "lean-ring",
+        "lean-linarith",
+        "lean-norm-num"
+      ]
+    },
+    {
+      "id": "lean-omega",
+      "label": "omega",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Automation",
+      "aliases": [
+        "Presburger arithmetic",
+        "omega tactic"
+      ],
+      "related_ids": [
+        "lean-decide",
+        "lean-ring",
+        "lean-linarith",
+        "lean-norm-num"
+      ],
+      "description": "Automates supported linear arithmetic goals over natural numbers and integers.\n\n```lean\nexample (x y : Nat) (h : x + 3 ≤ y) : x < y := by\n  omega\n```"
+    },
+    {
+      "id": "lean-ring",
+      "label": "ring",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Automation",
+      "aliases": [
+        "ring tactic"
+      ],
+      "related_ids": [
+        "lean-decide",
+        "lean-omega",
+        "lean-linarith",
+        "lean-norm-num"
+      ],
+      "description": "Mathlib normalizes polynomial identities in suitable semirings and rings.\n\n```lean\nimport Mathlib\nexample (x y : ℤ) : (x + y)^2 = x^2 + 2*x*y + y^2 := by\n  ring\n```"
+    },
+    {
+      "id": "lean-linarith",
+      "label": "linarith",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Automation",
+      "aliases": [
+        "linear arithmetic",
+        "linarith tactic"
+      ],
+      "related_ids": [
+        "lean-decide",
+        "lean-omega",
+        "lean-ring",
+        "lean-norm-num"
+      ],
+      "description": "Mathlib derives linear arithmetic consequences from hypotheses.\n\n```lean\nimport Mathlib\nexample (x y : ℝ) (h : x + y ≤ 5) (hy : y ≥ 2) : x ≤ 3 := by\n  linarith\n```"
+    },
+    {
+      "id": "lean-norm-num",
+      "label": "norm_num",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Automation",
+      "aliases": [
+        "numeric normalization"
+      ],
+      "related_ids": [
+        "lean-decide",
+        "lean-omega",
+        "lean-ring",
+        "lean-linarith"
+      ]
+    },
+    {
+      "id": "lean-elaboration",
+      "label": "elaboration",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [
+        "elaborator",
+        "type inference"
+      ],
+      "related_ids": [
+        "lean-check-and-eval",
+        "lean-sorry",
+        "lean-lake",
+        "lean-mathlib",
+        "lean-namespace",
+        "lean-trusted-kernel",
+        "lean-trusted-computing-base",
+        "lean-kernel-term",
+        "lean-soundness-bug",
+        "lean-proof-checking"
+      ],
+      "description": "Transforms user syntax into kernel terms, resolving implicit arguments, coercions and typeclass instances."
+    },
+    {
+      "id": "lean-check-and-eval",
+      "label": "check and eval",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [
+        "#check",
+        "#eval",
+        "#reduce"
+      ],
+      "related_ids": [
+        "lean-elaboration",
+        "lean-sorry",
+        "lean-lake",
+        "lean-mathlib",
+        "lean-namespace"
+      ]
+    },
+    {
+      "id": "lean-sorry",
+      "label": "sorry",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [
+        "admitted proof"
+      ],
+      "related_ids": [
+        "lean-elaboration",
+        "lean-check-and-eval",
+        "lean-lake",
+        "lean-mathlib",
+        "lean-namespace"
+      ],
+      "description": "Admits an unfinished obligation; it is not a completed proof."
+    },
+    {
+      "id": "lean-lake",
+      "label": "Lake",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [
+        "lake build",
+        "lakefile.lean",
+        "lakefile.toml"
+      ],
+      "related_ids": [
+        "lean-elaboration",
+        "lean-check-and-eval",
+        "lean-sorry",
+        "lean-mathlib",
+        "lean-namespace"
+      ]
+    },
+    {
+      "id": "lean-mathlib",
+      "label": "mathlib",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [
+        "mathlib4"
+      ],
+      "related_ids": [
+        "lean-elaboration",
+        "lean-check-and-eval",
+        "lean-sorry",
+        "lean-lake",
+        "lean-namespace"
+      ],
+      "description": "Community-maintained library of formalized mathematics."
+    },
+    {
+      "id": "lean-io-monad",
+      "label": "IO monad",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [
+        "IO",
+        "do notation"
+      ],
+      "related_ids": [
+        "lean-option"
+      ],
+      "description": "IO values describe effectful computations; a main action can be executed.\n\n```lean\ndef main : IO Unit := do\n  IO.println \"hello, Lean\"\n```"
+    },
+    {
+      "id": "lean-option",
+      "label": "Option",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [
+        "Option type"
+      ],
+      "related_ids": [
+        "lean-io-monad"
+      ]
+    },
+    {
+      "id": "lean-namespace",
+      "label": "namespace",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [
+        "open namespace"
+      ],
+      "related_ids": [
+        "lean-elaboration",
+        "lean-check-and-eval",
+        "lean-sorry",
+        "lean-lake",
+        "lean-mathlib"
+      ]
+    },
+    {
+      "id": "lean-proof-assistant",
+      "label": "proof assistant",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-interactive-theorem-proving",
+      "label": "interactive theorem proving",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-automated-theorem-proving",
+      "label": "automated theorem proving",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-formal-verification",
+      "label": "formal verification",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-formalization",
+      "label": "formalization",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-dependent-type-theory",
+      "label": "dependent type theory",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-calculus-of-inductive-constructions",
+      "label": "Calculus of Inductive Constructions",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-simply-typed-lambda-calculus",
+      "label": "simply typed lambda calculus",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-curry-howard-isomorphism",
+      "label": "Curry-Howard isomorphism",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-proof-irrelevance",
+      "label": "proof irrelevance",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": [],
+      "description": "Proofs of the same proposition are definitionally equal; this is distinct from equality of ordinary data."
+    },
+    {
+      "id": "lean-impredicativity",
+      "label": "impredicativity",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-universe-hierarchy",
+      "label": "universe hierarchy",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-girard-s-paradox",
+      "label": "Girard's paradox",
+      "grade": 4,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-propositional-equality",
+      "label": "propositional equality",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-heterogeneous-equality",
+      "label": "heterogeneous equality",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-judgmental-equality",
+      "label": "judgmental equality",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-inhabited-type",
+      "label": "inhabited type",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-axiom",
+      "label": "axiom",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-soundness",
+      "label": "soundness",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-consistency",
+      "label": "consistency",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-trusted-kernel",
+      "label": "trusted kernel",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": [
+        "lean-trusted-computing-base",
+        "lean-kernel-term",
+        "lean-elaboration",
+        "lean-soundness-bug",
+        "lean-proof-checking"
+      ],
+      "description": "Checks elaborated proof terms; tactic search and elaboration are not themselves trusted to establish validity."
+    },
+    {
+      "id": "lean-trusted-computing-base",
+      "label": "trusted computing base",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": [
+        "lean-trusted-kernel",
+        "lean-kernel-term",
+        "lean-elaboration",
+        "lean-soundness-bug",
+        "lean-proof-checking"
+      ]
+    },
+    {
+      "id": "lean-kernel-term",
+      "label": "kernel term",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": [
+        "lean-trusted-kernel",
+        "lean-trusted-computing-base",
+        "lean-elaboration",
+        "lean-soundness-bug",
+        "lean-proof-checking"
+      ]
+    },
+    {
+      "id": "lean-type-checker",
+      "label": "type checker",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-higher-order-unification",
+      "label": "higher-order unification",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-coercion",
+      "label": "coercion",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-metaprogramming",
+      "label": "metaprogramming",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-metam",
+      "label": "MetaM",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-tactic-elaboration",
+      "label": "tactic elaboration",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-macro-expansion",
+      "label": "macro expansion",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-syntax-extension",
+      "label": "syntax extension",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-self-hosting",
+      "label": "self-hosting",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-proof-checking",
+      "label": "proof checking",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": [
+        "lean-trusted-kernel",
+        "lean-trusted-computing-base",
+        "lean-kernel-term",
+        "lean-elaboration",
+        "lean-soundness-bug"
+      ]
+    },
+    {
+      "id": "lean-soundness-bug",
+      "label": "soundness bug",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": [
+        "lean-trusted-kernel",
+        "lean-trusted-computing-base",
+        "lean-kernel-term",
+        "lean-elaboration",
+        "lean-proof-checking"
+      ]
+    },
+    {
+      "id": "lean-proof-state",
+      "label": "proof state",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": [
+        "lean-lean-infoview",
+        "lean-local-context",
+        "lean-subgoal"
+      ]
+    },
+    {
+      "id": "lean-goal",
+      "label": "goal",
+      "grade": 0,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-hypothesis",
+      "label": "hypothesis",
+      "grade": 0,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-local-context",
+      "label": "local context",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": [
+        "lean-lean-infoview",
+        "lean-proof-state",
+        "lean-subgoal"
+      ]
+    },
+    {
+      "id": "lean-subgoal",
+      "label": "subgoal",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": [
+        "lean-lean-infoview",
+        "lean-proof-state",
+        "lean-local-context"
+      ]
+    },
+    {
+      "id": "lean-goal-discharge",
+      "label": "goal discharge",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-term-mode",
+      "label": "term mode",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-recursor",
+      "label": "recursor",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-induction-principle",
+      "label": "induction principle",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Architecture",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-well-founded-recursion",
+      "label": "well-founded recursion",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": [
+        "lean-termination-checking",
+        "lean-termination-by",
+        "lean-decreasing-by",
+        "lean-structural-recursion"
+      ]
+    },
+    {
+      "id": "lean-termination-checking",
+      "label": "termination checking",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": [
+        "lean-well-founded-recursion",
+        "lean-termination-by",
+        "lean-decreasing-by",
+        "lean-structural-recursion"
+      ]
+    },
+    {
+      "id": "lean-termination-measure",
+      "label": "termination measure",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-structural-decrease",
+      "label": "structural decrease",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-total-function",
+      "label": "total function",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-partial-definition",
+      "label": "partial definition",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-exhaustive-pattern-matching",
+      "label": "exhaustive pattern matching",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-list-foldl",
+      "label": "List.foldl",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-list-foldr",
+      "label": "List.foldr",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-statem",
+      "label": "StateM",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": [],
+      "description": "Return a result and thread a state through an action without mutable global state.\n\n```lean\ndef tick : StateM Nat Nat := do\n  let n ← get\n  set (n + 1)\n  pure n\n#eval tick.run 0\n```"
+    },
+    {
+      "id": "lean-monad",
+      "label": "monad",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-monadic-bind",
+      "label": "monadic bind",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-pure",
+      "label": "pure",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-reference-counting",
+      "label": "reference counting",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-foreign-function-interface",
+      "label": "foreign function interface",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-c-abi",
+      "label": "C ABI",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-native-code-compilation",
+      "label": "native code compilation",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-ahead-of-time-compilation",
+      "label": "ahead-of-time compilation",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-olean-file",
+      "label": "olean file",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-module-import",
+      "label": "module import",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-memory-mapping",
+      "label": "memory mapping",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Programming",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-lean-3",
+      "label": "Lean 3",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-lean-fro",
+      "label": "Lean FRO",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-leonardo-de-moura",
+      "label": "Leonardo de Moura",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-coq",
+      "label": "Coq",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-twelf",
+      "label": "Twelf",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-matita",
+      "label": "Matita",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-lean-standard-library",
+      "label": "Lean standard library",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-batteries",
+      "label": "Batteries",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-leanpkg",
+      "label": "leanpkg",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-lean-language-server",
+      "label": "Lean language server",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-lean-infoview",
+      "label": "Lean infoview",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [],
+      "related_ids": [
+        "lean-proof-state",
+        "lean-local-context",
+        "lean-subgoal"
+      ]
+    },
+    {
+      "id": "lean-lean-playground",
+      "label": "Lean Playground",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-lean4-mode",
+      "label": "lean4-mode",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-lean-nvim",
+      "label": "lean.nvim",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-zulip",
+      "label": "Zulip",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-hole-filling",
+      "label": "hole filling",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-incremental-elaboration",
+      "label": "incremental elaboration",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-diagnostics",
+      "label": "diagnostics",
+      "grade": 0,
+      "scope": "Lean",
+      "category": "Tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-grind",
+      "label": "grind",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [],
+      "related_ids": [
+        "lean-congruence-closure",
+        "lean-constraint-propagation",
+        "lean-e-matching",
+        "lean-smt-solver"
+      ],
+      "description": "Combines equality reasoning with other solvers; useful when manual rewrites obscure the proof.\n\n```lean\nexample (a b c : Nat) (h₁ : a = b) (h₂ : b = c) : a = c := by\n  grind\n```"
+    },
+    {
+      "id": "lean-congruence-closure",
+      "label": "congruence closure",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [],
+      "related_ids": [
+        "lean-grind",
+        "lean-constraint-propagation",
+        "lean-e-matching",
+        "lean-smt-solver"
+      ]
+    },
+    {
+      "id": "lean-constraint-propagation",
+      "label": "constraint propagation",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [],
+      "related_ids": [
+        "lean-grind",
+        "lean-congruence-closure",
+        "lean-e-matching",
+        "lean-smt-solver"
+      ]
+    },
+    {
+      "id": "lean-e-matching",
+      "label": "E-matching",
+      "grade": 4,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [],
+      "related_ids": [
+        "lean-grind",
+        "lean-congruence-closure",
+        "lean-constraint-propagation",
+        "lean-smt-solver"
+      ]
+    },
+    {
+      "id": "lean-smt-solver",
+      "label": "SMT solver",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [],
+      "related_ids": [
+        "lean-grind",
+        "lean-congruence-closure",
+        "lean-constraint-propagation",
+        "lean-e-matching"
+      ]
+    },
+    {
+      "id": "lean-bv-decide",
+      "label": "bv_decide",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-rewrite-lemma",
+      "label": "rewrite lemma",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-simplification-lemma",
+      "label": "simplification lemma",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-tactic-combinator",
+      "label": "tactic combinator",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-show",
+      "label": "show",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-simp-only",
+      "label": "simp only",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-termination-by",
+      "label": "termination_by",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [],
+      "related_ids": [
+        "lean-well-founded-recursion",
+        "lean-termination-checking",
+        "lean-decreasing-by",
+        "lean-structural-recursion"
+      ],
+      "description": "Explicit decreasing measure is useful when recursion is not structurally obvious.\n\n```lean\ndef countdown (n : Nat) : Nat :=\n  if h : n = 0 then 0 else\n    1 + countdown (n - 1)\ntermination_by n\ndecreasing_by omega\n```"
+    },
+    {
+      "id": "lean-decreasing-by",
+      "label": "decreasing_by",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Tactics",
+      "aliases": [],
+      "related_ids": [
+        "lean-well-founded-recursion",
+        "lean-termination-checking",
+        "lean-termination-by",
+        "lean-structural-recursion"
+      ]
+    },
+    {
+      "id": "lean-certified-programming",
+      "label": "certified programming",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-functional-correctness",
+      "label": "functional correctness",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-specification",
+      "label": "specification",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-verification-condition",
+      "label": "verification condition",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-sortedness",
+      "label": "sortedness",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-permutation-preservation",
+      "label": "permutation preservation",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-statement-fidelity",
+      "label": "statement fidelity",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": [
+        "lean-autoformalization",
+        "lean-kernel-checked-proof",
+        "lean-proof-search"
+      ],
+      "description": "A checked formal statement can differ from the informal claim it was meant to express."
+    },
+    {
+      "id": "lean-proof-refutation",
+      "label": "proof refutation",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-liquid-tensor-experiment",
+      "label": "Liquid Tensor Experiment",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-xena-project",
+      "label": "Xena project",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-leandojo",
+      "label": "LeanDojo",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-leancopilot",
+      "label": "LeanCopilot",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-leannavigator",
+      "label": "LeanNavigator",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-deepseek-prover",
+      "label": "DeepSeek-Prover",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-alphaproof",
+      "label": "AlphaProof",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-seed-prover",
+      "label": "Seed Prover",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-easyprover",
+      "label": "EasyProver",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-minif2f",
+      "label": "miniF2F",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-putnambench",
+      "label": "PutnamBench",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-ntp4vc",
+      "label": "NTP4VC",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-verina",
+      "label": "VERINA",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-aegis",
+      "label": "Aegis",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-aeneas",
+      "label": "Aeneas",
+      "grade": 1,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-autoformalization",
+      "label": "autoformalization",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": [
+        "lean-statement-fidelity",
+        "lean-kernel-checked-proof",
+        "lean-proof-search"
+      ]
+    },
+    {
+      "id": "lean-premise-selection",
+      "label": "premise selection",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-proof-search",
+      "label": "proof search",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": [
+        "lean-autoformalization",
+        "lean-statement-fidelity",
+        "lean-kernel-checked-proof"
+      ]
+    },
+    {
+      "id": "lean-tactic-selection",
+      "label": "tactic selection",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-proof-state-transition",
+      "label": "proof-state transition",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-proof-completion-benchmark",
+      "label": "proof completion benchmark",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "lean-kernel-checked-proof",
+      "label": "kernel-checked proof",
+      "grade": 2,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": [
+        "lean-autoformalization",
+        "lean-statement-fidelity",
+        "lean-proof-search"
+      ]
+    },
+    {
+      "id": "lean-synthetic-theorem-generation",
+      "label": "synthetic theorem generation",
+      "grade": 3,
+      "scope": "Lean",
+      "category": "AI-assisted proving",
+      "aliases": [],
+      "related_ids": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Lean (proof assistant) — Grokipedia",
+      "coverage": "User-supplied article: overview, architecture, history, syntax, libraries, IDE, tactics, proofs, programming, verification, formal mathematics and AI. Vocabulary survey; version/statistics claims and source examples are not independently certified.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "Theorem Proving in Lean 4",
+      "url": "https://lean-lang.org/theorem_proving_in_lean4/",
+      "coverage": "Reference for further checking and investigation; not an exhaustive survey."
+    },
+    {
+      "name": "Functional Programming in Lean",
+      "url": "https://lean-lang.org/functional_programming_in_lean/",
+      "coverage": "Reference for further checking and investigation; not an exhaustive survey."
+    },
+    {
+      "name": "Lean 4 language reference",
+      "url": "https://lean-lang.org/doc/reference/latest/",
+      "coverage": "Reference for further checking and investigation; not an exhaustive survey."
+    },
+    {
+      "name": "Mathlib4",
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "coverage": "Reference for further checking and investigation; not an exhaustive survey."
+    },
+    {
+      "name": "Editorial expansion",
+      "coverage": "Selected recall examples and conceptual distinctions; code fragments not compiler-verified."
+    }
+  ]
+}

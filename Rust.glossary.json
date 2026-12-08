@@ -1,0 +1,2375 @@
+{
+  "schema": 1,
+  "domain": "Software.ProgrammingLanguages.Rust",
+  "terms": [
+    {
+      "id": "rust-rust",
+      "label": "Rust",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Recognition",
+      "aliases": [
+        "rustlang"
+      ],
+      "related_ids": []
+    },
+    {
+      "id": "rust-ownership",
+      "label": "ownership",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Ownership and borrowing",
+      "aliases": [
+        "owned value"
+      ],
+      "related_ids": [
+        "rust-move-semantics",
+        "rust-immutable-borrow",
+        "rust-mutable-borrow",
+        "rust-borrow-checker",
+        "rust-lifetime-parameter",
+        "rust-copy-trait",
+        "rust-affine-type",
+        "rust-non-lexical-lifetimes",
+        "rust-aliasing-discipline"
+      ],
+      "description": "Assignment of a non-Copy value transfers ownership; the original binding can no longer be used.\n\n```rust\nlet a = String::from(\"hello\");\nlet b = a;\nprintln!(\"{b}\");\n// println!(\"{a}\"); // moved value\n```"
+    },
+    {
+      "id": "rust-move-semantics",
+      "label": "move semantics",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Ownership and borrowing",
+      "aliases": [
+        "move"
+      ],
+      "related_ids": [
+        "rust-ownership",
+        "rust-immutable-borrow",
+        "rust-mutable-borrow",
+        "rust-borrow-checker",
+        "rust-lifetime-parameter",
+        "rust-copy-trait"
+      ],
+      "description": "Transfers ownership of a non-Copy value."
+    },
+    {
+      "id": "rust-immutable-borrow",
+      "label": "immutable borrow",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Ownership and borrowing",
+      "aliases": [
+        "shared reference",
+        "&T"
+      ],
+      "related_ids": [
+        "rust-ownership",
+        "rust-move-semantics",
+        "rust-mutable-borrow",
+        "rust-borrow-checker",
+        "rust-lifetime-parameter",
+        "rust-copy-trait"
+      ],
+      "description": "Shared reference without ownership transfer."
+    },
+    {
+      "id": "rust-mutable-borrow",
+      "label": "mutable borrow",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Ownership and borrowing",
+      "aliases": [
+        "exclusive reference",
+        "&mut"
+      ],
+      "related_ids": [
+        "rust-ownership",
+        "rust-move-semantics",
+        "rust-immutable-borrow",
+        "rust-borrow-checker",
+        "rust-lifetime-parameter",
+        "rust-copy-trait"
+      ],
+      "description": "A mutable reference permits mutation and excludes conflicting borrows during its live range.\n\n```rust\nfn bump(x: &mut i32) { *x += 1; }\nlet mut n = 0;\nbump(&mut n);\nassert_eq!(n, 1);\n```"
+    },
+    {
+      "id": "rust-borrow-checker",
+      "label": "borrow checker",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Ownership and borrowing",
+      "aliases": [
+        "borrowing"
+      ],
+      "related_ids": [
+        "rust-ownership",
+        "rust-move-semantics",
+        "rust-immutable-borrow",
+        "rust-mutable-borrow",
+        "rust-lifetime-parameter",
+        "rust-copy-trait",
+        "rust-affine-type",
+        "rust-non-lexical-lifetimes",
+        "rust-aliasing-discipline"
+      ],
+      "description": "Checks reference validity, moves and conflicting borrows at compile time."
+    },
+    {
+      "id": "rust-lifetime-parameter",
+      "label": "lifetime parameter",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Ownership and borrowing",
+      "aliases": [
+        "lifetime",
+        "'a"
+      ],
+      "related_ids": [
+        "rust-ownership",
+        "rust-move-semantics",
+        "rust-immutable-borrow",
+        "rust-mutable-borrow",
+        "rust-borrow-checker",
+        "rust-copy-trait"
+      ],
+      "description": "A lifetime parameter relates reference validity; it does not extend the lifetime of an object.\n\n```rust\nfn first<'a>(x: &'a str, _: &str) -> &'a str {\n    x\n}\n```"
+    },
+    {
+      "id": "rust-copy-trait",
+      "label": "Copy trait",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Ownership and borrowing",
+      "aliases": [
+        "Copy"
+      ],
+      "related_ids": [
+        "rust-ownership",
+        "rust-move-semantics",
+        "rust-immutable-borrow",
+        "rust-mutable-borrow",
+        "rust-borrow-checker",
+        "rust-lifetime-parameter"
+      ],
+      "description": "Values can be implicitly copied instead of moved."
+    },
+    {
+      "id": "rust-clone-trait",
+      "label": "Clone trait",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Ownership and borrowing",
+      "aliases": [
+        "Clone"
+      ],
+      "related_ids": [
+        "rust-ownership",
+        "rust-move-semantics",
+        "rust-immutable-borrow",
+        "rust-mutable-borrow",
+        "rust-borrow-checker",
+        "rust-lifetime-parameter"
+      ],
+      "description": "Explicit duplication; cost and behavior depend on the implementation."
+    },
+    {
+      "id": "rust-drop-trait",
+      "label": "Drop trait",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [
+        "RAII",
+        "destructor"
+      ],
+      "related_ids": [
+        "rust-box",
+        "rust-rc",
+        "rust-arc",
+        "rust-refcell",
+        "rust-mutex"
+      ],
+      "description": "Drop runs when a value is destroyed, making resource cleanup scope-driven.\n\n```rust\nstruct Guard;\nimpl Drop for Guard {\n    fn drop(&mut self) { println!(\"released\"); }\n}\nlet _g = Guard;\n```"
+    },
+    {
+      "id": "rust-box",
+      "label": "Box",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [
+        "Box<T>"
+      ],
+      "related_ids": [
+        "rust-drop-trait",
+        "rust-rc",
+        "rust-arc",
+        "rust-refcell",
+        "rust-mutex"
+      ],
+      "description": "Owns a heap allocation."
+    },
+    {
+      "id": "rust-rc",
+      "label": "Rc",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [
+        "Rc<T>",
+        "reference counting"
+      ],
+      "related_ids": [
+        "rust-drop-trait",
+        "rust-box",
+        "rust-arc",
+        "rust-refcell",
+        "rust-mutex"
+      ],
+      "description": "Rc shares ownership within one thread; cloning increments the strong reference count.\n\n```rust\nuse std::rc::Rc;\nlet a = Rc::new(String::from(\"shared\"));\nlet b = Rc::clone(&a);\nassert_eq!(Rc::strong_count(&b), 2);\n```"
+    },
+    {
+      "id": "rust-arc",
+      "label": "Arc",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [
+        "Arc<T>",
+        "atomic reference counting"
+      ],
+      "related_ids": [
+        "rust-drop-trait",
+        "rust-box",
+        "rust-rc",
+        "rust-refcell",
+        "rust-mutex"
+      ],
+      "description": "Arc shares ownership across threads when the contained type permits it; it does not itself make mutation safe.\n\n```rust\nuse std::sync::Arc;\nlet a = Arc::new(42);\nlet b = Arc::clone(&a);\nlet t = std::thread::spawn(move || *b);\nassert_eq!(t.join().unwrap(), 42);\n```"
+    },
+    {
+      "id": "rust-refcell",
+      "label": "RefCell",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [
+        "interior mutability"
+      ],
+      "related_ids": [
+        "rust-drop-trait",
+        "rust-box",
+        "rust-rc",
+        "rust-arc",
+        "rust-mutex"
+      ],
+      "description": "RefCell checks borrow rules at runtime instead of compile time; conflicting borrows panic.\n\n```rust\nuse std::cell::RefCell;\nlet x = RefCell::new(1);\n*x.borrow_mut() += 1;\nassert_eq!(*x.borrow(), 2);\n```"
+    },
+    {
+      "id": "rust-mutex",
+      "label": "Mutex",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [
+        "Mutex<T>"
+      ],
+      "related_ids": [
+        "rust-drop-trait",
+        "rust-box",
+        "rust-rc",
+        "rust-arc",
+        "rust-refcell"
+      ],
+      "description": "Mutex guards exclusive access to shared state across threads; the guard releases the lock on drop.\n\n```rust\nuse std::sync::Mutex;\nlet x = Mutex::new(0);\n{ let mut g = x.lock().unwrap(); *g += 1; }\nassert_eq!(*x.lock().unwrap(), 1);\n```"
+    },
+    {
+      "id": "rust-slice",
+      "label": "slice",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Data representation",
+      "aliases": [
+        "borrowed slice",
+        "&[T]"
+      ],
+      "related_ids": [
+        "rust-string-and-str",
+        "rust-vec",
+        "rust-struct",
+        "rust-enum",
+        "rust-pattern-matching"
+      ],
+      "description": "A slice is a borrowed view of contiguous elements, not an owning collection.\n\n```rust\nfn sum(xs: &[i32]) -> i32 { xs.iter().sum() }\nlet xs = [1, 2, 3];\nassert_eq!(sum(&xs[1..]), 5);\n```"
+    },
+    {
+      "id": "rust-string-and-str",
+      "label": "String and str",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Data representation",
+      "aliases": [
+        "String",
+        "str",
+        "&str"
+      ],
+      "related_ids": [
+        "rust-slice",
+        "rust-vec",
+        "rust-struct",
+        "rust-enum",
+        "rust-pattern-matching"
+      ],
+      "description": "String owns UTF-8 data; &str borrows a UTF-8 string slice. Byte length need not equal character count.\n\n```rust\nlet s = String::from(\"é\");\nlet view: &str = &s;\nassert_eq!(view.len(), 2);\nassert_eq!(view.chars().count(), 1);\n```"
+    },
+    {
+      "id": "rust-vec",
+      "label": "Vec",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Data representation",
+      "aliases": [
+        "Vec<T>",
+        "vector"
+      ],
+      "related_ids": [
+        "rust-slice",
+        "rust-string-and-str",
+        "rust-struct",
+        "rust-enum",
+        "rust-pattern-matching"
+      ],
+      "description": "Growable contiguous owning buffer."
+    },
+    {
+      "id": "rust-struct",
+      "label": "struct",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Data representation",
+      "aliases": [
+        "struct definition"
+      ],
+      "related_ids": [
+        "rust-slice",
+        "rust-string-and-str",
+        "rust-vec",
+        "rust-enum",
+        "rust-pattern-matching"
+      ]
+    },
+    {
+      "id": "rust-enum",
+      "label": "enum",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Data representation",
+      "aliases": [
+        "sum type",
+        "tagged union"
+      ],
+      "related_ids": [
+        "rust-slice",
+        "rust-string-and-str",
+        "rust-vec",
+        "rust-struct",
+        "rust-pattern-matching"
+      ],
+      "description": "An enum expresses alternatives with variant-specific data.\n\n```rust\nenum Message { Quit, Text(String) }\nlet m = Message::Text(\"hi\".into());\nmatch m {\n    Message::Quit => (),\n    Message::Text(s) => println!(\"{s}\"),\n}\n```"
+    },
+    {
+      "id": "rust-option",
+      "label": "Option",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Error handling",
+      "aliases": [
+        "Option<T>",
+        "Some",
+        "None"
+      ],
+      "related_ids": [
+        "rust-result",
+        "rust-question-mark-operator"
+      ],
+      "description": "Sum type for present or absent values."
+    },
+    {
+      "id": "rust-result",
+      "label": "Result",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Error handling",
+      "aliases": [
+        "Result<T,E>",
+        "Ok",
+        "Err"
+      ],
+      "related_ids": [
+        "rust-option",
+        "rust-question-mark-operator"
+      ],
+      "description": "Sum type for success or error."
+    },
+    {
+      "id": "rust-question-mark-operator",
+      "label": "question mark operator",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Error handling",
+      "aliases": [
+        "? operator",
+        "error propagation"
+      ],
+      "related_ids": [
+        "rust-option",
+        "rust-result"
+      ],
+      "description": "The ? operator returns early on a residual such as Err, converting the error when needed.\n\n```rust\nfn twice(s: &str) -> Result<i32, std::num::ParseIntError> {\n    let n: i32 = s.parse()?;\n    Ok(n * 2)\n}\n```"
+    },
+    {
+      "id": "rust-pattern-matching",
+      "label": "pattern matching",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Data representation",
+      "aliases": [
+        "match",
+        "if let",
+        "let else"
+      ],
+      "related_ids": [
+        "rust-slice",
+        "rust-string-and-str",
+        "rust-vec",
+        "rust-struct",
+        "rust-enum"
+      ]
+    },
+    {
+      "id": "rust-trait",
+      "label": "trait",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [
+        "trait definition"
+      ],
+      "related_ids": [
+        "rust-trait-bound",
+        "rust-trait-object",
+        "rust-associated-type",
+        "rust-iterator",
+        "rust-closure",
+        "rust-macro-rules"
+      ],
+      "description": "A trait specifies behavior that different types can implement.\n\n```rust\ntrait Area { fn area(&self) -> u32; }\nstruct Square(u32);\nimpl Area for Square {\n    fn area(&self) -> u32 { self.0 * self.0 }\n}\n```"
+    },
+    {
+      "id": "rust-trait-bound",
+      "label": "trait bound",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [
+        "generic bound",
+        "where clause"
+      ],
+      "related_ids": [
+        "rust-trait",
+        "rust-trait-object",
+        "rust-associated-type",
+        "rust-iterator",
+        "rust-closure",
+        "rust-macro-rules"
+      ],
+      "description": "Constrain a generic type to operations guaranteed by traits.\n\n```rust\nfn twice<T>(x: T) -> T\nwhere T: Copy + std::ops::Add<Output = T> {\n    x + x\n}\n```"
+    },
+    {
+      "id": "rust-trait-object",
+      "label": "trait object",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [
+        "dyn Trait",
+        "dynamic dispatch"
+      ],
+      "related_ids": [
+        "rust-trait",
+        "rust-trait-bound",
+        "rust-associated-type",
+        "rust-iterator",
+        "rust-closure",
+        "rust-macro-rules",
+        "rust-monomorphization",
+        "rust-static-dispatch",
+        "rust-vtable",
+        "rust-code-bloat"
+      ],
+      "description": "A reference or owning pointer to dyn Trait permits runtime dispatch to different concrete types.\n\n```rust\nfn show(x: &dyn std::fmt::Display) {\n    println!(\"{x}\");\n}\nshow(&42);\nshow(&\"hello\");\n```"
+    },
+    {
+      "id": "rust-associated-type",
+      "label": "associated type",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [
+        "associated types"
+      ],
+      "related_ids": [
+        "rust-trait",
+        "rust-trait-bound",
+        "rust-trait-object",
+        "rust-iterator",
+        "rust-closure",
+        "rust-macro-rules"
+      ],
+      "description": "A trait implementation selects a type associated with the implementation.\n\n```rust\ntrait Source {\n    type Item;\n    fn get(&self) -> Self::Item;\n}\nimpl Source for i32 {\n    type Item = i32;\n    fn get(&self) -> i32 { *self }\n}\n```"
+    },
+    {
+      "id": "rust-iterator",
+      "label": "iterator",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [
+        "Iterator",
+        "iter",
+        "into_iter"
+      ],
+      "related_ids": [
+        "rust-trait",
+        "rust-trait-bound",
+        "rust-trait-object",
+        "rust-associated-type",
+        "rust-closure",
+        "rust-macro-rules"
+      ],
+      "description": "Iterator adapters describe lazy transformations; a consumer drives iteration.\n\n```rust\nlet xs = vec![1, 2, 3, 4];\nlet ys: Vec<_> = xs.iter().filter(|&&x| x % 2 == 0)\n    .map(|&x| x * 10).collect();\nassert_eq!(ys, vec![20, 40]);\n```"
+    },
+    {
+      "id": "rust-closure",
+      "label": "closure",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [
+        "Fn",
+        "FnMut",
+        "FnOnce"
+      ],
+      "related_ids": [
+        "rust-trait",
+        "rust-trait-bound",
+        "rust-trait-object",
+        "rust-associated-type",
+        "rust-iterator",
+        "rust-macro-rules"
+      ],
+      "description": "Closures capture environment variables by borrow or move; the capture affects callable traits.\n\n```rust\nlet mut n = 0;\nlet mut bump = || { n += 1; };\nbump();\nassert_eq!(n, 1);\n```"
+    },
+    {
+      "id": "rust-async-await",
+      "label": "async await",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [
+        "async",
+        "await",
+        "Future"
+      ],
+      "related_ids": [
+        "rust-send-and-sync",
+        "rust-thread-spawn",
+        "rust-channel"
+      ],
+      "description": "Calling an async function constructs a future; an executor polls it to make progress.\n\n```rust\nasync fn fetch_value() -> u32 { 42 }\nasync fn doubled() -> u32 {\n    fetch_value().await * 2\n}\n// Execute with an async runtime.\n```"
+    },
+    {
+      "id": "rust-send-and-sync",
+      "label": "Send and Sync",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [
+        "Send",
+        "Sync"
+      ],
+      "related_ids": [
+        "rust-async-await",
+        "rust-thread-spawn",
+        "rust-channel"
+      ],
+      "description": "Send permits ownership transfer across threads; Sync permits shared references across threads.\n\n```rust\nfn assert_send_sync<T: Send + Sync>() {}\nassert_send_sync::<std::sync::Arc<u32>>();\n// assert_send_sync::<std::rc::Rc<u32>>(); // rejected\n```"
+    },
+    {
+      "id": "rust-thread-spawn",
+      "label": "thread spawn",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [
+        "std::thread::spawn"
+      ],
+      "related_ids": [
+        "rust-async-await",
+        "rust-send-and-sync",
+        "rust-channel"
+      ]
+    },
+    {
+      "id": "rust-channel",
+      "label": "channel",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [
+        "mpsc",
+        "message passing"
+      ],
+      "related_ids": [
+        "rust-async-await",
+        "rust-send-and-sync",
+        "rust-thread-spawn"
+      ],
+      "description": "Transfer values between threads through a channel instead of sharing mutable data.\n\n```rust\nlet (tx, rx) = std::sync::mpsc::channel();\nstd::thread::spawn(move || tx.send(7).unwrap());\nassert_eq!(rx.recv().unwrap(), 7);\n```"
+    },
+    {
+      "id": "rust-unsafe-rust",
+      "label": "unsafe Rust",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [
+        "unsafe",
+        "raw pointer"
+      ],
+      "related_ids": [
+        "rust-no-std",
+        "rust-ffi"
+      ],
+      "description": "Unsafe operations require the programmer to uphold invariants the compiler cannot verify.\n\n```rust\nlet x = 42;\nlet p = &x as *const i32;\n// SAFETY: p points to a live, aligned i32.\nassert_eq!(unsafe { *p }, 42);\n```"
+    },
+    {
+      "id": "rust-no-std",
+      "label": "no_std",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [
+        "#![no_std]"
+      ],
+      "related_ids": [
+        "rust-unsafe-rust",
+        "rust-ffi"
+      ],
+      "description": "A no_std crate uses core rather than the standard library; a binary needs target-specific startup and panic support.\n\n```rust\n#![no_std]\npub fn checksum(bytes: &[u8]) -> u8 {\n    bytes.iter().fold(0, |a, &b| a.wrapping_add(b))\n}\n```"
+    },
+    {
+      "id": "rust-ffi",
+      "label": "FFI",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [
+        "foreign function interface",
+        "extern C"
+      ],
+      "related_ids": [
+        "rust-unsafe-rust",
+        "rust-no-std",
+        "rust-rust-for-linux",
+        "rust-bindgen",
+        "rust-repr-c",
+        "rust-safe-abstraction"
+      ],
+      "description": "An extern C function uses a C-compatible calling convention; cross-language types and ownership require care.\n\n```rust\npub extern \"C\" fn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n```"
+    },
+    {
+      "id": "rust-cargo",
+      "label": "Cargo",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Tooling",
+      "aliases": [
+        "cargo build",
+        "Cargo.toml"
+      ],
+      "related_ids": [
+        "rust-rustc",
+        "rust-unit-test"
+      ],
+      "description": "Package manager and build tool."
+    },
+    {
+      "id": "rust-rustc",
+      "label": "rustc",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Tooling",
+      "aliases": [
+        "Rust compiler"
+      ],
+      "related_ids": [
+        "rust-cargo",
+        "rust-unit-test"
+      ],
+      "description": "Rust compiler."
+    },
+    {
+      "id": "rust-unit-test",
+      "label": "unit test",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Tooling",
+      "aliases": [
+        "#[test]",
+        "cargo test"
+      ],
+      "related_ids": [
+        "rust-cargo",
+        "rust-rustc"
+      ]
+    },
+    {
+      "id": "rust-macro-rules",
+      "label": "macro_rules",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [
+        "macro_rules!",
+        "declarative macro"
+      ],
+      "related_ids": [
+        "rust-trait",
+        "rust-trait-bound",
+        "rust-trait-object",
+        "rust-associated-type",
+        "rust-iterator",
+        "rust-closure"
+      ],
+      "description": "A declarative macro expands matched token patterns into syntax.\n\n```rust\nmacro_rules! twice {\n    ($x:expr) => {{ let v = $x; v + v }};\n}\nassert_eq!(twice!(3), 6);\n```"
+    },
+    {
+      "id": "rust-systems-programming",
+      "label": "systems programming",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-memory-safety",
+      "label": "memory safety",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-thread-safety",
+      "label": "thread safety",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-data-race",
+      "label": "data race",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-zero-cost-abstractions",
+      "label": "zero-cost abstractions",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-fearless-concurrency",
+      "label": "fearless concurrency",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-affine-type",
+      "label": "affine type",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": [
+        "rust-ownership",
+        "rust-borrow-checker",
+        "rust-non-lexical-lifetimes",
+        "rust-aliasing-discipline"
+      ]
+    },
+    {
+      "id": "rust-linear-type",
+      "label": "linear type",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-region-inference",
+      "label": "region inference",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-aliasing-discipline",
+      "label": "aliasing discipline",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": [
+        "rust-affine-type",
+        "rust-ownership",
+        "rust-borrow-checker",
+        "rust-non-lexical-lifetimes"
+      ]
+    },
+    {
+      "id": "rust-use-after-free",
+      "label": "use-after-free",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-double-free",
+      "label": "double free",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-dangling-pointer",
+      "label": "dangling pointer",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-buffer-overflow",
+      "label": "buffer overflow",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-undefined-behavior",
+      "label": "undefined behavior",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-garbage-collection",
+      "label": "garbage collection",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-deterministic-destruction",
+      "label": "deterministic destruction",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-non-lexical-lifetimes",
+      "label": "non-lexical lifetimes",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": [
+        "rust-affine-type",
+        "rust-ownership",
+        "rust-borrow-checker",
+        "rust-aliasing-discipline"
+      ]
+    },
+    {
+      "id": "rust-static-lifetime",
+      "label": "static lifetime",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": [],
+      "description": "A string literal can be borrowed for the entire program; a 'static bound on a type is a different claim.\n\n```rust\nlet message: &'static str = \"hello\";\n```"
+    },
+    {
+      "id": "rust-lifetime-elision",
+      "label": "lifetime elision",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-safe-rust",
+      "label": "safe Rust",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-soundness-bug",
+      "label": "soundness bug",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Foundations",
+      "aliases": [],
+      "related_ids": [],
+      "description": "A defect in compiler or library soundness can violate a guarantee intended for safe Rust."
+    },
+    {
+      "id": "rust-reference-count-cycle",
+      "label": "reference count cycle",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [],
+      "related_ids": [],
+      "description": "Strong reference cycles can keep allocations alive; memory safety does not imply leak freedom."
+    },
+    {
+      "id": "rust-weak",
+      "label": "Weak",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-arena-allocation",
+      "label": "arena allocation",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-heap-allocation",
+      "label": "heap allocation",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-stack-allocation",
+      "label": "stack allocation",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-allocator-api",
+      "label": "allocator API",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-std-mem-take",
+      "label": "std::mem::take",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-mutexguard",
+      "label": "MutexGuard",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-ownership-transfer",
+      "label": "ownership transfer",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Resource management",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-let-binding",
+      "label": "let binding",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-mut-binding",
+      "label": "mut binding",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-shadowing",
+      "label": "shadowing",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": [],
+      "description": "A new binding may have a different type, unlike assigning to a mutable binding.\n\n```rust\nlet x = \"42\";\nlet x: u32 = x.parse().unwrap();\n```"
+    },
+    {
+      "id": "rust-expression-oriented-syntax",
+      "label": "expression-oriented syntax",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-inclusive-range",
+      "label": "inclusive range",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-match-guard",
+      "label": "match guard",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": [],
+      "description": "Apply an additional condition to a matched pattern.\n\n```rust\nmatch Some(5) {\n    Some(n) if n > 0 => println!(\"positive\"),\n    _ => (),\n}\n```"
+    },
+    {
+      "id": "rust-exhaustiveness-checking",
+      "label": "exhaustiveness checking",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-destructuring",
+      "label": "destructuring",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-tuple",
+      "label": "tuple",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-array",
+      "label": "array",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-scalar-type",
+      "label": "scalar type",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-type-inference",
+      "label": "type inference",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-hindley-milner",
+      "label": "Hindley-Milner",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-unification",
+      "label": "unification",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-algebraic-data-type",
+      "label": "algebraic data type",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-prelude",
+      "label": "prelude",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-unwrap",
+      "label": "unwrap",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-expect",
+      "label": "expect",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-panic",
+      "label": "panic",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-never-type",
+      "label": "never type",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-const-generics",
+      "label": "const generics",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": [],
+      "description": "A compile-time value parameter becomes part of a type.\n\n```rust\nfn size<const N: usize>(_: &[u8; N]) -> usize {\n    N\n}\nassert_eq!(size(&[1, 2, 3]), 3);\n```"
+    },
+    {
+      "id": "rust-newtype",
+      "label": "newtype",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-type-annotation",
+      "label": "type annotation",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Syntax and types",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-monomorphization",
+      "label": "monomorphization",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": [
+        "rust-static-dispatch",
+        "rust-trait-object",
+        "rust-vtable",
+        "rust-code-bloat"
+      ],
+      "description": "Generates concrete generic instantiations; enables static optimization but can increase compile time and code size."
+    },
+    {
+      "id": "rust-static-dispatch",
+      "label": "static dispatch",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": [
+        "rust-monomorphization",
+        "rust-trait-object",
+        "rust-vtable",
+        "rust-code-bloat"
+      ]
+    },
+    {
+      "id": "rust-vtable",
+      "label": "vtable",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": [
+        "rust-monomorphization",
+        "rust-static-dispatch",
+        "rust-trait-object",
+        "rust-code-bloat"
+      ]
+    },
+    {
+      "id": "rust-devirtualization",
+      "label": "devirtualization",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-trait-solver",
+      "label": "trait solver",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-trait-coherence",
+      "label": "trait coherence",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-implied-bounds",
+      "label": "implied bounds",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-loop-fusion",
+      "label": "loop fusion",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-inlining",
+      "label": "inlining",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-dead-code-elimination",
+      "label": "dead code elimination",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-procedural-macro",
+      "label": "procedural macro",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": [
+        "rust-derive-macro",
+        "rust-tokenstream",
+        "rust-macro-hygiene",
+        "rust-cargo-expand"
+      ]
+    },
+    {
+      "id": "rust-derive-macro",
+      "label": "derive macro",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": [
+        "rust-procedural-macro",
+        "rust-tokenstream",
+        "rust-macro-hygiene",
+        "rust-cargo-expand"
+      ],
+      "description": "Generate standard trait implementations at compile time.\n\n```rust\n#[derive(Debug, Clone, PartialEq)]\nstruct Point { x: i32, y: i32 }\n```"
+    },
+    {
+      "id": "rust-attribute-macro",
+      "label": "attribute macro",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-function-like-macro",
+      "label": "function-like macro",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-macro-hygiene",
+      "label": "macro hygiene",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": [
+        "rust-procedural-macro",
+        "rust-derive-macro",
+        "rust-tokenstream",
+        "rust-cargo-expand"
+      ],
+      "description": "Controls how identifiers introduced by macro expansion resolve. Rust procedural macros and declarative macros have different hygiene behavior."
+    },
+    {
+      "id": "rust-token-tree",
+      "label": "token tree",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-tokenstream",
+      "label": "TokenStream",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": [
+        "rust-procedural-macro",
+        "rust-derive-macro",
+        "rust-macro-hygiene",
+        "rust-cargo-expand"
+      ]
+    },
+    {
+      "id": "rust-proc-macro-crate",
+      "label": "proc-macro crate",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-cargo-expand",
+      "label": "cargo expand",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": [
+        "rust-procedural-macro",
+        "rust-derive-macro",
+        "rust-tokenstream",
+        "rust-macro-hygiene"
+      ]
+    },
+    {
+      "id": "rust-syn",
+      "label": "syn",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-quote-crate",
+      "label": "quote crate",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-serde",
+      "label": "Serde",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Abstraction",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-auto-trait",
+      "label": "auto trait",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-work-stealing",
+      "label": "work stealing",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-rayon",
+      "label": "Rayon",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-par-iter",
+      "label": "par_iter",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-async-executor",
+      "label": "async executor",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [],
+      "related_ids": [
+        "rust-pin",
+        "rust-future-polling",
+        "rust-async-cancellation"
+      ]
+    },
+    {
+      "id": "rust-future-polling",
+      "label": "future polling",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [],
+      "related_ids": [
+        "rust-pin",
+        "rust-async-executor",
+        "rust-async-cancellation"
+      ]
+    },
+    {
+      "id": "rust-pin",
+      "label": "Pin",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [],
+      "related_ids": [
+        "rust-async-executor",
+        "rust-future-polling",
+        "rust-async-cancellation"
+      ]
+    },
+    {
+      "id": "rust-async-runtime",
+      "label": "async runtime",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-tokio",
+      "label": "Tokio",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-async-std",
+      "label": "async-std",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-async-cancellation",
+      "label": "async cancellation",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [],
+      "related_ids": [
+        "rust-pin",
+        "rust-async-executor",
+        "rust-future-polling"
+      ]
+    },
+    {
+      "id": "rust-deadlock",
+      "label": "deadlock",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Concurrency",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-c-abi",
+      "label": "C ABI",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-repr-c",
+      "label": "repr(C)",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [],
+      "related_ids": [
+        "rust-rust-for-linux",
+        "rust-bindgen",
+        "rust-ffi",
+        "rust-safe-abstraction"
+      ],
+      "description": "Choose C-compatible field layout when sharing a structure over an FFI boundary.\n\n```rust\n#[repr(C)]\npub struct Point { pub x: i32, pub y: i32 }\n```"
+    },
+    {
+      "id": "rust-inline-assembly",
+      "label": "inline assembly",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-unsafe-trait",
+      "label": "unsafe trait",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-safety-invariant",
+      "label": "safety invariant",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-safe-abstraction",
+      "label": "safe abstraction",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [],
+      "related_ids": [
+        "rust-rust-for-linux",
+        "rust-bindgen",
+        "rust-repr-c",
+        "rust-ffi"
+      ]
+    },
+    {
+      "id": "rust-miri",
+      "label": "Miri",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-bindgen",
+      "label": "bindgen",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [],
+      "related_ids": [
+        "rust-rust-for-linux",
+        "rust-repr-c",
+        "rust-ffi",
+        "rust-safe-abstraction"
+      ]
+    },
+    {
+      "id": "rust-cbindgen",
+      "label": "cbindgen",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-libc-crate",
+      "label": "libc crate",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-webassembly",
+      "label": "WebAssembly",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-wasm-bindgen",
+      "label": "wasm-bindgen",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-embedded-hal",
+      "label": "embedded-hal",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-core-crate",
+      "label": "core crate",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-pyo3",
+      "label": "PyO3",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-rust-for-linux",
+      "label": "Rust for Linux",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [],
+      "related_ids": [
+        "rust-bindgen",
+        "rust-repr-c",
+        "rust-ffi",
+        "rust-safe-abstraction"
+      ]
+    },
+    {
+      "id": "rust-stable-abi",
+      "label": "stable ABI",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-rust-abi",
+      "label": "Rust ABI",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Systems",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-mir",
+      "label": "MIR",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-llvm-ir",
+      "label": "LLVM IR",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-lexical-analysis",
+      "label": "lexical analysis",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-recursive-descent-parser",
+      "label": "recursive descent parser",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-rust-edition",
+      "label": "Rust edition",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-incremental-compilation",
+      "label": "incremental compilation",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-query-dependency-graph",
+      "label": "query dependency graph",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-red-green-algorithm",
+      "label": "red-green algorithm",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-cross-compilation",
+      "label": "cross-compilation",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-target-triple",
+      "label": "target triple",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-rustup",
+      "label": "rustup",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-stable-channel",
+      "label": "stable channel",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-nightly-channel",
+      "label": "nightly channel",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-cargo-lock",
+      "label": "Cargo.lock",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-crates-io",
+      "label": "crates.io",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-crate",
+      "label": "crate",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-cargo-workspace",
+      "label": "Cargo workspace",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-dependency-resolution",
+      "label": "dependency resolution",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-semver",
+      "label": "SemVer",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-cargo-audit",
+      "label": "cargo-audit",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-rustsec",
+      "label": "RustSec",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-rustfmt",
+      "label": "rustfmt",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-clippy",
+      "label": "Clippy",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-rust-analyzer",
+      "label": "rust-analyzer",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-language-server-protocol",
+      "label": "Language Server Protocol",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-sccache",
+      "label": "sccache",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-thinlto",
+      "label": "ThinLTO",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-profile-guided-optimization",
+      "label": "profile-guided optimization",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-code-bloat",
+      "label": "code bloat",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": [
+        "rust-monomorphization",
+        "rust-static-dispatch",
+        "rust-trait-object",
+        "rust-vtable"
+      ]
+    },
+    {
+      "id": "rust-reproducible-build",
+      "label": "reproducible build",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Compiler and tooling",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-graydon-hoare",
+      "label": "Graydon Hoare",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Ecosystem",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-rust-foundation",
+      "label": "Rust Foundation",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Ecosystem",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-rust-rfc",
+      "label": "Rust RFC",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Ecosystem",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-servo",
+      "label": "Servo",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Ecosystem",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-stylo",
+      "label": "Stylo",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Ecosystem",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-firecracker",
+      "label": "Firecracker",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Ecosystem",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-ripgrep",
+      "label": "ripgrep",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Ecosystem",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-alacritty",
+      "label": "Alacritty",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Ecosystem",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-actix-web",
+      "label": "Actix-web",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Ecosystem",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-rustls",
+      "label": "rustls",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Ecosystem",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-yew",
+      "label": "Yew",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Ecosystem",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-leptos",
+      "label": "Leptos",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Ecosystem",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-llbc",
+      "label": "LLBC",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-creusot",
+      "label": "Creusot",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": [
+        "rust-kani",
+        "rust-bounded-model-checking",
+        "rust-deductive-verification",
+        "rust-functional-specification"
+      ]
+    },
+    {
+      "id": "rust-why3",
+      "label": "Why3",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-prusti",
+      "label": "Prusti",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-kani",
+      "label": "Kani",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": [
+        "rust-bounded-model-checking",
+        "rust-creusot",
+        "rust-deductive-verification",
+        "rust-functional-specification"
+      ]
+    },
+    {
+      "id": "rust-cbmc",
+      "label": "CBMC",
+      "grade": 1,
+      "scope": "Rust",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-iris-framework",
+      "label": "Iris framework",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-bounded-model-checking",
+      "label": "bounded model checking",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": [
+        "rust-kani",
+        "rust-creusot",
+        "rust-deductive-verification",
+        "rust-functional-specification"
+      ]
+    },
+    {
+      "id": "rust-deductive-verification",
+      "label": "deductive verification",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": [
+        "rust-kani",
+        "rust-bounded-model-checking",
+        "rust-creusot",
+        "rust-functional-specification"
+      ]
+    },
+    {
+      "id": "rust-ghost-code",
+      "label": "ghost code",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-prophecy-variable",
+      "label": "prophecy variable",
+      "grade": 4,
+      "scope": "Rust",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-loop-invariant",
+      "label": "loop invariant",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": []
+    },
+    {
+      "id": "rust-functional-specification",
+      "label": "functional specification",
+      "grade": 2,
+      "scope": "Rust",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": [
+        "rust-kani",
+        "rust-bounded-model-checking",
+        "rust-creusot",
+        "rust-deductive-verification"
+      ]
+    },
+    {
+      "id": "rust-rust-soundness",
+      "label": "Rust soundness",
+      "grade": 3,
+      "scope": "Rust",
+      "category": "Verification",
+      "aliases": [],
+      "related_ids": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Rust (programming language) — Grokipedia",
+      "coverage": "User-supplied article: introduction, history, design, syntax, polymorphism, concurrency, macros, memory, interoperability, tools, performance, adoption, verification, criticism and governance. Vocabulary survey; version/statistics claims and source examples are not independently certified.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "The Rust Programming Language",
+      "url": "https://doc.rust-lang.org/book/",
+      "coverage": "Reference for further checking and investigation; not an exhaustive survey."
+    },
+    {
+      "name": "Rustonomicon — lifetimes",
+      "url": "https://doc.rust-lang.org/nomicon/lifetimes.html",
+      "coverage": "Reference for further checking and investigation; not an exhaustive survey."
+    },
+    {
+      "name": "Rust project",
+      "url": "https://github.com/rust-lang/rust",
+      "coverage": "Reference for further checking and investigation; not an exhaustive survey."
+    },
+    {
+      "name": "Editorial expansion",
+      "coverage": "Selected recall examples and conceptual distinctions; code fragments not compiler-verified."
+    }
+  ]
+}
