@@ -9,7 +9,7 @@
       "scope": "React",
       "category": "Components",
       "aliases": [],
-      "description": "Define a reusable UI unit as a function that returns a description of what should appear for its current inputs.\n\n```jsx\nfunction Greeting({ name }) {\n  return <h1>Hello {name}</h1>;\n}\n```"
+      "description": "Rather than manually updating HTML every time a counter or filter changes, describe what the UI should look like for the current data. A component is a reusable piece of that description; React reconciles it with the existing DOM.\n\n```jsx\nfunction Greeting({ name }) {\n  return <h1>Hello {name}</h1>;\n}\n```"
     },
     {
       "id": "react-props",
@@ -18,7 +18,7 @@
       "scope": "React",
       "category": "Components",
       "aliases": [],
-      "description": "Pass data and nested UI from a parent into a child component; the child should not mutate those inputs.\n\n```jsx\nfunction Card({ title, children }) {\n  return <section><h2>{title}</h2>{children}</section>;\n}\n```"
+      "description": "A reusable Card shouldn't need to know where its title or contents came from. Its parent supplies those values as props; the same component can represent many different cards without owning their data.\n\n```jsx\nfunction Card({ title, children }) {\n  return <section><h2>{title}</h2>{children}</section>;\n}\n```"
     },
     {
       "id": "react-list-rendering",
@@ -27,7 +27,7 @@
       "scope": "React",
       "category": "Components",
       "aliases": [],
-      "description": "Transform data into UI elements and give each item a stable identity so React can track it across insertions and reordering.\n\n```jsx\nfunction List({ items }) {\n  return <ul>{items.map(item => <li key={item.id}>{item.name}</li>)}</ul>;\n}\n```"
+      "description": "If a user deletes the first item of a list, React needs to know the remaining items are still the same objects conceptually. Stable keys tie component identity to the data instead of its current position, preserving state through reordering.\n\n```jsx\nfunction List({ items }) {\n  return <ul>{items.map(item => <li key={item.id}>{item.name}</li>)}</ul>;\n}\n```"
     },
     {
       "id": "react-conditional-rendering",
@@ -36,7 +36,7 @@
       "scope": "React",
       "category": "Components",
       "aliases": [],
-      "description": "Choose which UI subtree appears based on application state, such as loading versus completed results.\n\n```jsx\nreturn isLoading ? <Spinner /> : <Results />;\n```"
+      "description": "A loading screen and completed results are two possible descriptions of the same region. Choose which subtree to return from the current state instead of manually creating and removing DOM nodes.\n\n```jsx\nreturn isLoading ? <Spinner /> : <Results />;\n```"
     },
     {
       "id": "react-controlled-input",
@@ -45,7 +45,7 @@
       "scope": "React",
       "category": "Components",
       "aliases": [],
-      "description": "Make React state the source of truth for a form field, updating it whenever the user edits the input.\n\n```jsx\nconst [name, setName] = useState('');\nreturn <input value={name} onChange={e => setName(e.target.value)} />;\n```"
+      "description": "Suppose the search field also drives a results filter and a clear button. Keep its text in React state, feed that value into the input, and update it on edits. Now all three behaviors share the same source of truth.\n\n```jsx\nconst [name, setName] = useState('');\nreturn <input value={name} onChange={e => setName(e.target.value)} />;\n```"
     },
     {
       "id": "react-lifting-state",
@@ -54,7 +54,7 @@
       "scope": "React",
       "category": "Components",
       "aliases": [],
-      "description": "Move shared state into a common ancestor so multiple components can coordinate through one authoritative value.\n\n```jsx\nfunction Parent() {\n  const [value, setValue] = useState('');\n  return <Editor value={value} onChange={setValue} />;\n}\n```"
+      "description": "Two sibling components may need the same selection, but neither should maintain an independent copy that can drift. Store it in their common parent and give both the value and a way to request changes.\n\n```jsx\nfunction Parent() {\n  const [value, setValue] = useState('');\n  return <Editor value={value} onChange={setValue} />;\n}\n```"
     },
     {
       "id": "react-usestate",
@@ -63,7 +63,7 @@
       "scope": "React",
       "category": "State and effects",
       "aliases": [],
-      "description": "Store a value across renders; updating it requests a new render, and functional updates derive from the previous queued value.\n\n```jsx\nconst [count, setCount] = useState(0);\nreturn <button onClick={() => setCount(c => c + 1)}>{count}</button>;\n```"
+      "description": "A component function runs again when rendering; ordinary local variables do not remember previous renders. useState supplies persistent state and a setter that requests another render. Use a functional updater when the next value depends on the previous queued value.\n\n```jsx\nconst [count, setCount] = useState(0);\nreturn <button onClick={() => setCount(c => c + 1)}>{count}</button>;\n```"
     },
     {
       "id": "react-immutable-update",
@@ -72,7 +72,7 @@
       "scope": "React",
       "category": "State and effects",
       "aliases": [],
-      "description": "Replace changed objects and arrays rather than mutating existing state so React can detect changes reliably.\n\n```jsx\nsetItems(items => items.map(x => x.id === id ? { ...x, done: true } : x));\n```"
+      "description": "If you change a nested object in place and return the same reference, React may not realize state changed. Construct a new container and replace only the changed item; unchanged objects can retain their identity.\n\n```jsx\nsetItems(items => items.map(x => x.id === id ? { ...x, done: true } : x));\n```"
     },
     {
       "id": "react-useeffect",
@@ -81,7 +81,7 @@
       "scope": "React",
       "category": "State and effects",
       "aliases": [],
-      "description": "Synchronize with an external system; cleanup reverses setup. Do not use effects merely to derive render data.\n\n```jsx\nuseEffect(() => {\n  const connection = connect(roomId);\n  return () => connection.disconnect();\n}, [roomId]);\n```"
+      "description": "A chat panel might need to connect to a server when opened and disconnect when its room changes. useEffect synchronizes the rendered component with that external resource; the cleanup reverses the prior setup. Calculations that only derive display data usually belong in rendering instead.\n\n```jsx\nuseEffect(() => {\n  const connection = connect(roomId);\n  return () => connection.disconnect();\n}, [roomId]);\n```"
     },
     {
       "id": "react-useref",
@@ -90,7 +90,7 @@
       "scope": "React",
       "category": "State and effects",
       "aliases": [],
-      "description": "Keep a mutable reference across renders without requesting a new render; useful for DOM handles and nonvisual bookkeeping.\n\n```jsx\nconst input = useRef(null);\nreturn <><input ref={input} /><button onClick={() => input.current.focus()}>Focus</button></>;\n```"
+      "description": "A timer ID or DOM input handle must survive repeated renders but changing it need not redraw the UI. A ref is a persistent mutable container for such bookkeeping, not a replacement for state that drives rendering.\n\n```jsx\nconst input = useRef(null);\nreturn <><input ref={input} /><button onClick={() => input.current.focus()}>Focus</button></>;\n```"
     },
     {
       "id": "react-usereducer",
@@ -99,7 +99,7 @@
       "scope": "React",
       "category": "State and effects",
       "aliases": [],
-      "description": "Centralize related state transitions in a reducer that computes the next state from the current state and an action.\n\n```jsx\nfunction reducer(state, action) {\n  return action.type === 'increment' ? state + 1 : state;\n}\nconst [count, dispatch] = useReducer(reducer, 0);\n```"
+      "description": "When several actions can change related state, scattered setters make it harder to see which transitions are legal. A reducer centralizes the state-transition function: given the current state and an action, compute the next state.\n\n```jsx\nfunction reducer(state, action) {\n  return action.type === 'increment' ? state + 1 : state;\n}\nconst [count, dispatch] = useReducer(reducer, 0);\n```"
     },
     {
       "id": "react-usecontext",
@@ -108,7 +108,7 @@
       "scope": "React",
       "category": "State and effects",
       "aliases": [],
-      "description": "Read a value supplied by an ancestor without manually passing it through every intervening component.\n\n```jsx\nconst Theme = createContext('light');\nfunction Child() { return <p>{useContext(Theme)}</p>; }\n// Parent: <Theme.Provider value=\"dark\"><Child /></Theme.Provider>\n```"
+      "description": "A deeply nested button may need the application's theme, but passing theme through every intermediary component creates plumbing. Context lets descendants read the nearest provider's value directly; provider updates can still trigger consumers to render.\n\n```jsx\nconst Theme = createContext('light');\nfunction Child() { return <p>{useContext(Theme)}</p>; }\n// Parent: <Theme.Provider value=\"dark\"><Child /></Theme.Provider>\n```"
     },
     {
       "id": "react-custom-hook",
@@ -117,7 +117,7 @@
       "scope": "React",
       "category": "State and effects",
       "aliases": [],
-      "description": "Package reusable stateful behavior and effect lifecycle logic into a function that components can call.\n\n```jsx\nfunction useOnline() {\n  const [online, setOnline] = useState(navigator.onLine);\n  useEffect(() => {\n    const update = () => setOnline(navigator.onLine);\n    window.addEventListener('online', update);\n    window.addEventListener('offline', update);\n    return () => { window.removeEventListener('online', update); window.removeEventListener('offline', update); };\n  }, []);\n  return online;\n}\n```"
+      "description": "Several screens may need to know whether the device is online. Extract the state, subscription and cleanup into a hook so each screen can reuse the mechanism without duplicating its lifecycle code. Separate calls normally have separate state.\n\n```jsx\nfunction useOnline() {\n  const [online, setOnline] = useState(navigator.onLine);\n  useEffect(() => {\n    const update = () => setOnline(navigator.onLine);\n    window.addEventListener('online', update);\n    window.addEventListener('offline', update);\n    return () => { window.removeEventListener('online', update); window.removeEventListener('offline', update); };\n  }, []);\n  return online;\n}\n```"
     },
     {
       "id": "react-usememo",
@@ -126,7 +126,7 @@
       "scope": "React",
       "category": "Rendering and performance",
       "aliases": [],
-      "description": "Performance optimization, not a semantic guarantee.\n\n```jsx\nconst visible = useMemo(() => items.filter(x => x.active), [items]);\n```"
+      "description": "Suppose filtering thousands of items is expensive but the input data and filter are unchanged during an unrelated render. useMemo lets React reuse the calculated result. It is a performance optimization, not a correctness requirement.\n\n```jsx\nconst visible = useMemo(() => items.filter(x => x.active), [items]);\n```"
     },
     {
       "id": "react-usecallback",
@@ -135,7 +135,7 @@
       "scope": "React",
       "category": "Rendering and performance",
       "aliases": [],
-      "description": "Caches function identity, not the result of calling it.\n\n```jsx\nconst onSave = useCallback(() => save(documentId), [documentId]);\n```"
+      "description": "If a memoized child receives a newly created function every render, its props may appear changed even when the behavior is the same. useCallback can retain function identity while dependencies stay unchanged; it does not cache the function's result.\n\n```jsx\nconst onSave = useCallback(() => save(documentId), [documentId]);\n```"
     },
     {
       "id": "react-memo",
@@ -144,7 +144,7 @@
       "scope": "React",
       "category": "Rendering and performance",
       "aliases": [],
-      "description": "Allow React to skip rendering a component when its props are unchanged; this is an optimization, not a guarantee.\n\n```jsx\nconst Row = memo(function Row({ name }) { return <li>{name}</li>; });\n```"
+      "description": "A parent may redraw frequently while an expensive child receives identical props. memo allows React to skip that child's render in suitable cases; the child's own state and context can still require rendering.\n\n```jsx\nconst Row = memo(function Row({ name }) { return <li>{name}</li>; });\n```"
     },
     {
       "id": "react-suspense",
@@ -153,7 +153,7 @@
       "scope": "React",
       "category": "Rendering and performance",
       "aliases": [],
-      "description": "Show fallback UI while a compatible child is suspended, such as a lazily loaded component.\n\n```jsx\nconst Panel = lazy(() => import('./Panel.jsx'));\nreturn <Suspense fallback={<p>Loading...</p>}><Panel /></Suspense>;\n```"
+      "description": "A lazily imported panel cannot render until its code arrives. Place a Suspense boundary around it so React can display useful fallback UI instead of leaving that region unresolved. It does not automatically handle every arbitrary asynchronous request.\n\n```jsx\nconst Panel = lazy(() => import('./Panel.jsx'));\nreturn <Suspense fallback={<p>Loading...</p>}><Panel /></Suspense>;\n```"
     },
     {
       "id": "react-usetransition",
@@ -162,7 +162,7 @@
       "scope": "React",
       "category": "Rendering and performance",
       "aliases": [],
-      "description": "Marks non-urgent updates; pending reflects transition work.\n\n```jsx\nconst [pending, startTransition] = useTransition();\nfunction select(tab) { startTransition(() => setTab(tab)); }\n```"
+      "description": "A tab change might trigger an expensive render while the user is still typing. Mark the tab update as non-urgent so React can prioritize more immediate interaction; transitions do not move CPU-heavy synchronous calculations to another thread.\n\n```jsx\nconst [pending, startTransition] = useTransition();\nfunction select(tab) { startTransition(() => setTab(tab)); }\n```"
     },
     {
       "id": "react-portal",
@@ -171,7 +171,7 @@
       "scope": "React",
       "category": "Rendering and performance",
       "aliases": [],
-      "description": "Render a subtree into a different DOM container while preserving its position in the React component tree; useful for dialogs.\n\n```jsx\nreturn createPortal(<Dialog />, document.body);\n```"
+      "description": "A dialog nested in a clipped panel may need to appear above the whole page. A portal places its DOM elsewhere while retaining React ancestry, context and React event propagation.\n\n```jsx\nreturn createPortal(<Dialog />, document.body);\n```"
     },
     {
       "id": "react-createroot",
@@ -180,7 +180,7 @@
       "scope": "React",
       "category": "Rendering and performance",
       "aliases": [],
-      "description": "Attach React to a DOM container and start rendering the application's component tree.\n\n```jsx\nimport { createRoot } from 'react-dom/client';\ncreateRoot(document.getElementById('root')).render(<App />);\n```"
+      "description": "A plain HTML element is not yet a React application. createRoot establishes the rendering root; React then manages the UI inside that container from the component tree.\n\n```jsx\nimport { createRoot } from 'react-dom/client';\ncreateRoot(document.getElementById('root')).render(<App />);\n```"
     },
     {
       "id": "react-react",

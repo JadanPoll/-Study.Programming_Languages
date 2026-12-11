@@ -33,7 +33,7 @@
         "rust-non-lexical-lifetimes",
         "rust-aliasing-discipline"
       ],
-      "description": "Assignment of a non-Copy value transfers ownership; the original binding can no longer be used.\n\n```rust\nlet a = String::from(\"hello\");\nlet b = a;\nprintln!(\"{b}\");\n// println!(\"{a}\"); // moved value\n```"
+      "description": "If a String allocation has two unrestricted owners, which one should free it? Rust transfers ownership of non-Copy values on assignment, making the original binding unusable. The compiler can then reject accidental use-after-move without a tracing garbage collector.\n\n```rust\nlet a = String::from(\"hello\");\nlet b = a;\nprintln!(\"{b}\");\n// println!(\"{a}\"); // moved value\n```"
     },
     {
       "id": "rust-move-semantics",
@@ -52,7 +52,7 @@
         "rust-lifetime-parameter",
         "rust-copy-trait"
       ],
-      "description": "Transfers ownership of a non-Copy value."
+      "description": "Passing a non-Copy value by value hands responsibility for it to the recipient. If the caller still needs access afterward, borrow it or return ownership rather than trying to keep using the moved binding."
     },
     {
       "id": "rust-immutable-borrow",
@@ -72,7 +72,7 @@
         "rust-lifetime-parameter",
         "rust-copy-trait"
       ],
-      "description": "Shared reference without ownership transfer."
+      "description": "A function that only needs to read a String should not have to take responsibility for freeing it. A shared reference temporarily provides access while ownership stays with the caller."
     },
     {
       "id": "rust-mutable-borrow",
@@ -92,7 +92,7 @@
         "rust-lifetime-parameter",
         "rust-copy-trait"
       ],
-      "description": "A mutable reference permits mutation and excludes conflicting borrows during its live range.\n\n```rust\nfn bump(x: &mut i32) { *x += 1; }\nlet mut n = 0;\nbump(&mut n);\nassert_eq!(n, 1);\n```"
+      "description": "If a function needs to change a caller's value, give it an exclusive mutable reference rather than ownership. Rust rejects conflicting accesses during the borrow's live range, avoiding simultaneous mutable aliasing.\n\n```rust\nfn bump(x: &mut i32) { *x += 1; }\nlet mut n = 0;\nbump(&mut n);\nassert_eq!(n, 1);\n```"
     },
     {
       "id": "rust-borrow-checker",
@@ -114,7 +114,7 @@
         "rust-non-lexical-lifetimes",
         "rust-aliasing-discipline"
       ],
-      "description": "Checks reference validity, moves and conflicting borrows at compile time."
+      "description": "Imagine keeping a reference into a vector while another operation reallocates the vector. The borrow checker tracks reference use and ownership to reject patterns that could leave dangling or conflicting references before execution."
     },
     {
       "id": "rust-lifetime-parameter",
@@ -134,7 +134,7 @@
         "rust-borrow-checker",
         "rust-copy-trait"
       ],
-      "description": "A lifetime parameter relates reference validity; it does not extend the lifetime of an object.\n\n```rust\nfn first<'a>(x: &'a str, _: &str) -> &'a str {\n    x\n}\n```"
+      "description": "If a function returns one of its borrowed inputs, callers need to know which input must remain alive while they use the result. A lifetime parameter expresses that relationship; it does not extend the lifetime of the underlying allocation.\n\n```rust\nfn first<'a>(x: &'a str, _: &str) -> &'a str {\n    x\n}\n```"
     },
     {
       "id": "rust-copy-trait",
@@ -153,7 +153,7 @@
         "rust-borrow-checker",
         "rust-lifetime-parameter"
       ],
-      "description": "Values can be implicitly copied instead of moved."
+      "description": "Small values such as integers can be duplicated when assigned, leaving both bindings usable. Types implementing Copy permit that implicit operation; an owning String does not, because blindly copying its representation would duplicate ownership."
     },
     {
       "id": "rust-clone-trait",
@@ -172,7 +172,7 @@
         "rust-borrow-checker",
         "rust-lifetime-parameter"
       ],
-      "description": "Explicit duplication; cost and behavior depend on the implementation."
+      "description": "When you really need a second value rather than moving the first, clone makes duplication explicit. Its implementation determines what gets copied: cloning an Rc shares ownership, while cloning a String copies its contents."
     },
     {
       "id": "rust-drop-trait",
@@ -191,7 +191,7 @@
         "rust-refcell",
         "rust-mutex"
       ],
-      "description": "Drop runs when a value is destroyed, making resource cleanup scope-driven.\n\n```rust\nstruct Guard;\nimpl Drop for Guard {\n    fn drop(&mut self) { println!(\"released\"); }\n}\nlet _g = Guard;\n```"
+      "description": "When a file handle, allocation or lock guard leaves scope, cleanup should happen even on an early return. Drop attaches resource release to value destruction, making ownership a resource-management mechanism as well as a memory-safety rule.\n\n```rust\nstruct Guard;\nimpl Drop for Guard {\n    fn drop(&mut self) { println!(\"released\"); }\n}\nlet _g = Guard;\n```"
     },
     {
       "id": "rust-box",
@@ -209,7 +209,7 @@
         "rust-refcell",
         "rust-mutex"
       ],
-      "description": "Owns a heap allocation."
+      "description": "A recursive List cannot contain another full List directly because its size would be unbounded. A Box holds the recursive value on the heap behind a fixed-size owning pointer, giving the enclosing type finite size."
     },
     {
       "id": "rust-rc",
@@ -228,7 +228,7 @@
         "rust-refcell",
         "rust-mutex"
       ],
-      "description": "Rc shares ownership within one thread; cloning increments the strong reference count.\n\n```rust\nuse std::rc::Rc;\nlet a = Rc::new(String::from(\"shared\"));\nlet b = Rc::clone(&a);\nassert_eq!(Rc::strong_count(&b), 2);\n```"
+      "description": "Several objects on one thread may need to share an immutable value without choosing one permanent owner. Rc counts strong references and releases the value when the last disappears; cycles can prevent cleanup.\n\n```rust\nuse std::rc::Rc;\nlet a = Rc::new(String::from(\"shared\"));\nlet b = Rc::clone(&a);\nassert_eq!(Rc::strong_count(&b), 2);\n```"
     },
     {
       "id": "rust-arc",
@@ -247,7 +247,7 @@
         "rust-refcell",
         "rust-mutex"
       ],
-      "description": "Arc shares ownership across threads when the contained type permits it; it does not itself make mutation safe.\n\n```rust\nuse std::sync::Arc;\nlet a = Arc::new(42);\nlet b = Arc::clone(&a);\nlet t = std::thread::spawn(move || *b);\nassert_eq!(t.join().unwrap(), 42);\n```"
+      "description": "When ownership must cross threads, Arc uses atomic reference counting so multiple threads can retain the same allocation safely under appropriate type bounds. Sharing ownership does not itself make mutation synchronized; combine it with a Mutex when needed.\n\n```rust\nuse std::sync::Arc;\nlet a = Arc::new(42);\nlet b = Arc::clone(&a);\nlet t = std::thread::spawn(move || *b);\nassert_eq!(t.join().unwrap(), 42);\n```"
     },
     {
       "id": "rust-refcell",
@@ -265,7 +265,7 @@
         "rust-arc",
         "rust-mutex"
       ],
-      "description": "RefCell checks borrow rules at runtime instead of compile time; conflicting borrows panic.\n\n```rust\nuse std::cell::RefCell;\nlet x = RefCell::new(1);\n*x.borrow_mut() += 1;\nassert_eq!(*x.borrow(), 2);\n```"
+      "description": "Sometimes the compiler cannot prove that a shared object is only mutated under exclusive access even though your design ensures it. RefCell checks the borrow rules at runtime instead; violating them panics rather than creating an unrestricted mutable alias.\n\n```rust\nuse std::cell::RefCell;\nlet x = RefCell::new(1);\n*x.borrow_mut() += 1;\nassert_eq!(*x.borrow(), 2);\n```"
     },
     {
       "id": "rust-mutex",
@@ -283,7 +283,7 @@
         "rust-arc",
         "rust-refcell"
       ],
-      "description": "Mutex guards exclusive access to shared state across threads; the guard releases the lock on drop.\n\n```rust\nuse std::sync::Mutex;\nlet x = Mutex::new(0);\n{ let mut g = x.lock().unwrap(); *g += 1; }\nassert_eq!(*x.lock().unwrap(), 1);\n```"
+      "description": "Two threads sharing a counter need more than shared ownership: their updates must not conflict. A Mutex grants exclusive access through a guard; dropping the guard releases the lock automatically, including on ordinary early exits.\n\n```rust\nuse std::sync::Mutex;\nlet x = Mutex::new(0);\n{ let mut g = x.lock().unwrap(); *g += 1; }\nassert_eq!(*x.lock().unwrap(), 1);\n```"
     },
     {
       "id": "rust-slice",
@@ -302,7 +302,7 @@
         "rust-enum",
         "rust-pattern-matching"
       ],
-      "description": "A slice is a borrowed view of contiguous elements, not an owning collection.\n\n```rust\nfn sum(xs: &[i32]) -> i32 { xs.iter().sum() }\nlet xs = [1, 2, 3];\nassert_eq!(sum(&xs[1..]), 5);\n```"
+      "description": "A function that sums part of an array need not own or copy the whole collection. A slice describes a contiguous borrowed range, so the same function can operate on arrays and vector subsections.\n\n```rust\nfn sum(xs: &[i32]) -> i32 { xs.iter().sum() }\nlet xs = [1, 2, 3];\nassert_eq!(sum(&xs[1..]), 5);\n```"
     },
     {
       "id": "rust-string-and-str",
@@ -322,7 +322,7 @@
         "rust-enum",
         "rust-pattern-matching"
       ],
-      "description": "String owns UTF-8 data; &str borrows a UTF-8 string slice. Byte length need not equal character count.\n\n```rust\nlet s = String::from(\"é\");\nlet view: &str = &s;\nassert_eq!(view.len(), 2);\nassert_eq!(view.chars().count(), 1);\n```"
+      "description": "An owning String can grow and release its own UTF-8 buffer, while &str borrows a string region. Byte length and character count can differ; indexing arbitrary byte positions may split a character.\n\n```rust\nlet s = String::from(\"é\");\nlet view: &str = &s;\nassert_eq!(view.len(), 2);\nassert_eq!(view.chars().count(), 1);\n```"
     },
     {
       "id": "rust-vec",
@@ -341,7 +341,7 @@
         "rust-enum",
         "rust-pattern-matching"
       ],
-      "description": "Growable contiguous owning buffer."
+      "description": "When the number of elements isn't known up front, Vec owns a growable contiguous buffer. Expanding it may move the allocation, so Rust prevents holding incompatible references across operations that can reallocate it."
     },
     {
       "id": "rust-struct",
@@ -377,7 +377,7 @@
         "rust-struct",
         "rust-pattern-matching"
       ],
-      "description": "An enum expresses alternatives with variant-specific data.\n\n```rust\nenum Message { Quit, Text(String) }\nlet m = Message::Text(\"hi\".into());\nmatch m {\n    Message::Quit => (),\n    Message::Text(s) => println!(\"{s}\"),\n}\n```"
+      "description": "A message may contain text or be a quit signal. Instead of a tag plus unrelated fields that might form invalid combinations, an enum pairs each variant with exactly its own data; matching exposes those cases.\n\n```rust\nenum Message { Quit, Text(String) }\nlet m = Message::Text(\"hi\".into());\nmatch m {\n    Message::Quit => (),\n    Message::Text(s) => println!(\"{s}\"),\n}\n```"
     },
     {
       "id": "rust-option",
@@ -394,7 +394,7 @@
         "rust-result",
         "rust-question-mark-operator"
       ],
-      "description": "Sum type for present or absent values."
+      "description": "A search may return a value or no value. Option represents that distinction in the type, forcing callers to handle absence rather than treating every pointer-like value as valid."
     },
     {
       "id": "rust-result",
@@ -411,7 +411,7 @@
         "rust-option",
         "rust-question-mark-operator"
       ],
-      "description": "Sum type for success or error."
+      "description": "A file read returns data or an explanation of failure. Result makes both possibilities explicit values so callers can recover, propagate the error or intentionally choose a panic."
     },
     {
       "id": "rust-question-mark-operator",
@@ -427,7 +427,7 @@
         "rust-option",
         "rust-result"
       ],
-      "description": "The ? operator returns early on a residual such as Err, converting the error when needed.\n\n```rust\nfn twice(s: &str) -> Result<i32, std::num::ParseIntError> {\n    let n: i32 = s.parse()?;\n    Ok(n * 2)\n}\n```"
+      "description": "A function performing several fallible operations should not require a large match block around each one merely to return errors. ? unwraps success and returns early on failure, converting the error when the types permit it.\n\n```rust\nfn twice(s: &str) -> Result<i32, std::num::ParseIntError> {\n    let n: i32 = s.parse()?;\n    Ok(n * 2)\n}\n```"
     },
     {
       "id": "rust-pattern-matching",
@@ -465,7 +465,7 @@
         "rust-closure",
         "rust-macro-rules"
       ],
-      "description": "A trait specifies behavior that different types can implement.\n\n```rust\ntrait Area { fn area(&self) -> u32; }\nstruct Square(u32);\nimpl Area for Square {\n    fn area(&self) -> u32 { self.0 * self.0 }\n}\n```"
+      "description": "A drawing function can operate on any object that supplies area without needing to know every concrete shape. A trait declares the required behavior and implementations provide the methods for each type.\n\n```rust\ntrait Area { fn area(&self) -> u32; }\nstruct Square(u32);\nimpl Area for Square {\n    fn area(&self) -> u32 { self.0 * self.0 }\n}\n```"
     },
     {
       "id": "rust-trait-bound",
@@ -485,7 +485,7 @@
         "rust-closure",
         "rust-macro-rules"
       ],
-      "description": "Constrain a generic type to operations guaranteed by traits.\n\n```rust\nfn twice<T>(x: T) -> T\nwhere T: Copy + std::ops::Add<Output = T> {\n    x + x\n}\n```"
+      "description": "A generic addition function cannot assume every possible type supports addition. A trait bound restricts the accepted types and gives the implementation a compile-time guarantee that the required operation exists.\n\n```rust\nfn twice<T>(x: T) -> T\nwhere T: Copy + std::ops::Add<Output = T> {\n    x + x\n}\n```"
     },
     {
       "id": "rust-trait-object",
@@ -509,7 +509,7 @@
         "rust-vtable",
         "rust-code-bloat"
       ],
-      "description": "A reference or owning pointer to dyn Trait permits runtime dispatch to different concrete types.\n\n```rust\nfn show(x: &dyn std::fmt::Display) {\n    println!(\"{x}\");\n}\nshow(&42);\nshow(&\"hello\");\n```"
+      "description": "Sometimes the concrete type of a shape is only known at runtime, and you need to hold different shapes behind one interface. dyn Trait provides dynamic dispatch through a trait object's method table, unlike statically specialized generics.\n\n```rust\nfn show(x: &dyn std::fmt::Display) {\n    println!(\"{x}\");\n}\nshow(&42);\nshow(&\"hello\");\n```"
     },
     {
       "id": "rust-associated-type",
@@ -528,7 +528,7 @@
         "rust-closure",
         "rust-macro-rules"
       ],
-      "description": "A trait implementation selects a type associated with the implementation.\n\n```rust\ntrait Source {\n    type Item;\n    fn get(&self) -> Self::Item;\n}\nimpl Source for i32 {\n    type Item = i32;\n    fn get(&self) -> i32 { *self }\n}\n```"
+      "description": "An iterator's output type belongs to its implementation: an iterator over integers should yield integers. Associated types express this relationship in a trait without forcing callers to supply an unrelated extra type parameter.\n\n```rust\ntrait Source {\n    type Item;\n    fn get(&self) -> Self::Item;\n}\nimpl Source for i32 {\n    type Item = i32;\n    fn get(&self) -> i32 { *self }\n}\n```"
     },
     {
       "id": "rust-iterator",
@@ -549,7 +549,7 @@
         "rust-closure",
         "rust-macro-rules"
       ],
-      "description": "Iterator adapters describe lazy transformations; a consumer drives iteration.\n\n```rust\nlet xs = vec![1, 2, 3, 4];\nlet ys: Vec<_> = xs.iter().filter(|&&x| x % 2 == 0)\n    .map(|&x| x * 10).collect();\nassert_eq!(ys, vec![20, 40]);\n```"
+      "description": "Filtering and transforming a collection needn't allocate a new buffer at every intermediate stage. Iterator adapters describe lazy operations that execute when a consumer such as collect or sum pulls elements.\n\n```rust\nlet xs = vec![1, 2, 3, 4];\nlet ys: Vec<_> = xs.iter().filter(|&&x| x % 2 == 0)\n    .map(|&x| x * 10).collect();\nassert_eq!(ys, vec![20, 40]);\n```"
     },
     {
       "id": "rust-closure",
@@ -570,7 +570,7 @@
         "rust-iterator",
         "rust-macro-rules"
       ],
-      "description": "Closures capture environment variables by borrow or move; the capture affects callable traits.\n\n```rust\nlet mut n = 0;\nlet mut bump = || { n += 1; };\nbump();\nassert_eq!(n, 1);\n```"
+      "description": "A callback may need access to variables from the function creating it. Rust closures capture by borrowing or moving values as needed; how a closure uses those captures determines whether it implements Fn, FnMut or FnOnce.\n\n```rust\nlet mut n = 0;\nlet mut bump = || { n += 1; };\nbump();\nassert_eq!(n, 1);\n```"
     },
     {
       "id": "rust-async-await",
@@ -588,7 +588,7 @@
         "rust-thread-spawn",
         "rust-channel"
       ],
-      "description": "Calling an async function constructs a future; an executor polls it to make progress.\n\n```rust\nasync fn fetch_value() -> u32 { 42 }\nasync fn doubled() -> u32 {\n    fetch_value().await * 2\n}\n// Execute with an async runtime.\n```"
+      "description": "A network operation can wait without dedicating a thread to that wait. Calling an async function creates a Future; an executor polls it, resuming its state when progress is possible. CPU-heavy synchronous work still needs appropriate scheduling.\n\n```rust\nasync fn fetch_value() -> u32 { 42 }\nasync fn doubled() -> u32 {\n    fetch_value().await * 2\n}\n// Execute with an async runtime.\n```"
     },
     {
       "id": "rust-send-and-sync",
@@ -605,7 +605,7 @@
         "rust-thread-spawn",
         "rust-channel"
       ],
-      "description": "Send permits ownership transfer across threads; Sync permits shared references across threads.\n\n```rust\nfn assert_send_sync<T: Send + Sync>() {}\nassert_send_sync::<std::sync::Arc<u32>>();\n// assert_send_sync::<std::rc::Rc<u32>>(); // rejected\n```"
+      "description": "A type might be safe to move into another thread but unsafe to share by reference across threads. Send and Sync distinguish those two guarantees, allowing the compiler to reject unsuitable ownership or sharing patterns.\n\n```rust\nfn assert_send_sync<T: Send + Sync>() {}\nassert_send_sync::<std::sync::Arc<u32>>();\n// assert_send_sync::<std::rc::Rc<u32>>(); // rejected\n```"
     },
     {
       "id": "rust-thread-spawn",
@@ -637,7 +637,7 @@
         "rust-send-and-sync",
         "rust-thread-spawn"
       ],
-      "description": "Transfer values between threads through a channel instead of sharing mutable data.\n\n```rust\nlet (tx, rx) = std::sync::mpsc::channel();\nstd::thread::spawn(move || tx.send(7).unwrap());\nassert_eq!(rx.recv().unwrap(), 7);\n```"
+      "description": "Instead of letting several threads directly mutate one data structure, send messages to a task that owns it. A channel transfers values through a queue-like interface, turning synchronization of shared state into explicit communication.\n\n```rust\nlet (tx, rx) = std::sync::mpsc::channel();\nstd::thread::spawn(move || tx.send(7).unwrap());\nassert_eq!(rx.recv().unwrap(), 7);\n```"
     },
     {
       "id": "rust-unsafe-rust",
@@ -653,7 +653,7 @@
         "rust-no-std",
         "rust-ffi"
       ],
-      "description": "Unsafe operations require the programmer to uphold invariants the compiler cannot verify.\n\n```rust\nlet x = 42;\nlet p = &x as *const i32;\n// SAFETY: p points to a live, aligned i32.\nassert_eq!(unsafe { *p }, 42);\n```"
+      "description": "Low-level code may need to dereference a raw pointer whose validity cannot be proven by the compiler. unsafe permits specific operations, not arbitrary freedom from Rust's rules; the programmer must uphold their safety contracts to protect callers.\n\n```rust\nlet x = 42;\nlet p = &x as *const i32;\n// SAFETY: p points to a live, aligned i32.\nassert_eq!(unsafe { *p }, 42);\n```"
     },
     {
       "id": "rust-no-std",
@@ -668,7 +668,7 @@
         "rust-unsafe-rust",
         "rust-ffi"
       ],
-      "description": "A no_std crate uses core rather than the standard library; a binary needs target-specific startup and panic support.\n\n```rust\n#![no_std]\npub fn checksum(bytes: &[u8]) -> u8 {\n    bytes.iter().fold(0, |a, &b| a.wrapping_add(b))\n}\n```"
+      "description": "On a microcontroller there may be no operating system or standard filesystem/thread APIs. no_std lets Rust use core functionality without linking std; startup, panic handling and allocation support depend on the target.\n\n```rust\n#![no_std]\npub fn checksum(bytes: &[u8]) -> u8 {\n    bytes.iter().fold(0, |a, &b| a.wrapping_add(b))\n}\n```"
     },
     {
       "id": "rust-ffi",
@@ -688,7 +688,7 @@
         "rust-repr-c",
         "rust-safe-abstraction"
       ],
-      "description": "An extern C function uses a C-compatible calling convention; cross-language types and ownership require care.\n\n```rust\npub extern \"C\" fn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n```"
+      "description": "An existing C library can provide functionality you do not want to rewrite in Rust. A C ABI function boundary makes the calling convention interoperable, but layout, ownership and pointer validity still require explicit agreements.\n\n```rust\npub extern \"C\" fn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n```"
     },
     {
       "id": "rust-cargo",
@@ -704,7 +704,7 @@
         "rust-rustc",
         "rust-unit-test"
       ],
-      "description": "Package manager and build tool."
+      "description": "A Rust project usually needs more than one compiler invocation: dependencies, build profiles and tests must be coordinated. Cargo reads the package manifest and manages those build relationships."
     },
     {
       "id": "rust-rustc",
@@ -719,7 +719,7 @@
         "rust-cargo",
         "rust-unit-test"
       ],
-      "description": "Rust compiler."
+      "description": "Cargo orchestrates builds, while rustc actually checks and compiles Rust code. Inspecting MIR or emitted assembly can reveal how high-level ownership and abstraction become lower-level operations."
     },
     {
       "id": "rust-unit-test",
@@ -754,7 +754,7 @@
         "rust-iterator",
         "rust-closure"
       ],
-      "description": "A declarative macro expands matched token patterns into syntax.\n\n```rust\nmacro_rules! twice {\n    ($x:expr) => {{ let v = $x; v + v }};\n}\nassert_eq!(twice!(3), 6);\n```"
+      "description": "If a repeated code pattern cannot be expressed conveniently as an ordinary function, a declarative macro can match syntax tokens and generate Rust code at compile time. It operates on syntax rather than executing a runtime function.\n\n```rust\nmacro_rules! twice {\n    ($x:expr) => {{ let v = $x; v + v }};\n}\nassert_eq!(twice!(3), 6);\n```"
     },
     {
       "id": "rust-systems-programming",
@@ -941,7 +941,7 @@
       "category": "Foundations",
       "aliases": [],
       "related_ids": [],
-      "description": "A string literal can be borrowed for the entire program; a 'static bound on a type is a different claim.\n\n```rust\nlet message: &'static str = \"hello\";\n```"
+      "description": "A string literal lives for the entire program, so a reference to it can be 'static. A T: 'static bound instead means the type contains no borrowed data that requires a shorter lifetime; it does not force every value of that type to live forever.\n\n```rust\nlet message: &'static str = \"hello\";\n```"
     },
     {
       "id": "rust-lifetime-elision",
@@ -969,7 +969,7 @@
       "category": "Foundations",
       "aliases": [],
       "related_ids": [],
-      "description": "A defect in compiler or library soundness can violate a guarantee intended for safe Rust."
+      "description": "Rust promises that safe programs cannot violate certain memory rules. A compiler or library defect can break that promise even if the caller writes no unsafe block; this is distinct from an ordinary application logic error."
     },
     {
       "id": "rust-reference-count-cycle",
@@ -979,7 +979,7 @@
       "category": "Resource management",
       "aliases": [],
       "related_ids": [],
-      "description": "Strong reference cycles can keep allocations alive; memory safety does not imply leak freedom."
+      "description": "Two Rc-owned objects can each retain the other after all outside references disappear. Their counts never reach zero, so memory remains allocated even though no useful owner can reach them. Weak references can break ownership cycles."
     },
     {
       "id": "rust-weak",
@@ -1079,7 +1079,7 @@
       "category": "Syntax and types",
       "aliases": [],
       "related_ids": [],
-      "description": "A new binding may have a different type, unlike assigning to a mutable binding.\n\n```rust\nlet x = \"42\";\nlet x: u32 = x.parse().unwrap();\n```"
+      "description": "You may parse an input string into a number and want to keep using the name input. A new let binding can shadow the old one with a different type; ordinary assignment cannot change a binding's declared type.\n\n```rust\nlet x = \"42\";\nlet x: u32 = x.parse().unwrap();\n```"
     },
     {
       "id": "rust-expression-oriented-syntax",
@@ -1107,7 +1107,7 @@
       "category": "Syntax and types",
       "aliases": [],
       "related_ids": [],
-      "description": "Apply an additional condition to a matched pattern.\n\n```rust\nmatch Some(5) {\n    Some(n) if n > 0 => println!(\"positive\"),\n    _ => (),\n}\n```"
+      "description": "A variant may match structurally but still require a value-dependent condition before a particular action applies. A match guard adds that condition without making the constructor itself more specific.\n\n```rust\nmatch Some(5) {\n    Some(n) if n > 0 => println!(\"positive\"),\n    _ => (),\n}\n```"
     },
     {
       "id": "rust-exhaustiveness-checking",
@@ -1243,7 +1243,7 @@
       "category": "Syntax and types",
       "aliases": [],
       "related_ids": [],
-      "description": "A compile-time value parameter becomes part of a type.\n\n```rust\nfn size<const N: usize>(_: &[u8; N]) -> usize {\n    N\n}\nassert_eq!(size(&[1, 2, 3]), 3);\n```"
+      "description": "An array's length can be a compile-time parameter as well as its element type. Const generics let code work with different fixed sizes while preserving those sizes in the type, enabling checks before execution.\n\n```rust\nfn size<const N: usize>(_: &[u8; N]) -> usize {\n    N\n}\nassert_eq!(size(&[1, 2, 3]), 3);\n```"
     },
     {
       "id": "rust-newtype",
@@ -1276,7 +1276,7 @@
         "rust-vtable",
         "rust-code-bloat"
       ],
-      "description": "Generates concrete generic instantiations; enables static optimization but can increase compile time and code size."
+      "description": "A generic function called with integers and floats can become two concrete machine-code implementations. This gives the compiler opportunities to inline and specialize operations, at the cost of compilation time and potentially larger binaries."
     },
     {
       "id": "rust-static-dispatch",
@@ -1396,7 +1396,7 @@
         "rust-macro-hygiene",
         "rust-cargo-expand"
       ],
-      "description": "Generate standard trait implementations at compile time.\n\n```rust\n#[derive(Debug, Clone, PartialEq)]\nstruct Point { x: i32, y: i32 }\n```"
+      "description": "A record may need Debug, Clone and equality implementations whose structure follows its fields. derive asks the compiler or a procedural macro to generate those implementations rather than repeating boilerplate by hand.\n\n```rust\n#[derive(Debug, Clone, PartialEq)]\nstruct Point { x: i32, y: i32 }\n```"
     },
     {
       "id": "rust-attribute-macro",
@@ -1429,7 +1429,7 @@
         "rust-tokenstream",
         "rust-cargo-expand"
       ],
-      "description": "Controls how identifiers introduced by macro expansion resolve. Rust procedural macros and declarative macros have different hygiene behavior."
+      "description": "Code generated by a macro may introduce names that overlap names at its call site. Hygiene governs how those identifiers resolve, reducing accidental capture; declarative and procedural macros have different hygiene behavior."
     },
     {
       "id": "rust-token-tree",
@@ -1650,7 +1650,7 @@
         "rust-ffi",
         "rust-safe-abstraction"
       ],
-      "description": "Choose C-compatible field layout when sharing a structure over an FFI boundary.\n\n```rust\n#[repr(C)]\npub struct Point { pub x: i32, pub y: i32 }\n```"
+      "description": "A C function reading a Rust struct must agree on field layout and padding. repr(C) chooses C-compatible layout rules for the structure, but field types and ownership also need to be suitable for the boundary.\n\n```rust\n#[repr(C)]\npub struct Point { pub x: i32, pub y: i32 }\n```"
     },
     {
       "id": "rust-inline-assembly",

@@ -30,7 +30,7 @@
         "lean-universe",
         "lean-typeclass"
       ],
-      "description": "Introduces a named definition."
+      "description": "Give a computation or value a name and type so later expressions can reuse it. Lean checks ordinary definitions, including termination for recursive functions, so they can participate in proofs."
     },
     {
       "id": "lean-function-abstraction",
@@ -68,7 +68,7 @@
         "lean-universe",
         "lean-typeclass"
       ],
-      "description": "The result type can depend on the input; universal propositions are dependent functions into Prop.\n\n```lean\ndef idDep : (α : Type) → α → α :=\n  fun _ x => x\n#check idDep Nat 3\n```"
+      "description": "Ordinary functions map values to values, but a dependent function can return a type determined by its input. Think of a function taking n and returning a vector of exactly n elements: the length becomes part of the contract. Universal propositions use the same machinery with Prop as the result.\n\n```lean\ndef idDep : (α : Type) → α → α :=\n  fun _ x => x\n#check idDep Nat 3\n```"
     },
     {
       "id": "lean-implicit-argument",
@@ -86,7 +86,7 @@
         "lean-universe",
         "lean-typeclass"
       ],
-      "description": "Curly braces let elaboration infer arguments from surrounding types.\n\n```lean\ndef myId {α : Type} (x : α) : α := x\n#check myId 3\n#check @myId Nat 3\n```"
+      "description": "If a function receives a natural number, its type parameter often needn't be supplied separately. Curly braces tell Lean to infer that parameter from the surrounding expressions; @ exposes implicit arguments when inference needs help.\n\n```lean\ndef myId {α : Type} (x : α) : α := x\n#check myId 3\n#check @myId Nat 3\n```"
     },
     {
       "id": "lean-universe",
@@ -105,7 +105,7 @@
         "lean-implicit-argument",
         "lean-typeclass"
       ],
-      "description": "Types are stratified by universe level; this prevents a type from containing itself."
+      "description": "If Type were itself an inhabitant of the same Type, unrestricted self-reference could undermine the logic. Lean stratifies types into universe levels and allows definitions to work across levels without collapsing that distinction."
     },
     {
       "id": "lean-inductive-type",
@@ -123,7 +123,7 @@
         "lean-structural-recursion",
         "lean-deriving"
       ],
-      "description": "Define a type by constructors; recursive occurrences enable structural recursion and induction.\n\n```lean\ninductive Tree where\n  | leaf : Nat → Tree\n  | node : Tree → Tree → Tree\n#check Tree.node\n```"
+      "description": "Natural numbers can be generated from zero and successor, and trees from leaves and nodes. An inductive type declares the ways values can be built; the constructors also determine how to inspect them and reason about every possible value.\n\n```lean\ninductive Tree where\n  | leaf : Nat → Tree\n  | node : Tree → Tree → Tree\n#check Tree.node\n```"
     },
     {
       "id": "lean-structure",
@@ -177,7 +177,7 @@
         "lean-termination-by",
         "lean-decreasing-by"
       ],
-      "description": "Lean accepts recursive calls on structurally smaller inputs, ensuring termination for ordinary logical definitions.\n\n```lean\ndef myLen : List Nat → Nat\n  | [] => 0\n  | _ :: xs => 1 + myLen xs\n#eval myLen [1, 2, 3]\n```"
+      "description": "A list-processing function can safely call itself on the tail because each call consumes part of the input. Lean recognizes such decreases and accepts the definition as terminating, which matters when computation is used inside proofs.\n\n```lean\ndef myLen : List Nat → Nat\n  | [] => 0\n  | _ :: xs => 1 + myLen xs\n#eval myLen [1, 2, 3]\n```"
     },
     {
       "id": "lean-typeclass",
@@ -196,7 +196,7 @@
         "lean-implicit-argument",
         "lean-universe"
       ],
-      "description": "A class describes operations; instance synthesis resolves implementations from types.\n\n```lean\nclass DefaultValue (α : Type) where\n  value : α\ninstance : DefaultValue Nat where\n  value := 0\n#eval (DefaultValue.value : Nat)\n```"
+      "description": "A generic function might need addition without caring whether its inputs are natural numbers or matrices. A typeclass describes the operation; instances supply the implementation, and Lean selects one from the type information.\n\n```lean\nclass DefaultValue (α : Type) where\n  value : α\ninstance : DefaultValue Nat where\n  value := 0\n#eval (DefaultValue.value : Nat)\n```"
     },
     {
       "id": "lean-deriving",
@@ -231,7 +231,7 @@
         "lean-existential-witness",
         "lean-contradiction"
       ],
-      "description": "A type in Prop; a proof inhabits it."
+      "description": "In Lean, proving a statement means constructing a term of its proposition type. An implication behaves like a function taking evidence for its premise and returning evidence for its conclusion."
     },
     {
       "id": "lean-theorem",
@@ -250,7 +250,7 @@
         "lean-existential-witness",
         "lean-contradiction"
       ],
-      "description": "Declares a proposition together with its proof."
+      "description": "A theorem declaration names a proposition and supplies evidence for it. Later proofs can use that evidence as a reusable component rather than re-proving the statement from scratch."
     },
     {
       "id": "lean-proof-term",
@@ -268,7 +268,7 @@
         "lean-existential-witness",
         "lean-contradiction"
       ],
-      "description": "A proof is a term checked by the kernel, whether written directly or generated by tactics.\n\n```lean\nexample (p q : Prop) (hp : p) (hq : q) : p ∧ q :=\n  And.intro hp hq\n```"
+      "description": "A proof of p and q can be a pair containing a proof of p and a proof of q. This is why proving a theorem can be viewed as building a typed value; tactics are one way to construct that value.\n\n```lean\nexample (p q : Prop) (hp : p) (hq : q) : p ∧ q :=\n  And.intro hp hq\n```"
     },
     {
       "id": "lean-tactic-mode",
@@ -287,7 +287,7 @@
         "lean-existential-witness",
         "lean-contradiction"
       ],
-      "description": "A by block runs tactics that construct a proof term and transform goals.\n\n```lean\nexample (p : Prop) : p → p := by\n  intro hp\n  exact hp\n```"
+      "description": "Instead of writing a whole proof term at once, ask Lean to show the current goal and use tactics to transform it into smaller obligations. The by block ultimately produces a term the kernel checks; tactics themselves need not be trusted.\n\n```lean\nexample (p : Prop) : p → p := by\n  intro hp\n  exact hp\n```"
     },
     {
       "id": "lean-rfl",
@@ -320,7 +320,7 @@
         "lean-simp",
         "lean-calc"
       ],
-      "description": "Rewrite a goal or hypothesis using an equality, in the chosen direction.\n\n```lean\nexample (a b : Nat) (h : a = b) : a + 1 = b + 1 := by\n  rw [h]\n```"
+      "description": "If you know a=b, you can replace an occurrence of a with b in a goal or hypothesis. rw performs that explicit substitution; the direction matters when choosing which expression is easier to reason about.\n\n```lean\nexample (a b : Nat) (h : a = b) : a + 1 = b + 1 := by\n  rw [h]\n```"
     },
     {
       "id": "lean-simp",
@@ -337,7 +337,7 @@
         "lean-rw",
         "lean-calc"
       ],
-      "description": "simp repeatedly applies selected simplification lemmas; specify lemmas or use simp only for controlled rewriting.\n\n```lean\nexample (xs : List Nat) : [] ++ xs = xs := by\n  simp\n```"
+      "description": "Many proofs contain routine algebraic or definitional cleanup. simp repeatedly applies a curated set of rewrite lemmas to reach a simpler expression; simp only lets you restrict the rules when you need predictable behavior.\n\n```lean\nexample (xs : List Nat) : [] ++ xs = xs := by\n  simp\n```"
     },
     {
       "id": "lean-calc",
@@ -353,7 +353,7 @@
         "lean-rw",
         "lean-simp"
       ],
-      "description": "A calc block chains justified relations.\n\n```lean\nexample (a b c : Nat) (h₁ : a = b) (h₂ : b = c) : a = c :=\n  calc\n    a = b := h₁\n    _ = c := h₂\n```"
+      "description": "A proof may be easiest to see as a chain from one expression to the next. calc lets you write those intermediate equalities or inequalities and justify each step separately rather than compose all transitivity proofs manually.\n\n```lean\nexample (a b c : Nat) (h₁ : a = b) (h₂ : b = c) : a = c :=\n  calc\n    a = b := h₁\n    _ = c := h₂\n```"
     },
     {
       "id": "lean-intro",
@@ -409,7 +409,7 @@
         "lean-induction",
         "lean-have"
       ],
-      "description": "Use a theorem or constructor whose conclusion unifies with the target, leaving its premises as goals.\n\n```lean\nexample (p q : Prop) (hp : p) (hq : q) : p ∧ q := by\n  apply And.intro\n  · exact hp\n  · exact hq\n```"
+      "description": "If your goal is p and q, a theorem constructing a conjunction reduces the problem to proving p and proving q. apply works backward from a matching conclusion to the theorem's remaining premises.\n\n```lean\nexample (p q : Prop) (hp : p) (hq : q) : p ∧ q := by\n  apply And.intro\n  · exact hp\n  · exact hq\n```"
     },
     {
       "id": "lean-constructor-tactic",
@@ -447,7 +447,7 @@
         "lean-induction",
         "lean-have"
       ],
-      "description": "Split an inductive value or hypothesis into constructor cases.\n\n```lean\nexample (p q : Prop) (h : p ∨ q) : q ∨ p := by\n  cases h with\n  | inl hp => exact Or.inr hp\n  | inr hq => exact Or.inl hq\n```"
+      "description": "If a hypothesis says p or q, you don't yet know which alternative is true. cases lets you prove the goal separately for each constructor of that evidence, so every possible input is covered.\n\n```lean\nexample (p q : Prop) (h : p ∨ q) : q ∨ p := by\n  cases h with\n  | inl hp => exact Or.inr hp\n  | inr hq => exact Or.inl hq\n```"
     },
     {
       "id": "lean-induction",
@@ -467,7 +467,7 @@
         "lean-cases",
         "lean-have"
       ],
-      "description": "Induction supplies a hypothesis for recursive constructor arguments.\n\n```lean\nexample (n : Nat) : 0 + n = n := by\n  induction n with\n  | zero => rfl\n  | succ n ih => simpa [Nat.add_succ] using congrArg Nat.succ ih\n```"
+      "description": "To prove a property of every natural number, prove it for zero and show it survives adding one. The induction hypothesis is the already-established property for the smaller number, not a free assumption about the current goal.\n\n```lean\nexample (n : Nat) : 0 + n = n := by\n  induction n with\n  | zero => rfl\n  | succ n ih => simpa [Nat.add_succ] using congrArg Nat.succ ih\n```"
     },
     {
       "id": "lean-have",
@@ -486,7 +486,7 @@
         "lean-cases",
         "lean-induction"
       ],
-      "description": "Establish an intermediate fact and use it in the remaining proof.\n\n```lean\nexample (p q : Prop) (hp : p) (hq : q) : q ∧ p := by\n  have h : p ∧ q := ⟨hp, hq⟩\n  exact ⟨h.2, h.1⟩\n```"
+      "description": "A proof may depend on a smaller useful fact that is not the final target. have introduces and proves that intermediate statement, making the rest of the argument simpler and reusable.\n\n```lean\nexample (p q : Prop) (hp : p) (hq : q) : q ∧ p := by\n  have h : p ∧ q := ⟨hp, hq⟩\n  exact ⟨h.2, h.1⟩\n```"
     },
     {
       "id": "lean-obtain",
@@ -506,7 +506,7 @@
         "lean-cases",
         "lean-induction"
       ],
-      "description": "Extract witnesses or fields from evidence using patterns.\n\n```lean\nexample (h : ∃ n : Nat, n = 3) : ∃ n : Nat, 3 = n := by\n  obtain ⟨n, hn⟩ := h\n  exact ⟨n, hn.symm⟩\n```"
+      "description": "An existential hypothesis promises some witness together with evidence about it. obtain unpacks that evidence into usable names, so a proof can work with the witness instead of merely referring to its existence.\n\n```lean\nexample (h : ∃ n : Nat, n = 3) : ∃ n : Nat, 3 = n := by\n  obtain ⟨n, hn⟩ := h\n  exact ⟨n, hn.symm⟩\n```"
     },
     {
       "id": "lean-existential-witness",
@@ -526,7 +526,7 @@
         "lean-tactic-mode",
         "lean-contradiction"
       ],
-      "description": "An existential proof contains a witness and evidence that it satisfies the predicate.\n\n```lean\nexample : ∃ n : Nat, n + 1 = 4 :=\n  ⟨3, rfl⟩\n```"
+      "description": "To prove that some number plus one equals four, provide the number three and evidence of the equality. An existential proof is a witness paired with a justification, not just a yes/no assertion.\n\n```lean\nexample : ∃ n : Nat, n + 1 = 4 :=\n  ⟨3, rfl⟩\n```"
     },
     {
       "id": "lean-contradiction",
@@ -579,7 +579,7 @@
         "lean-linarith",
         "lean-norm-num"
       ],
-      "description": "Automates supported linear arithmetic goals over natural numbers and integers.\n\n```lean\nexample (x y : Nat) (h : x + 3 ≤ y) : x < y := by\n  omega\n```"
+      "description": "If you know y is at least x+3, the goal x<y follows from linear integer arithmetic. omega can discharge supported arithmetic obligations of this sort, leaving you free to focus on the higher-level proof rather than routine rearrangement.\n\n```lean\nexample (x y : Nat) (h : x + 3 ≤ y) : x < y := by\n  omega\n```"
     },
     {
       "id": "lean-ring",
@@ -596,7 +596,7 @@
         "lean-linarith",
         "lean-norm-num"
       ],
-      "description": "Mathlib normalizes polynomial identities in suitable semirings and rings.\n\n```lean\nimport Mathlib\nexample (x y : ℤ) : (x + y)^2 = x^2 + 2*x*y + y^2 := by\n  ring\n```"
+      "description": "Two polynomial expressions can look very different while representing the same value. Mathlib's ring tactic normalizes suitable expressions to a common algebraic form, making identities such as expanding a square routine.\n\n```lean\nimport Mathlib\nexample (x y : ℤ) : (x + y)^2 = x^2 + 2*x*y + y^2 := by\n  ring\n```"
     },
     {
       "id": "lean-linarith",
@@ -614,7 +614,7 @@
         "lean-ring",
         "lean-norm-num"
       ],
-      "description": "Mathlib derives linear arithmetic consequences from hypotheses.\n\n```lean\nimport Mathlib\nexample (x y : ℝ) (h : x + y ≤ 5) (hy : y ≥ 2) : x ≤ 3 := by\n  linarith\n```"
+      "description": "Several inequalities can collectively imply another inequality even when none does so alone. linarith searches for a linear arithmetic consequence of available hypotheses; nonlinear products require different machinery.\n\n```lean\nimport Mathlib\nexample (x y : ℝ) (h : x + y ≤ 5) (hy : y ≥ 2) : x ≤ 3 := by\n  linarith\n```"
     },
     {
       "id": "lean-norm-num",
@@ -654,7 +654,7 @@
         "lean-soundness-bug",
         "lean-proof-checking"
       ],
-      "description": "Transforms user syntax into kernel terms, resolving implicit arguments, coercions and typeclass instances."
+      "description": "A human writes notation, omits obvious arguments and uses overloaded operations. The elaborator resolves those choices into explicit typed expressions that the small kernel can check; elaboration failure is not necessarily a false mathematical claim."
     },
     {
       "id": "lean-check-and-eval",
@@ -691,7 +691,7 @@
         "lean-mathlib",
         "lean-namespace"
       ],
-      "description": "Admits an unfinished obligation; it is not a completed proof."
+      "description": "Sometimes you want to continue building the surrounding proof before resolving a difficult subgoal. sorry admits that obligation temporarily, but the resulting declaration depends on an admission and does not establish the theorem unconditionally."
     },
     {
       "id": "lean-lake",
@@ -728,7 +728,7 @@
         "lean-lake",
         "lean-namespace"
       ],
-      "description": "Community-maintained library of formalized mathematics."
+      "description": "Rather than formalize arithmetic, topology or linear algebra from scratch for every project, reuse the large library of definitions and proven theorems. Finding a lemma with the right statement is often a major part of Lean proof work."
     },
     {
       "id": "lean-io-monad",
@@ -743,7 +743,7 @@
       "related_ids": [
         "lean-option"
       ],
-      "description": "IO values describe effectful computations; a main action can be executed.\n\n```lean\ndef main : IO Unit := do\n  IO.println \"hello, Lean\"\n```"
+      "description": "A mathematical function and a program that prints to the terminal have different obligations. IO represents effectful actions that can be sequenced with do notation, while keeping ordinary logical expressions distinct from executing external effects.\n\n```lean\ndef main : IO Unit := do\n  IO.println \"hello, Lean\"\n```"
     },
     {
       "id": "lean-option",
@@ -864,7 +864,7 @@
       "category": "Foundations",
       "aliases": [],
       "related_ids": [],
-      "description": "Proofs of the same proposition are definitionally equal; this is distinct from equality of ordinary data."
+      "description": "If two people prove the same proposition using different arguments, a later mathematical statement usually should not depend on which proof was supplied. Lean treats proofs of the same proposition as definitionally equal, unlike arbitrary computational data."
     },
     {
       "id": "lean-impredicativity",
@@ -970,7 +970,7 @@
         "lean-soundness-bug",
         "lean-proof-checking"
       ],
-      "description": "Checks elaborated proof terms; tactic search and elaboration are not themselves trusted to establish validity."
+      "description": "An elaborate tactic or AI-generated proof can be buggy, but its output still needs to pass the small kernel's type-checking rules. This separates the machinery for discovering proofs from the machinery trusted to certify them."
     },
     {
       "id": "lean-trusted-computing-base",
@@ -1305,7 +1305,7 @@
       "category": "Programming",
       "aliases": [],
       "related_ids": [],
-      "description": "Return a result and thread a state through an action without mutable global state.\n\n```lean\ndef tick : StateM Nat Nat := do\n  let n ← get\n  set (n + 1)\n  pure n\n#eval tick.run 0\n```"
+      "description": "A calculation may need to carry a counter through several steps without mutable global variables. StateM packages a computation that accepts a state and returns both a result and an updated state; do notation hides the repetitive threading.\n\n```lean\ndef tick : StateM Nat Nat := do\n  let n ← get\n  set (n + 1)\n  pure n\n#eval tick.run 0\n```"
     },
     {
       "id": "lean-monad",
@@ -1585,7 +1585,7 @@
         "lean-e-matching",
         "lean-smt-solver"
       ],
-      "description": "Combines equality reasoning with other solvers; useful when manual rewrites obscure the proof.\n\n```lean\nexample (a b c : Nat) (h₁ : a = b) (h₂ : b = c) : a = c := by\n  grind\n```"
+      "description": "A proof may have several equality and arithmetic facts whose combined implications are not obvious. grind maintains and combines facts using cooperating reasoning procedures; it is useful when the obstacle is routine inference rather than inventing a new theorem.\n\n```lean\nexample (a b c : Nat) (h₁ : a = b) (h₂ : b = c) : a = c := by\n  grind\n```"
     },
     {
       "id": "lean-congruence-closure",
@@ -1710,7 +1710,7 @@
         "lean-decreasing-by",
         "lean-structural-recursion"
       ],
-      "description": "Explicit decreasing measure is useful when recursion is not structurally obvious.\n\n```lean\ndef countdown (n : Nat) : Nat :=\n  if h : n = 0 then 0 else\n    1 + countdown (n - 1)\ntermination_by n\ndecreasing_by omega\n```"
+      "description": "Sometimes a recursive argument gets smaller mathematically but not through an obvious constructor such as a list tail. Supply a measure that decreases on each recursive call and justify the decrease; Lean can then accept the ordinary terminating definition.\n\n```lean\ndef countdown (n : Nat) : Nat :=\n  if h : n = 0 then 0 else\n    1 + countdown (n - 1)\ntermination_by n\ndecreasing_by omega\n```"
     },
     {
       "id": "lean-decreasing-by",
@@ -1792,7 +1792,7 @@
         "lean-kernel-checked-proof",
         "lean-proof-search"
       ],
-      "description": "A checked formal statement can differ from the informal claim it was meant to express."
+      "description": "A formal proof can be perfectly valid while proving a different claim than the one a human intended. Kernel checking verifies the formal statement, not the correctness of the informal-to-formal translation. Inspecting specifications is therefore a separate obligation."
     },
     {
       "id": "lean-proof-refutation",

@@ -9,7 +9,7 @@
       "scope": "ElectronJS",
       "category": "Architecture",
       "aliases": [],
-      "description": "The desktop application's privileged coordinator owns windows and native APIs; it starts independently of the web page UI.\n\n```javascript\nconst { app, BrowserWindow } = require('electron');\napp.whenReady().then(() => {\n  const win = new BrowserWindow({ width: 800, height: 600 });\n  win.loadFile('index.html');\n});\n```"
+      "description": "An Electron app is not just a website: something must create native windows, access the filesystem and manage application lifetime. The main process coordinates those capabilities while renderer processes display the web UI.\n\n```javascript\nconst { app, BrowserWindow } = require('electron');\napp.whenReady().then(() => {\n  const win = new BrowserWindow({ width: 800, height: 600 });\n  win.loadFile('index.html');\n});\n```"
     },
     {
       "id": "electronjs-preload-script",
@@ -18,7 +18,7 @@
       "scope": "ElectronJS",
       "category": "Architecture",
       "aliases": [],
-      "description": "Expose narrow capabilities, not the entire ipcRenderer or Node API.\n\n```javascript\n// preload.js\nconst { contextBridge, ipcRenderer } = require('electron');\ncontextBridge.exposeInMainWorld('desktop', {\n  version: () => ipcRenderer.invoke('app:version')\n});\n```"
+      "description": "A web UI may need to ask the desktop app for its version or save a file, but shouldn't receive unrestricted Node access. The preload exposes a small explicit bridge of permitted operations, keeping the renderer/main boundary understandable.\n\n```javascript\n// preload.js\nconst { contextBridge, ipcRenderer } = require('electron');\ncontextBridge.exposeInMainWorld('desktop', {\n  version: () => ipcRenderer.invoke('app:version')\n});\n```"
     },
     {
       "id": "electronjs-browserwindow",
@@ -27,7 +27,7 @@
       "scope": "ElectronJS",
       "category": "Architecture",
       "aliases": [],
-      "description": "Create a native desktop window hosting a web renderer, with explicit settings for how that renderer can reach native capabilities.\n\n```javascript\nconst win = new BrowserWindow({\n  webPreferences: { preload: require('node:path').join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }\n});\nwin.loadFile('index.html');\n```"
+      "description": "To turn an HTML interface into a desktop window, create a BrowserWindow in the main process and load the page. Its webPreferences determine the renderer's environment; preload and context isolation establish the bridge to native operations.\n\n```javascript\nconst win = new BrowserWindow({\n  webPreferences: { preload: require('node:path').join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }\n});\nwin.loadFile('index.html');\n```"
     },
     {
       "id": "electronjs-ipc-invoke",
@@ -36,7 +36,7 @@
       "scope": "ElectronJS",
       "category": "Architecture",
       "aliases": [],
-      "description": "Request/response across renderer and main. The preload bridge exposes only the intended capability.\n\n```javascript\n// main.js\nipcMain.handle('app:version', () => app.getVersion());\n// renderer.js (using preload bridge)\nconst version = await window.desktop.version();\n```"
+      "description": "A renderer wants information owned by the main process, such as the app version. invoke sends a request and returns a promise for the result; ipcMain.handle implements the corresponding operation. A preload bridge keeps the allowed calls explicit.\n\n```javascript\n// main.js\nipcMain.handle('app:version', () => app.getVersion());\n// renderer.js (using preload bridge)\nconst version = await window.desktop.version();\n```"
     },
     {
       "id": "electronjs-ipc-send",
@@ -45,7 +45,7 @@
       "scope": "ElectronJS",
       "category": "Architecture",
       "aliases": [],
-      "description": "One-way message. Validate sender and arguments before privileged operations.\n\n```javascript\n// preload: expose a narrowly scoped function\ncontextBridge.exposeInMainWorld('desktop', { save: text => ipcRenderer.send('save', text) });\n// main\nipcMain.on('save', (event, text) => { /* validate and persist text */ });\n```"
+      "description": "Sometimes the renderer just needs to notify main that an event occurred, rather than wait for a returned value. send delivers a one-way message; main must still validate arguments and sender before doing privileged work.\n\n```javascript\n// preload: expose a narrowly scoped function\ncontextBridge.exposeInMainWorld('desktop', { save: text => ipcRenderer.send('save', text) });\n// main\nipcMain.on('save', (event, text) => { /* validate and persist text */ });\n```"
     },
     {
       "id": "electronjs-window-lifecycle",
@@ -54,7 +54,7 @@
       "scope": "ElectronJS",
       "category": "Architecture",
       "aliases": [],
-      "description": "Handle closing and reopening windows according to platform conventions, especially macOS where an app can remain open without windows.\n\n```javascript\napp.on('window-all-closed', () => {\n  if (process.platform !== 'darwin') app.quit();\n});\napp.on('activate', () => {\n  if (BrowserWindow.getAllWindows().length === 0) createWindow();\n});\n```"
+      "description": "On macOS, closing the last window need not quit the application; reopening from the dock may require a new window. Electron exposes application events so those platform-specific behaviors can be expressed separately from rendering.\n\n```javascript\napp.on('window-all-closed', () => {\n  if (process.platform !== 'darwin') app.quit();\n});\napp.on('activate', () => {\n  if (BrowserWindow.getAllWindows().length === 0) createWindow();\n});\n```"
     },
     {
       "id": "electronjs-dialog",
@@ -63,7 +63,7 @@
       "scope": "ElectronJS",
       "category": "Native capabilities",
       "aliases": [],
-      "description": "Use the operating system's file chooser instead of implementing one in HTML; handle cancellation before using the selected paths.\n\n```javascript\nconst { canceled, filePaths } = await dialog.showOpenDialog(win, { properties: ['openFile'] });\nif (!canceled) console.log(filePaths[0]);\n```"
+      "description": "Instead of recreating a filesystem browser in HTML, ask the main process to show the operating system's native chooser. The resulting paths can then feed a file-opening operation; cancellation is a normal result.\n\n```javascript\nconst { canceled, filePaths } = await dialog.showOpenDialog(win, { properties: ['openFile'] });\nif (!canceled) console.log(filePaths[0]);\n```"
     },
     {
       "id": "electronjs-app-data-path",
@@ -72,7 +72,7 @@
       "scope": "ElectronJS",
       "category": "Native capabilities",
       "aliases": [],
-      "description": "Locate the per-user directory intended for persistent application settings rather than writing beside the executable.\n\n```javascript\nconst file = require('node:path').join(app.getPath('userData'), 'settings.json');\n```"
+      "description": "An installed executable may live in a read-only or replaceable directory. Store preferences and local application data in the per-user userData directory so updates to the executable do not erase them.\n\n```javascript\nconst file = require('node:path').join(app.getPath('userData'), 'settings.json');\n```"
     },
     {
       "id": "electronjs-menu",
@@ -81,7 +81,7 @@
       "scope": "ElectronJS",
       "category": "Native capabilities",
       "aliases": [],
-      "description": "Build the native application menu using declarative items and operating-system-aware roles.\n\n```javascript\nMenu.setApplicationMenu(Menu.buildFromTemplate([{ label: 'File', submenu: [{ role: 'quit' }] }]));\n```"
+      "description": "Desktop users expect native menus and shortcuts that integrate with the OS. Electron builds a menu from a declarative template and supplies predefined roles such as quit, rather than requiring a web imitation.\n\n```javascript\nMenu.setApplicationMenu(Menu.buildFromTemplate([{ label: 'File', submenu: [{ role: 'quit' }] }]));\n```"
     },
     {
       "id": "electronjs-globalshortcut",
@@ -90,7 +90,7 @@
       "scope": "ElectronJS",
       "category": "Native capabilities",
       "aliases": [],
-      "description": "Register an operating-system-wide keyboard shortcut that can work while the app lacks focus; unregister it when quitting.\n\n```javascript\napp.whenReady().then(() => globalShortcut.register('CommandOrControl+Shift+K', () => console.log('pressed')));\napp.on('will-quit', () => globalShortcut.unregisterAll());\n```"
+      "description": "A keyboard shortcut inside a web page stops working when its window loses focus. globalShortcut registers with the operating system so the app can respond even while another application is active; release registrations when quitting.\n\n```javascript\napp.whenReady().then(() => globalShortcut.register('CommandOrControl+Shift+K', () => console.log('pressed')));\napp.on('will-quit', () => globalShortcut.unregisterAll());\n```"
     },
     {
       "id": "electronjs-shell",
@@ -99,7 +99,7 @@
       "scope": "ElectronJS",
       "category": "Native capabilities",
       "aliases": [],
-      "description": "Delegate opening a trusted external URL to the operating system's default handler.\n\n```javascript\nawait shell.openExternal('https://example.com');\n```"
+      "description": "When a desktop UI links to documentation, it may be preferable to open the user's normal browser rather than navigate the privileged app window. shell delegates trusted URLs to the OS handler.\n\n```javascript\nawait shell.openExternal('https://example.com');\n```"
     },
     {
       "id": "electronjs-clipboard",
@@ -108,7 +108,7 @@
       "scope": "ElectronJS",
       "category": "Native capabilities",
       "aliases": [],
-      "description": "Read or write the operating system clipboard through Electron's native API.\n\n```javascript\nclipboard.writeText('hello');\nconsole.log(clipboard.readText());\n```"
+      "description": "Copying data between desktop applications requires access to the system clipboard rather than a JavaScript variable. Electron exposes clipboard operations so native code can exchange text and other supported representations.\n\n```javascript\nclipboard.writeText('hello');\nconsole.log(clipboard.readText());\n```"
     },
     {
       "id": "electronjs-webcontents",
@@ -117,7 +117,7 @@
       "scope": "ElectronJS",
       "category": "Native capabilities",
       "aliases": [],
-      "description": "Control and observe the web page inside a window, including navigation and load completion.\n\n```javascript\nwin.webContents.on('did-finish-load', () => console.log('ready'));\n```"
+      "description": "The native window and the web page it contains are different objects. webContents lets main observe or control the page's navigation, loading and other renderer-facing events.\n\n```javascript\nwin.webContents.on('did-finish-load', () => console.log('ready'));\n```"
     },
     {
       "id": "electronjs-session",
@@ -126,7 +126,7 @@
       "scope": "ElectronJS",
       "category": "Native capabilities",
       "aliases": [],
-      "description": "Choose a browser storage and network context; a persistent partition keeps its cookies and storage across restarts.\n\n```javascript\nconst ses = session.fromPartition('persist:workspace');\nconst win = new BrowserWindow({ webPreferences: { session: ses } });\n```"
+      "description": "Two windows may need separate login cookies or share one persistent workspace. A Session defines their browser storage and networking context; a persist: partition survives application restarts.\n\n```javascript\nconst ses = session.fromPartition('persist:workspace');\nconst win = new BrowserWindow({ webPreferences: { session: ses } });\n```"
     },
     {
       "id": "electronjs-electron",

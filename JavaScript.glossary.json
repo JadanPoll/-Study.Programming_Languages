@@ -9,7 +9,7 @@
       "scope": "JavaScript",
       "category": "Bindings and values",
       "aliases": [],
-      "description": "Declare block-scoped variables; const prevents rebinding, not mutation of the referenced object.\n\n```javascript\nlet count = 0;\nconst config = { mode: 'dark' };\nconfig.mode = 'light'; // const fixes the binding, not the object\n```"
+      "description": "Use let when a name needs to refer to a different value later and const when it should keep the same binding. A const object can still be modified; freezing the binding is not freezing its contents.\n\n```javascript\nlet count = 0;\nconst config = { mode: 'dark' };\nconfig.mode = 'light'; // const fixes the binding, not the object\n```"
     },
     {
       "id": "javascript-destructuring",
@@ -18,7 +18,7 @@
       "scope": "JavaScript",
       "category": "Bindings and values",
       "aliases": [],
-      "description": "Extract fields or elements into local bindings directly, including defaults and remaining elements.\n\n```javascript\nconst { name, age = 20 } = user;\nconst [first, ...rest] = items;\n```"
+      "description": "When reading a response or configuration object, extract the fields you need into local names without repeatedly spelling the parent object. Defaults handle missing or undefined fields, and rest collects the remainder.\n\n```javascript\nconst { name, age = 20 } = user;\nconst [first, ...rest] = items;\n```"
     },
     {
       "id": "javascript-spread-syntax",
@@ -27,7 +27,7 @@
       "scope": "JavaScript",
       "category": "Bindings and values",
       "aliases": [],
-      "description": "Expand iterable elements or object properties into a new container; nested objects are not recursively copied.\n\n```javascript\nconst next = { ...user, active: true };\nconst merged = [...left, ...right];\n```"
+      "description": "Creating an updated object needn't require copying each property manually. Spread builds a new outer container and allows selected fields to be overridden; nested objects still share their old references.\n\n```javascript\nconst next = { ...user, active: true };\nconst merged = [...left, ...right];\n```"
     },
     {
       "id": "javascript-optional-chaining",
@@ -38,7 +38,7 @@
       "aliases": [
         "?. operator"
       ],
-      "description": "Access a property or call a method only when its receiver is not null or undefined, otherwise yielding undefined.\n\n```javascript\nconst city = user.address?.city;\n```"
+      "description": "A response may lack an address entirely, so accessing address.city blindly can throw. Optional chaining short-circuits when the receiver is null or undefined, leaving an absent result instead.\n\n```javascript\nconst city = user.address?.city;\n```"
     },
     {
       "id": "javascript-nullish-coalescing",
@@ -49,7 +49,7 @@
       "aliases": [
         "?? operator"
       ],
-      "description": "Provide a fallback only for null or undefined, preserving meaningful values such as zero and false.\n\n```javascript\nconst limit = options.limit ?? 10; // preserves 0\n```"
+      "description": "A user might intentionally set a limit to zero. Using || would replace zero with a default; ?? only replaces null or undefined, preserving valid false-like values.\n\n```javascript\nconst limit = options.limit ?? 10; // preserves 0\n```"
     },
     {
       "id": "javascript-strict-equality",
@@ -58,7 +58,7 @@
       "scope": "JavaScript",
       "category": "Bindings and values",
       "aliases": [],
-      "description": "Compare values without implicit type coercion, avoiding surprises from loose equality.\n\n```javascript\nconsole.log(0 === false); // false\nconsole.log(0 == false);  // true\n```"
+      "description": "JavaScript's loose comparison can equate values of different types, such as 0 and false. Strict equality avoids those implicit conversions, making value checks easier to reason about.\n\n```javascript\nconsole.log(0 === false); // false\nconsole.log(0 == false);  // true\n```"
     },
     {
       "id": "javascript-template-literal",
@@ -67,7 +67,7 @@
       "scope": "JavaScript",
       "category": "Bindings and values",
       "aliases": [],
-      "description": "Build strings with embedded expressions and multiline text without manual concatenation.\n\n```javascript\nconst message = `Hello ${user.name}`;\n```"
+      "description": "When assembling a log message or UI label, interpolate the values directly into a string instead of interleaving concatenation operators. Backticks also permit multiline text.\n\n```javascript\nconst message = `Hello ${user.name}`;\n```"
     },
     {
       "id": "javascript-default-parameter",
@@ -76,7 +76,7 @@
       "scope": "JavaScript",
       "category": "Bindings and values",
       "aliases": [],
-      "description": "Supply an argument value when the caller omits it or passes undefined.\n\n```javascript\nfunction greet(name = 'guest') { return `Hi ${name}`; }\n```"
+      "description": "If most callers want the same timeout or greeting, define that fallback once in the function's signature. An omitted or undefined argument uses it; explicit null does not.\n\n```javascript\nfunction greet(name = 'guest') { return `Hi ${name}`; }\n```"
     },
     {
       "id": "javascript-closure",
@@ -87,7 +87,7 @@
       "aliases": [
         "lexical closure"
       ],
-      "description": "A function retains access to the lexical environment in which it was created.\n\n```javascript\nfunction counter() {\n  let n = 0;\n  return () => ++n;\n}\nconst next = counter();\nconsole.log(next(), next()); // 1, 2\n```",
+      "description": "Imagine a counter factory returning a function that increments a private number. The factory has returned, yet the function can still access that number. Closures let behavior carry persistent surrounding state without globals or a class.\n\n```javascript\nfunction counter() {\n  let n = 0;\n  return () => ++n;\n}\nconst next = counter();\nconsole.log(next(), next()); // 1, 2\n```",
       "related_ids": [
         "javascript-lexical-scope",
         "javascript-lexical-environment",
@@ -102,7 +102,7 @@
       "scope": "JavaScript",
       "category": "Functions and objects",
       "aliases": [],
-      "description": "Write compact functions that capture this from their enclosing scope rather than receiving a call-dependent this.\n\n```javascript\nconst double = x => x * 2;\nconst make = x => ({ value: x });\n```"
+      "description": "A callback inside an object method often needs the surrounding method's this rather than a new call-dependent receiver. An arrow function captures that this lexically, and is convenient for short transformations.\n\n```javascript\nconst double = x => x * 2;\nconst make = x => ({ value: x });\n```"
     },
     {
       "id": "javascript-this-binding",
@@ -114,7 +114,7 @@
         "bind method",
         "this keyword"
       ],
-      "description": "Ordinary function calls determine this from the invocation; arrow functions capture it lexically.\n\n```javascript\nconst counter = { n: 0, inc() { return ++this.n; } };\nconst inc = counter.inc.bind(counter);\ninc(); // 1\n```",
+      "description": "Passing obj.method as a bare callback can lose its receiver because ordinary this depends on how a function is called. bind creates a callable with that receiver fixed; arrows instead capture this from surrounding code.\n\n```javascript\nconst counter = { n: 0, inc() { return ++this.n; } };\nconst inc = counter.inc.bind(counter);\ninc(); // 1\n```",
       "related_ids": [
         "javascript-prototype-chain",
         "javascript-class",
@@ -130,7 +130,7 @@
       "aliases": [
         "prototype inheritance"
       ],
-      "description": "Resolve missing object properties by following links to prototype objects, enabling shared behavior without copying methods.\n\n```javascript\nconst parent = { greet() { return 'hi'; } };\nconst child = Object.create(parent);\nconsole.log(child.greet());\nconsole.log(Object.getPrototypeOf(child) === parent);\n```",
+      "description": "Many objects can share methods without each holding a separate copy. When a property isn't found on an object, JavaScript follows its prototype links until it finds the property or reaches the end.\n\n```javascript\nconst parent = { greet() { return 'hi'; } };\nconst child = Object.create(parent);\nconsole.log(child.greet());\nconsole.log(Object.getPrototypeOf(child) === parent);\n```",
       "related_ids": [
         "javascript-class",
         "javascript-this-binding",
@@ -144,7 +144,7 @@
       "scope": "JavaScript",
       "category": "Functions and objects",
       "aliases": [],
-      "description": "Declare constructors, methods and fields using syntax built on JavaScript's prototype-based object model.\n\n```javascript\nclass Counter {\n  #n = 0;\n  increment() { return ++this.#n; }\n}\nconst c = new Counter();\n```",
+      "description": "Class syntax makes construction, shared methods and private fields easier to express, but method inheritance still uses prototypes. This connects familiar object-oriented notation to JavaScript's underlying lookup mechanism.\n\n```javascript\nclass Counter {\n  #n = 0;\n  increment() { return ++this.#n; }\n}\nconst c = new Counter();\n```",
       "related_ids": [
         "javascript-prototype-chain",
         "javascript-this-binding",
@@ -158,7 +158,7 @@
       "scope": "JavaScript",
       "category": "Functions and objects",
       "aliases": [],
-      "description": "Expose computed or controlled property access through ordinary property syntax.\n\n```javascript\nconst box = { _n: 0, get value() { return this._n; }, set value(n) { this._n = n; } };\n```"
+      "description": "A property can look like a plain value to callers while actually computing a result or validating an assignment. Accessor methods let object.field invoke that behavior without changing callers to a separate method API.\n\n```javascript\nconst box = { _n: 0, get value() { return this._n; }, set value(n) { this._n = n; } };\n```"
     },
     {
       "id": "javascript-rest-parameter",
@@ -167,7 +167,7 @@
       "scope": "JavaScript",
       "category": "Functions and objects",
       "aliases": [],
-      "description": "Collect an arbitrary number of trailing arguments into a real array.\n\n```javascript\nfunction sum(...xs) { return xs.reduce((a, b) => a + b, 0); }\n```"
+      "description": "A sum function may receive any number of values. A rest parameter packages those trailing arguments into an array, making variadic inputs available to normal array operations.\n\n```javascript\nfunction sum(...xs) { return xs.reduce((a, b) => a + b, 0); }\n```"
     },
     {
       "id": "javascript-object-property-descriptor",
@@ -176,7 +176,7 @@
       "scope": "JavaScript",
       "category": "Functions and objects",
       "aliases": [],
-      "description": "Control how an object property behaves, including whether it can be written, enumerated or reconfigured.\n\n```javascript\nObject.defineProperty(obj, 'id', { value: 1, writable: false, enumerable: true });\n```"
+      "description": "Not every property needs to behave like a normal writable, enumerable field. A descriptor lets a library create read-only metadata or control which keys appear during enumeration, independently of the stored value.\n\n```javascript\nObject.defineProperty(obj, 'id', { value: 1, writable: false, enumerable: true });\n```"
     },
     {
       "id": "javascript-array-map",
@@ -187,7 +187,7 @@
       "aliases": [
         "map method"
       ],
-      "description": "Transform each array element into a corresponding output element without changing the array length for dense arrays.\n\n```javascript\nconst names = users.map(u => u.name);\n```"
+      "description": "If you have user records but only need their names, map expresses one output for each input rather than manually constructing an output array. It preserves the length of a dense array.\n\n```javascript\nconst names = users.map(u => u.name);\n```"
     },
     {
       "id": "javascript-array-filter",
@@ -198,7 +198,7 @@
       "aliases": [
         "filter method"
       ],
-      "description": "Keep only elements satisfying a predicate, producing a new array.\n\n```javascript\nconst active = users.filter(u => u.active);\n```"
+      "description": "If only active users should appear in the UI, describe the condition and let filter construct the matching subset. Unlike map, it can produce fewer elements than the input.\n\n```javascript\nconst active = users.filter(u => u.active);\n```"
     },
     {
       "id": "javascript-array-reduce",
@@ -209,7 +209,7 @@
       "aliases": [
         "reduce method"
       ],
-      "description": "Fold a sequence into one accumulated result, such as a sum, grouping or frequency map.\n\n```javascript\nconst counts = words.reduce((m, w) => m.set(w, (m.get(w) ?? 0) + 1), new Map());\n```"
+      "description": "A frequency table needs to remember accumulated counts as each word arrives. reduce exposes that general pattern: carry an accumulator through the sequence, updating it from each element. The result need not be a number.\n\n```javascript\nconst counts = words.reduce((m, w) => m.set(w, (m.get(w) ?? 0) + 1), new Map());\n```"
     },
     {
       "id": "javascript-array-find",
@@ -218,7 +218,7 @@
       "scope": "JavaScript",
       "category": "Collections and transformations",
       "aliases": [],
-      "description": "Return the first element satisfying a predicate, or undefined when none matches.\n\n```javascript\nconst user = users.find(u => u.id === id);\n```"
+      "description": "When selecting one record by ID, you usually don't need an array of every match. find stops at the first match and returns undefined if nothing satisfies the condition.\n\n```javascript\nconst user = users.find(u => u.id === id);\n```"
     },
     {
       "id": "javascript-array-sort",
@@ -227,7 +227,7 @@
       "scope": "JavaScript",
       "category": "Collections and transformations",
       "aliases": [],
-      "description": "Reorder an array using a comparator; copy first when the original order must be preserved.\n\n```javascript\nconst sorted = [...scores].sort((a, b) => b - a);\n```"
+      "description": "Sorting numbers using the default ordering can put 10 before 2 because the default compares strings. Supply a numerical comparator, and copy the array first when preserving the original order matters.\n\n```javascript\nconst sorted = [...scores].sort((a, b) => b - a);\n```"
     },
     {
       "id": "javascript-object-entries",
@@ -236,7 +236,7 @@
       "scope": "JavaScript",
       "category": "Collections and transformations",
       "aliases": [],
-      "description": "Convert an object's own enumerable string-keyed properties into key/value pairs for transformation.\n\n```javascript\nconst active = Object.fromEntries(Object.entries(settings).filter(([k, v]) => v != null));\n```"
+      "description": "An object of settings can be treated as a sequence of key/value pairs, filtered and rebuilt. This makes operations on object properties composable with familiar array transformations.\n\n```javascript\nconst active = Object.fromEntries(Object.entries(settings).filter(([k, v]) => v != null));\n```"
     },
     {
       "id": "javascript-map",
@@ -245,7 +245,7 @@
       "scope": "JavaScript",
       "category": "Collections and transformations",
       "aliases": [],
-      "description": "Store arbitrary keys and associated values without coercing keys into object property names.\n\n```javascript\nconst cache = new Map();\ncache.set('key', 42);\nconsole.log(cache.get('key'));\n```"
+      "description": "A cache may need to use an object itself as a key, not a string representation of it. Map retains key identity and separates arbitrary-key lookup from ordinary object property behavior.\n\n```javascript\nconst cache = new Map();\ncache.set('key', 42);\nconsole.log(cache.get('key'));\n```"
     },
     {
       "id": "javascript-set",
@@ -254,7 +254,7 @@
       "scope": "JavaScript",
       "category": "Collections and transformations",
       "aliases": [],
-      "description": "Maintain a collection of unique values and use it for membership checks or deduplication.\n\n```javascript\nconst unique = [...new Set(items)];\n```"
+      "description": "When combining results from multiple searches, you may want each ID only once and fast membership checks. A Set directly represents unique values; objects are unique by identity, not by structural equality.\n\n```javascript\nconst unique = [...new Set(items)];\n```"
     },
     {
       "id": "javascript-generator",
@@ -266,7 +266,7 @@
         "function*",
         "yield"
       ],
-      "description": "Produce values lazily by suspending and resuming a function at yield points.\n\n```javascript\nfunction* range(n) { for (let i = 0; i < n; i++) yield i; }\nconsole.log([...range(3)]);\n```"
+      "description": "If the next item can be computed on demand, why construct the entire sequence first? A generator pauses at yield and resumes when asked for another value, enabling lazy traversal with explicit local state.\n\n```javascript\nfunction* range(n) { for (let i = 0; i < n; i++) yield i; }\nconsole.log([...range(3)]);\n```"
     },
     {
       "id": "javascript-typed-array",
@@ -278,7 +278,7 @@
         "Uint8Array",
         "Float32Array"
       ],
-      "description": "Interpret binary memory as fixed-width numeric elements; DataView permits explicit byte order for multi-byte fields.\n\n```javascript\nconst bytes = new Uint8Array(4);\nbytes[0] = 255;\nconst view = new DataView(bytes.buffer);\nview.setUint16(1, 0x1234, true);\n```",
+      "description": "An audio buffer or binary network packet is a region of bytes, not a list of boxed JavaScript numbers. Typed arrays expose fixed-width elements over that buffer; DataView lets you read or write fields with explicit endianness.\n\n```javascript\nconst bytes = new Uint8Array(4);\nbytes[0] = 255;\nconst view = new DataView(bytes.buffer);\nview.setUint16(1, 0x1234, true);\n```",
       "related_ids": [
         "javascript-arraybuffer",
         "javascript-dataview",
@@ -293,7 +293,7 @@
       "scope": "JavaScript",
       "category": "Asynchronous execution",
       "aliases": [],
-      "description": "Represent the eventual completion or failure of an asynchronous operation and attach dependent work.\n\n```javascript\nconst delay = ms => new Promise(resolve => setTimeout(resolve, ms));\ndelay(100).then(() => console.log('done'));\n```",
+      "description": "A request has been started but its response is not available yet. A Promise is a handle to that eventual success or failure; dependent work can be attached without blocking the current JavaScript execution.\n\n```javascript\nconst delay = ms => new Promise(resolve => setTimeout(resolve, ms));\ndelay(100).then(() => console.log('done'));\n```",
       "related_ids": [
         "javascript-async-await",
         "javascript-promise-all",
@@ -311,7 +311,7 @@
         "async function",
         "await"
       ],
-      "description": "Await suspends the async function, not the JavaScript thread.\n\n```javascript\nasync function load(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json();\n}\n```",
+      "description": "A function fetching data should pause until the response arrives without freezing the rest of the page. await suspends that function's continuation, not the whole JavaScript thread. Synchronous work before or after await still occupies the thread.\n\n```javascript\nasync function load(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json();\n}\n```",
       "related_ids": [
         "javascript-promise",
         "javascript-promise-all",
@@ -326,7 +326,7 @@
       "scope": "JavaScript",
       "category": "Asynchronous execution",
       "aliases": [],
-      "description": "Runs independent already-started promises concurrently; rejection does not cancel the other operations.\n\n```javascript\nconst [a, b] = await Promise.all([load('/a'), load('/b')]);\n```",
+      "description": "If two independent resources are needed, start both requests before awaiting them together rather than waiting for the first before launching the second. Promise.all rejects on the first rejection but does not cancel other requests.\n\n```javascript\nconst [a, b] = await Promise.all([load('/a'), load('/b')]);\n```",
       "related_ids": [
         "javascript-promise",
         "javascript-async-await",
@@ -341,7 +341,7 @@
       "scope": "JavaScript",
       "category": "Asynchronous execution",
       "aliases": [],
-      "description": "Wait until every supplied promise succeeds or fails and inspect each outcome separately.\n\n```javascript\nconst results = await Promise.allSettled(tasks);\n```",
+      "description": "If you are loading several independent sources, one failure shouldn't necessarily discard every successful result. allSettled waits for every outcome and lets you inspect successes and failures individually.\n\n```javascript\nconst results = await Promise.allSettled(tasks);\n```",
       "related_ids": [
         "javascript-promise",
         "javascript-async-await",
@@ -356,7 +356,7 @@
       "scope": "JavaScript",
       "category": "Asynchronous execution",
       "aliases": [],
-      "description": "Handle exceptions and guarantee cleanup after normal completion or failure, including rejected awaited promises.\n\n```javascript\ntry { await save(); } catch (err) { console.error(err); } finally { setBusy(false); }\n```"
+      "description": "A loading indicator should disappear whether a request succeeds or fails. Put recovery in catch and cleanup in finally so the same cleanup path applies to exceptions and rejected awaited operations.\n\n```javascript\ntry { await save(); } catch (err) { console.error(err); } finally { setBusy(false); }\n```"
     },
     {
       "id": "javascript-microtask",
@@ -367,7 +367,7 @@
       "aliases": [
         "queueMicrotask"
       ],
-      "description": "Microtasks run after the current synchronous stack clears, before the next task in this browser example.\n\n```javascript\nconsole.log('A');\nsetTimeout(() => console.log('timer'), 0);\nqueueMicrotask(() => console.log('microtask'));\nconsole.log('B');\n// A, B, microtask, timer\n```",
+      "description": "Why does a resolved promise callback run before a zero-delay timer? JavaScript finishes the current synchronous work, drains its microtask queue, then proceeds to the next task. This ordering matters when coordinating UI updates and asynchronous callbacks.\n\n```javascript\nconsole.log('A');\nsetTimeout(() => console.log('timer'), 0);\nqueueMicrotask(() => console.log('microtask'));\nconsole.log('B');\n// A, B, microtask, timer\n```",
       "related_ids": [
         "javascript-event-loop",
         "javascript-call-stack",
@@ -382,7 +382,7 @@
       "scope": "JavaScript",
       "category": "Asynchronous execution",
       "aliases": [],
-      "description": "Cancellation is cooperative; only APIs that honor its signal are canceled.\n\n```javascript\nconst controller = new AbortController();\nconst request = fetch(url, { signal: controller.signal });\n// Later: controller.abort();\nawait request;\n```",
+      "description": "If the user changes their search, an old network request may no longer be useful. Pass an AbortSignal to APIs that support cancellation and abort when the intent changes. Cancellation alone does not guarantee old results cannot update the UI; generation guards can enforce that invariant.\n\n```javascript\nconst controller = new AbortController();\nconst request = fetch(url, { signal: controller.signal });\n// Later: controller.abort();\nawait request;\n```",
       "related_ids": [
         "javascript-promise",
         "javascript-async-await",
@@ -397,7 +397,7 @@
       "scope": "JavaScript",
       "category": "Asynchronous execution",
       "aliases": [],
-      "description": "Consume values that become available asynchronously one at a time, useful for paginated or streaming data.\n\n```javascript\nasync function* pages() {\n  yield await load('/page/1');\n  yield await load('/page/2');\n}\nfor await (const page of pages()) console.log(page);\n```"
+      "description": "A paginated API or stream may produce items over time rather than all at once. An asynchronous iterator allows each item to be awaited in sequence without buffering every page before processing begins.\n\n```javascript\nasync function* pages() {\n  yield await load('/page/1');\n  yield await load('/page/2');\n}\nfor await (const page of pages()) console.log(page);\n```"
     },
     {
       "id": "javascript-es-module",
@@ -409,7 +409,7 @@
         "ESM",
         "import export"
       ],
-      "description": "Declare explicit imports and exports so files have separate scopes and dependencies can be analyzed.\n\n```javascript\n// math.js\nexport const add = (a, b) => a + b;\n// main.js\nimport { add } from './math.js';\n```",
+      "description": "Rather than put all functions into global scope, each module declares what it exports and which other modules it imports. This exposes the dependency graph and allows tools to analyze unused exports.\n\n```javascript\n// math.js\nexport const add = (a, b) => a + b;\n// main.js\nimport { add } from './math.js';\n```",
       "related_ids": [
         "javascript-dynamic-import",
         "javascript-commonjs",
@@ -423,7 +423,7 @@
       "scope": "JavaScript",
       "category": "Modules and runtime",
       "aliases": [],
-      "description": "Load a module asynchronously at runtime, useful when code is needed only conditionally.\n\n```javascript\nconst { add } = await import('./math.js');\n```",
+      "description": "A heavy editor might only be needed after the user opens an advanced panel. Dynamic import lets that module load asynchronously on demand rather than requiring its code during initial startup.\n\n```javascript\nconst { add } = await import('./math.js');\n```",
       "related_ids": [
         "javascript-es-module",
         "javascript-commonjs",
@@ -437,7 +437,7 @@
       "scope": "JavaScript",
       "category": "Modules and runtime",
       "aliases": [],
-      "description": "Expose and load modules through module.exports and require, a convention widely used by older Node.js code.\n\n```javascript\n// math.cjs\nmodule.exports = { add: (a, b) => a + b };\n// main.cjs\nconst { add } = require('./math.cjs');\n```",
+      "description": "Many Node libraries expose a module's public object through module.exports and consume it through require. Unlike static ESM imports, require is a function call; understanding both matters when integrating older packages.\n\n```javascript\n// math.cjs\nmodule.exports = { add: (a, b) => a + b };\n// main.cjs\nconst { add } = require('./math.cjs');\n```",
       "related_ids": [
         "javascript-es-module",
         "javascript-dynamic-import",
@@ -454,7 +454,7 @@
         "JSON.stringify",
         "JSON.parse"
       ],
-      "description": "Encode compatible data as text for storage or transport and reconstruct it later; not all JavaScript values survive.\n\n```javascript\nconst text = JSON.stringify({ id: 1 });\nconst data = JSON.parse(text);\n```"
+      "description": "To persist settings or send data over HTTP, encode plain data as text and reconstruct it later. JSON does not preserve functions, arbitrary prototypes or cyclic references; it is a data interchange format, not a snapshot of every JavaScript object.\n\n```javascript\nconst text = JSON.stringify({ id: 1 });\nconst data = JSON.parse(text);\n```"
     },
     {
       "id": "javascript-structuredclone",
@@ -463,7 +463,7 @@
       "scope": "JavaScript",
       "category": "Modules and runtime",
       "aliases": [],
-      "description": "Copies supported data graphs, including cycles; functions and DOM nodes are not cloneable.\n\n```javascript\nconst copy = structuredClone(original);\n```"
+      "description": "If editing a copied configuration must not mutate nested objects in the original, a shallow spread is insufficient. structuredClone copies supported data graphs including cycles; functions and DOM elements are not cloneable.\n\n```javascript\nconst copy = structuredClone(original);\n```"
     },
     {
       "id": "javascript-dom-query",
@@ -475,7 +475,7 @@
         "querySelector",
         "querySelectorAll"
       ],
-      "description": "Find elements in the current document or subtree using CSS selectors.\n\n```javascript\nconst panel = document.querySelector('#panel');\nconst rows = panel.querySelectorAll('.row');\n```",
+      "description": "A userscript may need to locate a particular panel or all matching rows on a page. CSS-selector queries find the actual elements, which can then be inspected, modified or used as a narrower search root.\n\n```javascript\nconst panel = document.querySelector('#panel');\nconst rows = panel.querySelectorAll('.row');\n```",
       "related_ids": [
         "javascript-dom-creation",
         "javascript-event-delegation",
@@ -493,7 +493,7 @@
         "createElement",
         "textContent"
       ],
-      "description": "Build document elements programmatically and insert text without interpreting it as HTML.\n\n```javascript\nconst p = document.createElement('p');\np.textContent = userInput;\ndocument.body.append(p);\n```",
+      "description": "To add a result card to a webpage, construct its DOM elements and insert their content. Assigning textContent treats arbitrary text as text rather than parsing it as HTML.\n\n```javascript\nconst p = document.createElement('p');\np.textContent = userInput;\ndocument.body.append(p);\n```",
       "related_ids": [
         "javascript-dom-query",
         "javascript-event-delegation",
@@ -510,7 +510,7 @@
       "aliases": [
         "closest method"
       ],
-      "description": "Handle events from many descendants through one ancestor listener, including dynamically inserted children.\n\n```javascript\nlist.addEventListener('click', e => {\n  const button = e.target.closest('button[data-id]');\n  if (button && list.contains(button)) select(button.dataset.id);\n});\n```",
+      "description": "A list may constantly gain and lose buttons. Instead of attaching a listener to each one, listen on their common ancestor and identify which descendant triggered the event; future inserted buttons work without extra listeners.\n\n```javascript\nlist.addEventListener('click', e => {\n  const button = e.target.closest('button[data-id]');\n  if (button && list.contains(button)) select(button.dataset.id);\n});\n```",
       "related_ids": [
         "javascript-dom-query",
         "javascript-dom-creation",
@@ -525,7 +525,7 @@
       "scope": "JavaScript",
       "category": "Browser APIs",
       "aliases": [],
-      "description": "React to DOM mutations without repeatedly polling the whole document; disconnect when observation is no longer needed.\n\n```javascript\nconst observer = new MutationObserver(records => scheduleRefresh());\nobserver.observe(document.body, { childList: true, subtree: true });\n// Cleanup: observer.disconnect();\n```",
+      "description": "A streaming page can change after your script first reads it. Rather than poll the entire document, observe relevant DOM mutations and schedule a refresh. Keep heavy text/layout work out of the observer callback and disconnect when unused.\n\n```javascript\nconst observer = new MutationObserver(records => scheduleRefresh());\nobserver.observe(document.body, { childList: true, subtree: true });\n// Cleanup: observer.disconnect();\n```",
       "related_ids": [
         "javascript-dom-query",
         "javascript-dom-creation",
@@ -540,7 +540,7 @@
       "scope": "JavaScript",
       "category": "Browser APIs",
       "aliases": [],
-      "description": "Persist small string-valued settings for the current origin across page reloads.\n\n```javascript\nlocalStorage.setItem('prefs', JSON.stringify(prefs));\nconst saved = JSON.parse(localStorage.getItem('prefs') ?? '{}');\n```"
+      "description": "A small preference should survive reloading the page without requiring a server. localStorage persists string values by origin; JSON encodes structured settings. It is synchronous and not ideal for huge datasets.\n\n```javascript\nlocalStorage.setItem('prefs', JSON.stringify(prefs));\nconst saved = JSON.parse(localStorage.getItem('prefs') ?? '{}');\n```"
     },
     {
       "id": "javascript-fetch",
@@ -549,7 +549,7 @@
       "scope": "JavaScript",
       "category": "Browser APIs",
       "aliases": [],
-      "description": "Send HTTP requests asynchronously and explicitly check HTTP status before treating a response as successful.\n\n```javascript\nconst res = await fetch('/api/items', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(item) });\nif (!res.ok) throw new Error(String(res.status));\n```"
+      "description": "To retrieve or submit data without navigating away from the page, use fetch and await its response. A server returning HTTP 404 or 500 still normally resolves the promise, so check res.ok before treating the body as success.\n\n```javascript\nconst res = await fetch('/api/items', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(item) });\nif (!res.ok) throw new Error(String(res.status));\n```"
     },
     {
       "id": "javascript-urlsearchparams",
@@ -558,7 +558,7 @@
       "scope": "JavaScript",
       "category": "Browser APIs",
       "aliases": [],
-      "description": "Construct and encode query parameters without manually concatenating URL strings.\n\n```javascript\nconst url = new URL('/search', location.origin);\nurl.searchParams.set('q', query);\n```"
+      "description": "Constructing a search URL by concatenating raw user text breaks when it contains spaces, ampersands or other reserved characters. URLSearchParams handles encoding while preserving the parameter structure.\n\n```javascript\nconst url = new URL('/search', location.origin);\nurl.searchParams.set('q', query);\n```"
     },
     {
       "id": "javascript-web-worker",
@@ -569,7 +569,7 @@
       "aliases": [
         "Worker"
       ],
-      "description": "Run JavaScript in a separate worker context and exchange messages, keeping heavy computation off the UI thread.\n\n```javascript\n// main.js\nconst worker = new Worker('./worker.js', { type: 'module' });\nworker.onmessage = e => console.log(e.data);\nworker.postMessage(42);\n// worker.js\nself.onmessage = e => self.postMessage(e.data * 2);\n```"
+      "description": "If a large calculation occupies the browser's main thread, even a responsive UI stops accepting input. Move the calculation into a worker with its own execution context and exchange messages; the worker cannot directly manipulate the page DOM.\n\n```javascript\n// main.js\nconst worker = new Worker('./worker.js', { type: 'module' });\nworker.onmessage = e => console.log(e.data);\nworker.postMessage(42);\n// worker.js\nself.onmessage = e => self.postMessage(e.data * 2);\n```"
     },
     {
       "id": "javascript-requestanimationframe",
@@ -578,7 +578,7 @@
       "scope": "JavaScript",
       "category": "Browser APIs",
       "aliases": [],
-      "description": "Schedule visual updates around the browser's rendering cycle rather than using an arbitrary timer.\n\n```javascript\nlet frame;\nfunction tick(t) { draw(t); frame = requestAnimationFrame(tick); }\nframe = requestAnimationFrame(tick);\n// Cleanup: cancelAnimationFrame(frame);\n```"
+      "description": "A visual update should align with the browser's next paint rather than an arbitrary interval. requestAnimationFrame schedules that work and supplies a timestamp, useful for animation and batching updates.\n\n```javascript\nlet frame;\nfunction tick(t) { draw(t); frame = requestAnimationFrame(tick); }\nframe = requestAnimationFrame(tick);\n// Cleanup: cancelAnimationFrame(frame);\n```"
     },
     {
       "id": "javascript-intersectionobserver",
@@ -587,7 +587,7 @@
       "scope": "JavaScript",
       "category": "Browser APIs",
       "aliases": [],
-      "description": "Observe when an element intersects a viewport or container, useful for lazy loading and visibility-triggered work.\n\n```javascript\nconst io = new IntersectionObserver(entries => {\n  for (const e of entries) if (e.isIntersecting) loadMore();\n});\nio.observe(sentinel);\n```"
+      "description": "If a long article contains expensive visualizations, you needn't initialize all of them immediately. Observe whether each element approaches the viewport and activate it when relevant, rather than measuring every element on every scroll.\n\n```javascript\nconst io = new IntersectionObserver(entries => {\n  for (const e of entries) if (e.isIntersecting) loadMore();\n});\nio.observe(sentinel);\n```"
     },
     {
       "id": "javascript-javascript",
@@ -821,7 +821,7 @@
       "scope": "JavaScript",
       "category": "Recognition",
       "aliases": [],
-      "description": "A let or const binding exists but cannot be accessed before initialization.",
+      "description": "A let or const binding belongs to its block even before the declaration executes, but accessing it before initialization throws. This explains why moving a variable declaration can change behavior even though the name is in scope.",
       "related_ids": [
         "javascript-closure",
         "javascript-lexical-scope",
@@ -908,7 +908,7 @@
       "scope": "JavaScript",
       "category": "Recognition",
       "aliases": [],
-      "description": "Implicit conversions can change comparison and arithmetic behavior; prefer explicit conversion where it matters."
+      "description": "An input field gives you text, so adding 1 to \"2\" yields \"21\" rather than 3. JavaScript implicitly converts values according to the operator; explicit numerical conversion makes intended arithmetic clear."
     },
     {
       "id": "javascript-reference-semantics",
@@ -925,7 +925,7 @@
       "scope": "JavaScript",
       "category": "Recognition",
       "aliases": [],
-      "description": "Spread copies the outer container; nested objects remain shared."
+      "description": "Copying an object with spread creates a new outer object, not independent copies of nested objects. Mutating a nested settings object can still affect both copies."
     },
     {
       "id": "javascript-deep-copy",
@@ -1058,7 +1058,7 @@
       "scope": "JavaScript",
       "category": "Recognition",
       "aliases": [],
-      "description": "Coordinates execution of tasks and microtasks; asynchronous waiting does not make CPU-bound JS parallel.",
+      "description": "A single JavaScript thread can manage many pending requests because it need not sit waiting for each one. The host schedules callbacks and promise continuations when work becomes ready. A long synchronous calculation still blocks that thread; use a worker for CPU parallelism.",
       "related_ids": [
         "javascript-call-stack",
         "javascript-microtask",
@@ -1133,7 +1133,7 @@
       "scope": "JavaScript",
       "category": "Recognition",
       "aliases": [],
-      "description": "An outcome depends on ordering; asynchronous operations can race even on one thread."
+      "description": "Search A starts before search B, but A may finish last and overwrite B's newer results. Even on one JavaScript thread, delayed operations can complete in an unintended order. Guard updates by the current intent rather than assuming completion order."
     },
     {
       "id": "javascript-backpressure",
