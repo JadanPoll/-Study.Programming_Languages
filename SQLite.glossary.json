@@ -1,1 +1,538 @@
-
+{
+  "schema": 1,
+  "domain": "Software.SQLite",
+  "terms": [
+    {
+      "id": "sqlite-select",
+      "label": "SELECT",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Queries",
+      "aliases": [],
+      "description": "```sql\nSELECT name, score FROM users WHERE score > 10 ORDER BY score DESC LIMIT 5;\n```"
+    },
+    {
+      "id": "sqlite-join",
+      "label": "JOIN",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Queries",
+      "aliases": [],
+      "description": "```sql\nSELECT u.name, o.total FROM users u JOIN orders o ON o.user_id = u.id;\n```"
+    },
+    {
+      "id": "sqlite-left-join",
+      "label": "LEFT JOIN",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Queries",
+      "aliases": [],
+      "description": "```sql\nSELECT u.name, o.id FROM users u LEFT JOIN orders o ON o.user_id = u.id;\n```"
+    },
+    {
+      "id": "sqlite-group-by",
+      "label": "GROUP BY",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Queries",
+      "aliases": [],
+      "description": "```sql\nSELECT user_id, SUM(total) FROM orders GROUP BY user_id HAVING SUM(total) > 100;\n```"
+    },
+    {
+      "id": "sqlite-cte",
+      "label": "CTE",
+      "grade": 3,
+      "scope": "SQLite",
+      "category": "Queries",
+      "aliases": [],
+      "description": "```sql\nWITH totals AS (SELECT user_id, SUM(total) AS total FROM orders GROUP BY user_id) SELECT * FROM totals WHERE total > 100;\n```"
+    },
+    {
+      "id": "sqlite-window-function",
+      "label": "window function",
+      "grade": 3,
+      "scope": "SQLite",
+      "category": "Queries",
+      "aliases": [],
+      "description": "```sql\nSELECT name, score, RANK() OVER (ORDER BY score DESC) AS rank FROM users;\n```"
+    },
+    {
+      "id": "sqlite-subquery",
+      "label": "subquery",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Queries",
+      "aliases": [],
+      "description": "```sql\nSELECT * FROM users WHERE id IN (SELECT user_id FROM orders);\n```"
+    },
+    {
+      "id": "sqlite-create-table",
+      "label": "CREATE TABLE",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Schema",
+      "aliases": [],
+      "description": "```sql\nCREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE);\n```"
+    },
+    {
+      "id": "sqlite-foreign-key",
+      "label": "foreign key",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Schema",
+      "aliases": [],
+      "description": "```sql\nPRAGMA foreign_keys = ON;\nCREATE TABLE orders (id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(id));\n```"
+    },
+    {
+      "id": "sqlite-upsert",
+      "label": "UPSERT",
+      "grade": 3,
+      "scope": "SQLite",
+      "category": "Schema",
+      "aliases": [],
+      "description": "```sql\nINSERT INTO users(id,name) VALUES(1,'Ada') ON CONFLICT(id) DO UPDATE SET name=excluded.name;\n```"
+    },
+    {
+      "id": "sqlite-alter-table",
+      "label": "ALTER TABLE",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Schema",
+      "aliases": [],
+      "description": "```sql\nALTER TABLE users ADD COLUMN score INTEGER DEFAULT 0;\n```"
+    },
+    {
+      "id": "sqlite-check-constraint",
+      "label": "CHECK constraint",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Schema",
+      "aliases": [],
+      "description": "```sql\nCREATE TABLE stock (qty INTEGER CHECK(qty >= 0));\n```"
+    },
+    {
+      "id": "sqlite-strict-table",
+      "label": "STRICT table",
+      "grade": 3,
+      "scope": "SQLite",
+      "category": "Schema",
+      "aliases": [],
+      "description": "```sql\nCREATE TABLE readings (value REAL NOT NULL) STRICT;\n```"
+    },
+    {
+      "id": "sqlite-transaction",
+      "label": "transaction",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Persistence",
+      "aliases": [],
+      "description": "Illustrative transfer; production code must check sufficient funds and roll back on failure.\n\n```sql\nBEGIN IMMEDIATE;\nUPDATE accounts SET balance=balance-10 WHERE id=1;\nUPDATE accounts SET balance=balance+10 WHERE id=2;\nCOMMIT;\n```"
+    },
+    {
+      "id": "sqlite-savepoint",
+      "label": "savepoint",
+      "grade": 3,
+      "scope": "SQLite",
+      "category": "Persistence",
+      "aliases": [],
+      "description": "```sql\nSAVEPOINT step;\nUPDATE users SET score=0;\nROLLBACK TO step;\nRELEASE step;\n```"
+    },
+    {
+      "id": "sqlite-wal",
+      "label": "WAL",
+      "grade": 3,
+      "scope": "SQLite",
+      "category": "Persistence",
+      "aliases": [],
+      "description": "Readers can continue while a writer appends to the WAL; SQLite still permits only one writer at a time.\n\n```sql\nPRAGMA journal_mode=WAL;\nPRAGMA busy_timeout=5000;\n```"
+    },
+    {
+      "id": "sqlite-index",
+      "label": "index",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Persistence",
+      "aliases": [],
+      "description": "```sql\nCREATE INDEX idx_orders_user ON orders(user_id);\n```"
+    },
+    {
+      "id": "sqlite-query-plan",
+      "label": "query plan",
+      "grade": 3,
+      "scope": "SQLite",
+      "category": "Persistence",
+      "aliases": [],
+      "description": "```sql\nEXPLAIN QUERY PLAN SELECT * FROM orders WHERE user_id=42;\n```"
+    },
+    {
+      "id": "sqlite-partial-index",
+      "label": "partial index",
+      "grade": 3,
+      "scope": "SQLite",
+      "category": "Persistence",
+      "aliases": [],
+      "description": "```sql\nCREATE INDEX idx_pending ON orders(user_id) WHERE status='pending';\n```"
+    },
+    {
+      "id": "sqlite-backup",
+      "label": "backup",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Persistence",
+      "aliases": [],
+      "description": "```sql\nVACUUM INTO 'backup.db';\n```"
+    },
+    {
+      "id": "sqlite-prepared-statement",
+      "label": "prepared statement",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Persistence",
+      "aliases": [],
+      "description": "Bind parameters through the host API rather than interpolating user input.\n\n```sql\nSELECT * FROM users WHERE id = ?;\n```"
+    },
+    {
+      "id": "sqlite-sqlite",
+      "label": "SQLite",
+      "grade": 1,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-sql",
+      "label": "SQL",
+      "grade": 1,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-rowid",
+      "label": "rowid",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-without-rowid",
+      "label": "WITHOUT ROWID",
+      "grade": 3,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-type-affinity",
+      "label": "type affinity",
+      "grade": 3,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-storage-class",
+      "label": "storage class",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-b-tree",
+      "label": "B-tree",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-page-cache",
+      "label": "page cache",
+      "grade": 3,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-rollback-journal",
+      "label": "rollback journal",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-write-ahead-log",
+      "label": "write-ahead log",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-checkpoint",
+      "label": "checkpoint",
+      "grade": 3,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-single-writer",
+      "label": "single writer",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-reader-snapshot",
+      "label": "reader snapshot",
+      "grade": 3,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-sqlite-busy",
+      "label": "SQLITE_BUSY",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-acid",
+      "label": "ACID",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-atomicity",
+      "label": "atomicity",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-isolation",
+      "label": "isolation",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-durability",
+      "label": "durability",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-locking",
+      "label": "locking",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-covering-index",
+      "label": "covering index",
+      "grade": 3,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-composite-index",
+      "label": "composite index",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-query-planner",
+      "label": "query planner",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-fts5",
+      "label": "FTS5",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-r-tree",
+      "label": "R-tree",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-json1",
+      "label": "JSON1",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-sqlite3-cli",
+      "label": "sqlite3 CLI",
+      "grade": 1,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-libsqlite3",
+      "label": "libsqlite3",
+      "grade": 1,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-better-sqlite3",
+      "label": "better-sqlite3",
+      "grade": 1,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-parameter-binding",
+      "label": "parameter binding",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-sql-injection",
+      "label": "SQL injection",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-null",
+      "label": "NULL",
+      "grade": 1,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-collation",
+      "label": "collation",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-trigger",
+      "label": "trigger",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-view",
+      "label": "view",
+      "grade": 1,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-aggregate-function",
+      "label": "aggregate function",
+      "grade": 1,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-recursive-cte",
+      "label": "recursive CTE",
+      "grade": 3,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-foreign-key-enforcement",
+      "label": "foreign key enforcement",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-database-migration",
+      "label": "database migration",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-pragma",
+      "label": "PRAGMA",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-vacuum",
+      "label": "VACUUM",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-analyze",
+      "label": "ANALYZE",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "sqlite-returning",
+      "label": "RETURNING",
+      "grade": 2,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Official documentation",
+      "url": "https://sqlite.org/lang.html",
+      "coverage": "Reference for checking and further study; snippets and vocabulary are editorially curated, not an exhaustive documentation survey."
+    }
+  ]
+}
