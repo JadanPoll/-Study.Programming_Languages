@@ -1,0 +1,986 @@
+{
+  "schema": 1,
+  "domain": "Software.Java",
+  "terms": [
+    {
+      "id": "java-class-and-constructor",
+      "label": "class and constructor",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Language",
+      "aliases": [],
+      "description": "```java\nclass Point {\n    final int x, y;\n    Point(int x, int y) { this.x = x; this.y = y; }\n}\n```"
+    },
+    {
+      "id": "java-interface",
+      "label": "interface",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Language",
+      "aliases": [],
+      "description": "```java\ninterface Shape { double area(); }\nrecord Circle(double r) implements Shape {\n    public double area() { return Math.PI * r * r; }\n}\n```"
+    },
+    {
+      "id": "java-record",
+      "label": "record",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Language",
+      "aliases": [
+        "Java record"
+      ],
+      "description": "```java\nrecord User(long id, String name) {}\nvar u = new User(1, \"Ada\");\nSystem.out.println(u.name());\n```"
+    },
+    {
+      "id": "java-sealed-class",
+      "label": "sealed class",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Language",
+      "aliases": [],
+      "description": "```java\nsealed interface Expr permits Lit, Add {}\nrecord Lit(int n) implements Expr {}\nrecord Add(Expr a, Expr b) implements Expr {}\n```"
+    },
+    {
+      "id": "java-pattern-matching-switch",
+      "label": "pattern matching switch",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Language",
+      "aliases": [],
+      "description": "```java\n// Java 21+; using Expr, Lit, Add above\nstatic int eval(Expr e) {\n    return switch (e) {\n        case Lit l -> l.n();\n        case Add a -> eval(a.a()) + eval(a.b());\n    };\n}\n```"
+    },
+    {
+      "id": "java-generic-method",
+      "label": "generic method",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Language",
+      "aliases": [],
+      "description": "```java\nstatic <T> T first(List<T> xs) { return xs.get(0); }\n```",
+      "related_ids": [
+        "java-wildcard-bounds",
+        "java-type-erasure",
+        "java-generic-invariance",
+        "java-pecs"
+      ]
+    },
+    {
+      "id": "java-wildcard-bounds",
+      "label": "wildcard bounds",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Language",
+      "aliases": [
+        "bounded wildcard",
+        "? extends",
+        "? super"
+      ],
+      "description": "PECS: extends for producers, super for consumers; List<Integer> is not a subtype of List<Number>.\n\n```java\nstatic double sum(List<? extends Number> xs) {\n    return xs.stream().mapToDouble(Number::doubleValue).sum();\n}\n```",
+      "related_ids": [
+        "java-generic-method",
+        "java-type-erasure",
+        "java-generic-invariance",
+        "java-pecs"
+      ]
+    },
+    {
+      "id": "java-lambda-expression",
+      "label": "lambda expression",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Language",
+      "aliases": [],
+      "description": "```java\nComparator<User> cmp = Comparator.comparing(User::name);\nusers.sort(cmp);\n```",
+      "related_ids": [
+        "java-stream-pipeline",
+        "java-collectors-groupingby",
+        "java-method-reference",
+        "java-lazy-stream"
+      ]
+    },
+    {
+      "id": "java-exception-handling",
+      "label": "exception handling",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Language",
+      "aliases": [],
+      "description": "```java\ntry { return Files.readString(path); }\ncatch (IOException e) { throw new UncheckedIOException(e); }\n```"
+    },
+    {
+      "id": "java-try-with-resources",
+      "label": "try-with-resources",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Language",
+      "aliases": [
+        "try with resources"
+      ],
+      "description": "```java\ntry (var in = Files.newBufferedReader(path)) {\n    System.out.println(in.readLine());\n}\n```"
+    },
+    {
+      "id": "java-arraylist",
+      "label": "ArrayList",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Collections and streams",
+      "aliases": [],
+      "description": "```java\nList<String> names = new ArrayList<>();\nnames.add(\"Ada\");\nSystem.out.println(names.get(0));\n```"
+    },
+    {
+      "id": "java-hashmap",
+      "label": "HashMap",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Collections and streams",
+      "aliases": [],
+      "description": "```java\nMap<String, Integer> counts = new HashMap<>();\nfor (String word : words) counts.merge(word, 1, Integer::sum);\n```"
+    },
+    {
+      "id": "java-stream-pipeline",
+      "label": "Stream pipeline",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Collections and streams",
+      "aliases": [
+        "Stream API",
+        "stream"
+      ],
+      "description": "```java\nvar names = users.stream().filter(u -> u.id() > 0)\n    .map(User::name).sorted().toList();\n```",
+      "related_ids": [
+        "java-lambda-expression",
+        "java-collectors-groupingby",
+        "java-method-reference",
+        "java-lazy-stream"
+      ]
+    },
+    {
+      "id": "java-collectors-groupingby",
+      "label": "Collectors.groupingBy",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Collections and streams",
+      "aliases": [],
+      "description": "```java\nvar grouped = users.stream().collect(Collectors.groupingBy(User::name));\n```",
+      "related_ids": [
+        "java-stream-pipeline",
+        "java-lambda-expression",
+        "java-method-reference",
+        "java-lazy-stream"
+      ]
+    },
+    {
+      "id": "java-optional",
+      "label": "Optional",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Collections and streams",
+      "aliases": [],
+      "description": "```java\nString name = users.stream().findFirst().map(User::name).orElse(\"unknown\");\n```"
+    },
+    {
+      "id": "java-immutable-collection",
+      "label": "immutable collection",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Collections and streams",
+      "aliases": [],
+      "description": "```java\nvar xs = List.of(1, 2, 3);\nvar ys = new ArrayList<>(xs); // mutable copy\n```"
+    },
+    {
+      "id": "java-equals-and-hashcode",
+      "label": "equals and hashCode",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Collections and streams",
+      "aliases": [],
+      "description": "Equal objects must have equal hash codes; records implement value equality automatically.\n\n```java\nrecord Key(int id, String name) {} // generated value equality and hash code\nvar set = new HashSet<Key>();\nset.add(new Key(1, \"a\"));\nassert set.contains(new Key(1, \"a\"));\n```"
+    },
+    {
+      "id": "java-executorservice",
+      "label": "ExecutorService",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Concurrency and runtime",
+      "aliases": [],
+      "description": "```java\ntry (var pool = Executors.newFixedThreadPool(4)) { // Java 19+\n    var future = pool.submit(() -> 42);\n    System.out.println(future.get());\n}\n```",
+      "related_ids": [
+        "java-virtual-thread",
+        "java-platform-thread",
+        "java-structured-concurrency",
+        "java-completablefuture"
+      ]
+    },
+    {
+      "id": "java-virtual-thread",
+      "label": "virtual thread",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Concurrency and runtime",
+      "aliases": [
+        "virtual threads",
+        "newVirtualThreadPerTaskExecutor"
+      ],
+      "description": "Cheap blocking tasks; they improve concurrency for waiting workloads, not CPU throughput.\n\n```java\n// Java 21+\ntry (var executor = Executors.newVirtualThreadPerTaskExecutor()) {\n    var f = executor.submit(() -> Files.readString(path));\n    System.out.println(f.get());\n}\n```",
+      "related_ids": [
+        "java-executorservice",
+        "java-platform-thread",
+        "java-structured-concurrency",
+        "java-completablefuture"
+      ]
+    },
+    {
+      "id": "java-completablefuture",
+      "label": "CompletableFuture",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Concurrency and runtime",
+      "aliases": [],
+      "description": "```java\nvar result = CompletableFuture.supplyAsync(() -> load())\n    .thenApply(data -> transform(data));\nSystem.out.println(result.join());\n```",
+      "related_ids": [
+        "java-virtual-thread",
+        "java-executorservice",
+        "java-platform-thread",
+        "java-structured-concurrency"
+      ]
+    },
+    {
+      "id": "java-synchronized",
+      "label": "synchronized",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Concurrency and runtime",
+      "aliases": [],
+      "description": "```java\nclass Counter {\n    private int n;\n    synchronized int increment() { return ++n; }\n}\n```",
+      "related_ids": [
+        "java-volatile",
+        "java-atomicinteger",
+        "java-happens-before",
+        "java-java-memory-model"
+      ]
+    },
+    {
+      "id": "java-atomicinteger",
+      "label": "AtomicInteger",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Concurrency and runtime",
+      "aliases": [],
+      "description": "```java\nvar n = new AtomicInteger();\nn.incrementAndGet();\n```",
+      "related_ids": [
+        "java-volatile",
+        "java-synchronized",
+        "java-happens-before",
+        "java-java-memory-model"
+      ]
+    },
+    {
+      "id": "java-reflection",
+      "label": "reflection",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Concurrency and runtime",
+      "aliases": [],
+      "description": "```java\nClass<?> type = Class.forName(\"java.lang.String\");\nSystem.out.println(Arrays.toString(type.getDeclaredMethods()));\n```"
+    },
+    {
+      "id": "java-annotation",
+      "label": "annotation",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Concurrency and runtime",
+      "aliases": [],
+      "description": "```java\n@Override public String toString() { return \"Point\"; }\n```"
+    },
+    {
+      "id": "java-java",
+      "label": "Java",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": [
+        "Java language"
+      ]
+    },
+    {
+      "id": "java-jdk",
+      "label": "JDK",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-jre",
+      "label": "JRE",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-jvm",
+      "label": "JVM",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": [
+        "Java Virtual Machine"
+      ],
+      "related_ids": [
+        "java-java-bytecode",
+        "java-class-loader",
+        "java-jit-compiler",
+        "java-hotspot",
+        "java-javap"
+      ]
+    },
+    {
+      "id": "java-javac",
+      "label": "javac",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-java-bytecode",
+      "label": "java bytecode",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "java-jvm",
+        "java-class-loader",
+        "java-jit-compiler",
+        "java-hotspot",
+        "java-javap"
+      ]
+    },
+    {
+      "id": "java-class-file",
+      "label": "class file",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-class-loader",
+      "label": "class loader",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "java-jvm",
+        "java-java-bytecode",
+        "java-jit-compiler",
+        "java-hotspot",
+        "java-javap"
+      ]
+    },
+    {
+      "id": "java-verification",
+      "label": "verification",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-jit-compiler",
+      "label": "JIT compiler",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "java-jvm",
+        "java-java-bytecode",
+        "java-class-loader",
+        "java-hotspot",
+        "java-javap"
+      ]
+    },
+    {
+      "id": "java-hotspot",
+      "label": "HotSpot",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "java-jvm",
+        "java-java-bytecode",
+        "java-class-loader",
+        "java-jit-compiler",
+        "java-javap"
+      ]
+    },
+    {
+      "id": "java-graalvm",
+      "label": "GraalVM",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-garbage-collector",
+      "label": "garbage collector",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-g1-gc",
+      "label": "G1 GC",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-zgc",
+      "label": "ZGC",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-heap",
+      "label": "heap",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-stack-frame",
+      "label": "stack frame",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-metaspace",
+      "label": "metaspace",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-safepoint",
+      "label": "safepoint",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-escape-analysis",
+      "label": "escape analysis",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-jvm-operand-stack",
+      "label": "JVM operand stack",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-jni",
+      "label": "JNI",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-foreign-function-and-memory-api",
+      "label": "foreign function and memory API",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-package",
+      "label": "package",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-access-modifier",
+      "label": "access modifier",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-static-member",
+      "label": "static member",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-final",
+      "label": "final",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-abstract-class",
+      "label": "abstract class",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-method-overloading",
+      "label": "method overloading",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-method-overriding",
+      "label": "method overriding",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-dynamic-dispatch",
+      "label": "dynamic dispatch",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-boxing",
+      "label": "boxing",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-autoboxing",
+      "label": "autoboxing",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-type-erasure",
+      "label": "type erasure",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": [],
+      "description": "Most generic type arguments disappear from runtime representation; casts and bridge methods preserve source-level behavior.",
+      "related_ids": [
+        "java-generic-method",
+        "java-wildcard-bounds",
+        "java-generic-invariance",
+        "java-pecs"
+      ]
+    },
+    {
+      "id": "java-generic-invariance",
+      "label": "generic invariance",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "java-generic-method",
+        "java-wildcard-bounds",
+        "java-type-erasure",
+        "java-pecs"
+      ]
+    },
+    {
+      "id": "java-pecs",
+      "label": "PECS",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "java-generic-method",
+        "java-wildcard-bounds",
+        "java-type-erasure",
+        "java-generic-invariance"
+      ]
+    },
+    {
+      "id": "java-checked-exception",
+      "label": "checked exception",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-unchecked-exception",
+      "label": "unchecked exception",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-reference-equality",
+      "label": "reference equality",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-string-pool",
+      "label": "String pool",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-immutability",
+      "label": "immutability",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-var",
+      "label": "var",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-enum",
+      "label": "enum",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-method-reference",
+      "label": "method reference",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "java-stream-pipeline",
+        "java-lambda-expression",
+        "java-collectors-groupingby",
+        "java-lazy-stream"
+      ]
+    },
+    {
+      "id": "java-functional-interface",
+      "label": "functional interface",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-lazy-stream",
+      "label": "lazy stream",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "java-stream-pipeline",
+        "java-lambda-expression",
+        "java-collectors-groupingby",
+        "java-method-reference"
+      ]
+    },
+    {
+      "id": "java-terminal-operation",
+      "label": "terminal operation",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-parallel-stream",
+      "label": "parallel stream",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-list",
+      "label": "List",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-set",
+      "label": "Set",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-map",
+      "label": "Map",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-deque",
+      "label": "Deque",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-concurrenthashmap",
+      "label": "ConcurrentHashMap",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-volatile",
+      "label": "volatile",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "java-synchronized",
+        "java-atomicinteger",
+        "java-happens-before",
+        "java-java-memory-model"
+      ]
+    },
+    {
+      "id": "java-happens-before",
+      "label": "happens-before",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "java-volatile",
+        "java-synchronized",
+        "java-atomicinteger",
+        "java-java-memory-model"
+      ]
+    },
+    {
+      "id": "java-java-memory-model",
+      "label": "Java memory model",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "java-volatile",
+        "java-synchronized",
+        "java-atomicinteger",
+        "java-happens-before"
+      ]
+    },
+    {
+      "id": "java-monitor",
+      "label": "monitor",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-platform-thread",
+      "label": "platform thread",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "java-virtual-thread",
+        "java-executorservice",
+        "java-structured-concurrency",
+        "java-completablefuture"
+      ]
+    },
+    {
+      "id": "java-structured-concurrency",
+      "label": "structured concurrency",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "java-virtual-thread",
+        "java-executorservice",
+        "java-platform-thread",
+        "java-completablefuture"
+      ]
+    },
+    {
+      "id": "java-maven",
+      "label": "Maven",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-gradle",
+      "label": "Gradle",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-jar",
+      "label": "JAR",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-classpath",
+      "label": "classpath",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-module-path",
+      "label": "module path",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-jpms",
+      "label": "JPMS",
+      "grade": 3,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-junit",
+      "label": "JUnit",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-spring-boot",
+      "label": "Spring Boot",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-jakarta-ee",
+      "label": "Jakarta EE",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-java-flight-recorder",
+      "label": "Java Flight Recorder",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-jmh",
+      "label": "JMH",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "java-javap",
+      "label": "javap",
+      "grade": 2,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "java-jvm",
+        "java-java-bytecode",
+        "java-class-loader",
+        "java-jit-compiler",
+        "java-hotspot"
+      ]
+    },
+    {
+      "id": "java-jshell",
+      "label": "JShell",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Official language/library documentation",
+      "url": "https://dev.java/learn/",
+      "coverage": "Reference for further checking; editorially selected recall vocabulary and fragments, not an exhaustive survey or compiler-certified examples."
+    }
+  ]
+}

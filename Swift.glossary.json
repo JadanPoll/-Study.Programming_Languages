@@ -1,0 +1,1129 @@
+{
+  "schema": 1,
+  "domain": "Software.Swift",
+  "terms": [
+    {
+      "id": "swift-optional-binding",
+      "label": "optional binding",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Language",
+      "aliases": [
+        "if let"
+      ],
+      "description": "```swift\nlet name: String? = \"Ada\"\nif let name { print(name) }\nprint(name ?? \"guest\")\n```",
+      "related_ids": [
+        "swift-guard-let",
+        "swift-optional",
+        "swift-force-unwrap",
+        "swift-optional-chaining"
+      ]
+    },
+    {
+      "id": "swift-guard-let",
+      "label": "guard let",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Language",
+      "aliases": [],
+      "description": "```swift\nfunc greet(_ name: String?) {\n    guard let name else { return }\n    print(name)\n}\n```",
+      "related_ids": [
+        "swift-optional-binding",
+        "swift-optional",
+        "swift-force-unwrap",
+        "swift-optional-chaining"
+      ]
+    },
+    {
+      "id": "swift-struct",
+      "label": "struct",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Language",
+      "aliases": [],
+      "description": "```swift\nstruct Point {\n    var x: Int\n    var y: Int\n    mutating func move() { x += 1 }\n}\nvar p = Point(x: 0, y: 0)\np.move()\n```",
+      "related_ids": [
+        "swift-value-semantics",
+        "swift-copy-on-write",
+        "swift-class",
+        "swift-reference-semantics"
+      ]
+    },
+    {
+      "id": "swift-value-semantics",
+      "label": "value semantics",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Language",
+      "aliases": [],
+      "description": "Assignment produces an independently observable value; copy-on-write may avoid an immediate physical copy.\n\n```swift\nvar a = [1, 2]\nvar b = a\nb.append(3)\nprint(a) // [1, 2]\n```",
+      "related_ids": [
+        "swift-struct",
+        "swift-copy-on-write",
+        "swift-class",
+        "swift-reference-semantics"
+      ]
+    },
+    {
+      "id": "swift-class",
+      "label": "class",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Language",
+      "aliases": [],
+      "description": "```swift\nfinal class Counter {\n    var n = 0\n    func increment() { n += 1 }\n}\nlet c = Counter()\nc.increment()\n```",
+      "related_ids": [
+        "swift-struct",
+        "swift-value-semantics",
+        "swift-copy-on-write",
+        "swift-reference-semantics"
+      ]
+    },
+    {
+      "id": "swift-enum-associated-value",
+      "label": "enum associated value",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Language",
+      "aliases": [
+        "associated values"
+      ],
+      "description": "```swift\nenum ResultState {\n    case loading\n    case success(String)\n    case failure(any Error)\n}\nfunc show(_ state: ResultState) {\n    switch state {\n    case .loading: print(\"Loading\")\n    case .success(let s): print(s)\n    case .failure(let e): print(e)\n    }\n}\n```"
+    },
+    {
+      "id": "swift-protocol",
+      "label": "protocol",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Language",
+      "aliases": [],
+      "description": "```swift\nprotocol Shape { var area: Double { get } }\nstruct Square: Shape {\n    let side: Double\n    var area: Double { side * side }\n}\n```",
+      "related_ids": [
+        "swift-associatedtype",
+        "swift-opaque-type",
+        "swift-existential-type",
+        "swift-witness-table"
+      ]
+    },
+    {
+      "id": "swift-extension",
+      "label": "extension",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Language",
+      "aliases": [],
+      "description": "```swift\nextension String {\n    var doubled: String { self + self }\n}\nprint(\"hi\".doubled)\n```"
+    },
+    {
+      "id": "swift-generic-constraint",
+      "label": "generic constraint",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Language",
+      "aliases": [],
+      "description": "```swift\nfunc largest<T: Comparable>(_ a: T, _ b: T) -> T { max(a, b) }\n```"
+    },
+    {
+      "id": "swift-opaque-type",
+      "label": "opaque type",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Language",
+      "aliases": [
+        "some Protocol"
+      ],
+      "description": "The implementation chooses one concrete conforming return type, hidden from callers.\n\n```swift\nfunc makeShape() -> some Shape { Square(side: 2) }\n```",
+      "related_ids": [
+        "swift-protocol",
+        "swift-associatedtype",
+        "swift-existential-type",
+        "swift-witness-table"
+      ]
+    },
+    {
+      "id": "swift-existential-type",
+      "label": "existential type",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Language",
+      "aliases": [
+        "any Protocol"
+      ],
+      "description": "An any Protocol value can contain different conforming concrete types at runtime.\n\n```swift\nlet shapes: [any Shape] = [Square(side: 2)]\n```",
+      "related_ids": [
+        "swift-protocol",
+        "swift-associatedtype",
+        "swift-opaque-type",
+        "swift-witness-table"
+      ]
+    },
+    {
+      "id": "swift-associatedtype",
+      "label": "associatedtype",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Language",
+      "aliases": [],
+      "description": "```swift\nprotocol Source {\n    associatedtype Item\n    func get() -> Item\n}\n```",
+      "related_ids": [
+        "swift-protocol",
+        "swift-opaque-type",
+        "swift-existential-type",
+        "swift-witness-table"
+      ]
+    },
+    {
+      "id": "swift-closure",
+      "label": "closure",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Language",
+      "aliases": [],
+      "description": "```swift\nlet values = [1, 2, 3].map { $0 * 2 }\n```"
+    },
+    {
+      "id": "swift-escaping-closure",
+      "label": "escaping closure",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Language",
+      "aliases": [],
+      "description": "```swift\nfinal class CallbackStore {\n    var handler: (() -> Void)?\n    func register(_ f: @escaping () -> Void) { handler = f }\n}\n```",
+      "related_ids": [
+        "swift-weak-reference",
+        "swift-automatic-reference-counting",
+        "swift-retain-cycle"
+      ]
+    },
+    {
+      "id": "swift-throwing-function",
+      "label": "throwing function",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Language",
+      "aliases": [],
+      "description": "```swift\nenum ParseError: Error { case invalid }\nfunc parse(_ s: String) throws -> Int {\n    guard let n = Int(s) else { throw ParseError.invalid }\n    return n\n}\nlet n = try? parse(\"42\")\n```"
+    },
+    {
+      "id": "swift-defer",
+      "label": "defer",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Language",
+      "aliases": [],
+      "description": "```swift\nfunc work() {\n    print(\"start\")\n    defer { print(\"cleanup\") }\n    print(\"work\")\n}\n```"
+    },
+    {
+      "id": "swift-property-wrapper",
+      "label": "property wrapper",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Language",
+      "aliases": [],
+      "description": "```swift\n@propertyWrapper struct NonNegative {\n    private var value = 0\n    var wrappedValue: Int {\n        get { value }\n        set { value = max(0, newValue) }\n    }\n}\nstruct Model { @NonNegative var count: Int }\n```"
+    },
+    {
+      "id": "swift-weak-reference",
+      "label": "weak reference",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Memory and concurrency",
+      "aliases": [],
+      "description": "Break strong reference cycles in stored closures and object relationships; weak references become nil after destruction.\n\n```swift\nfinal class Owner { var callback: (() -> Void)?\n    func setup() { callback = { [weak self] in self?.run() } }\n    func run() {}\n}\n```",
+      "related_ids": [
+        "swift-automatic-reference-counting",
+        "swift-retain-cycle",
+        "swift-escaping-closure"
+      ]
+    },
+    {
+      "id": "swift-async-await",
+      "label": "async await",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Memory and concurrency",
+      "aliases": [],
+      "description": "```swift\nfunc load(_ url: URL) async throws -> Data {\n    let (data, _) = try await URLSession.shared.data(from: url)\n    return data\n}\n```"
+    },
+    {
+      "id": "swift-async-let",
+      "label": "async let",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Memory and concurrency",
+      "aliases": [],
+      "description": "```swift\nasync let a = load(urlA)\nasync let b = load(urlB)\nlet pair = try await (a, b)\n```"
+    },
+    {
+      "id": "swift-actor",
+      "label": "actor",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Memory and concurrency",
+      "aliases": [],
+      "description": "Serializes access to isolated state, but suspension at await allows interleaving.\n\n```swift\nactor Counter {\n    private var n = 0\n    func increment() -> Int { n += 1; return n }\n}\nlet counter = Counter()\nlet value = await counter.increment()\n```",
+      "related_ids": [
+        "swift-mainactor",
+        "swift-sendable",
+        "swift-actor-isolation",
+        "swift-actor-reentrancy"
+      ]
+    },
+    {
+      "id": "swift-task-group",
+      "label": "task group",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Memory and concurrency",
+      "aliases": [],
+      "description": "```swift\nlet results = await withTaskGroup(of: Int.self) { group in\n    for n in 1...3 { group.addTask { n * n } }\n    var result = [Int]()\n    for await value in group { result.append(value) }\n    return result\n}\n```"
+    },
+    {
+      "id": "swift-mainactor",
+      "label": "MainActor",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Memory and concurrency",
+      "aliases": [
+        "@MainActor"
+      ],
+      "description": "```swift\n@MainActor final class ViewModel {\n    var status = \"idle\"\n    func update() { status = \"ready\" }\n}\n```",
+      "related_ids": [
+        "swift-actor",
+        "swift-sendable",
+        "swift-actor-isolation",
+        "swift-actor-reentrancy"
+      ]
+    },
+    {
+      "id": "swift-sendable",
+      "label": "Sendable",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Memory and concurrency",
+      "aliases": [],
+      "description": "```swift\nstruct Job: Sendable { let id: Int; let input: String }\n```",
+      "related_ids": [
+        "swift-actor",
+        "swift-mainactor",
+        "swift-actor-isolation",
+        "swift-actor-reentrancy"
+      ]
+    },
+    {
+      "id": "swift-task-cancellation",
+      "label": "Task cancellation",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Memory and concurrency",
+      "aliases": [],
+      "description": "```swift\nfunc process() async throws {\n    for _ in 0..<10 {\n        try Task.checkCancellation()\n        // Work on one chunk\n    }\n}\n```"
+    },
+    {
+      "id": "swift-codable",
+      "label": "Codable",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Platform patterns",
+      "aliases": [],
+      "description": "```swift\nstruct User: Codable { let id: Int; let name: String }\nlet data = try JSONEncoder().encode(User(id: 1, name: \"Ada\"))\nlet user = try JSONDecoder().decode(User.self, from: data)\n```"
+    },
+    {
+      "id": "swift-swiftui-state",
+      "label": "SwiftUI State",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Platform patterns",
+      "aliases": [
+        "@State"
+      ],
+      "description": "```swift\nimport SwiftUI\nstruct CounterView: View {\n    @State private var count = 0\n    var body: some View { Button(\"\\\\(count)\") { count += 1 } }\n}\n```",
+      "related_ids": [
+        "swift-swiftui-binding",
+        "swift-observation",
+        "swift-swiftui",
+        "swift-stateobject"
+      ]
+    },
+    {
+      "id": "swift-swiftui-binding",
+      "label": "SwiftUI Binding",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Platform patterns",
+      "aliases": [
+        "@Binding"
+      ],
+      "description": "```swift\nstruct Editor: View {\n    @Binding var name: String\n    var body: some View { TextField(\"Name\", text: $name) }\n}\n```",
+      "related_ids": [
+        "swift-swiftui-state",
+        "swift-observation",
+        "swift-swiftui",
+        "swift-stateobject"
+      ]
+    },
+    {
+      "id": "swift-observation",
+      "label": "Observation",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Platform patterns",
+      "aliases": [
+        "@Observable"
+      ],
+      "description": "```swift\n// iOS 17+\nimport Observation\n@Observable final class Model { var count = 0 }\n```",
+      "related_ids": [
+        "swift-swiftui-state",
+        "swift-swiftui-binding",
+        "swift-swiftui",
+        "swift-stateobject"
+      ]
+    },
+    {
+      "id": "swift-swift-package",
+      "label": "Swift package",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Platform patterns",
+      "aliases": [],
+      "description": "```swift\n// Package.swift\n// swift-tools-version: 5.9\nimport PackageDescription\nlet package = Package(name: \"Demo\", targets: [.executableTarget(name: \"Demo\")])\n```"
+    },
+    {
+      "id": "swift-swift",
+      "label": "Swift",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": [
+        "Swift language"
+      ]
+    },
+    {
+      "id": "swift-swift-compiler",
+      "label": "Swift compiler",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-swiftc",
+      "label": "swiftc",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-llvm",
+      "label": "LLVM",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-swift-intermediate-language",
+      "label": "Swift intermediate language",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-sil",
+      "label": "SIL",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-abi-stability",
+      "label": "ABI stability",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-module-stability",
+      "label": "module stability",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-automatic-reference-counting",
+      "label": "automatic reference counting",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": [
+        "ARC"
+      ],
+      "related_ids": [
+        "swift-weak-reference",
+        "swift-retain-cycle",
+        "swift-escaping-closure"
+      ]
+    },
+    {
+      "id": "swift-arc",
+      "label": "ARC",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-retain-cycle",
+      "label": "retain cycle",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "swift-weak-reference",
+        "swift-automatic-reference-counting",
+        "swift-escaping-closure"
+      ]
+    },
+    {
+      "id": "swift-unowned-reference",
+      "label": "unowned reference",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-copy-on-write",
+      "label": "copy-on-write",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "swift-struct",
+        "swift-value-semantics",
+        "swift-class",
+        "swift-reference-semantics"
+      ]
+    },
+    {
+      "id": "swift-reference-semantics",
+      "label": "reference semantics",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "swift-struct",
+        "swift-value-semantics",
+        "swift-copy-on-write",
+        "swift-class"
+      ]
+    },
+    {
+      "id": "swift-ownership",
+      "label": "ownership",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-borrowed-value",
+      "label": "borrowed value",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-move-only-type",
+      "label": "move-only type",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-noncopyable-type",
+      "label": "noncopyable type",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-optional",
+      "label": "optional",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "swift-optional-binding",
+        "swift-guard-let",
+        "swift-force-unwrap",
+        "swift-optional-chaining"
+      ]
+    },
+    {
+      "id": "swift-implicitly-unwrapped-optional",
+      "label": "implicitly unwrapped optional",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-nil",
+      "label": "nil",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-force-unwrap",
+      "label": "force unwrap",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "swift-optional-binding",
+        "swift-guard-let",
+        "swift-optional",
+        "swift-optional-chaining"
+      ]
+    },
+    {
+      "id": "swift-optional-chaining",
+      "label": "optional chaining",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "swift-optional-binding",
+        "swift-guard-let",
+        "swift-optional",
+        "swift-force-unwrap"
+      ]
+    },
+    {
+      "id": "swift-pattern-matching",
+      "label": "pattern matching",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-exhaustive-switch",
+      "label": "exhaustive switch",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-tuple",
+      "label": "tuple",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-argument-label",
+      "label": "argument label",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-computed-property",
+      "label": "computed property",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-stored-property",
+      "label": "stored property",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-property-observer",
+      "label": "property observer",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-willset",
+      "label": "willSet",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-didset",
+      "label": "didSet",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-initializer",
+      "label": "initializer",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-designated-initializer",
+      "label": "designated initializer",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-convenience-initializer",
+      "label": "convenience initializer",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-protocol-conformance",
+      "label": "protocol conformance",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-protocol-extension",
+      "label": "protocol extension",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-protocol-oriented-programming",
+      "label": "protocol-oriented programming",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-witness-table",
+      "label": "witness table",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "swift-protocol",
+        "swift-associatedtype",
+        "swift-opaque-type",
+        "swift-existential-type"
+      ]
+    },
+    {
+      "id": "swift-type-erasure",
+      "label": "type erasure",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-generic-specialization",
+      "label": "generic specialization",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-conditional-conformance",
+      "label": "conditional conformance",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-result-builder",
+      "label": "result builder",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-macro",
+      "label": "macro",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-swift-macro",
+      "label": "Swift macro",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-keypath",
+      "label": "KeyPath",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-inout",
+      "label": "inout",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-exclusivity",
+      "label": "exclusivity",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-access-control",
+      "label": "access control",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-swift-concurrency",
+      "label": "Swift concurrency",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-actor-isolation",
+      "label": "actor isolation",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "swift-actor",
+        "swift-mainactor",
+        "swift-sendable",
+        "swift-actor-reentrancy"
+      ]
+    },
+    {
+      "id": "swift-actor-reentrancy",
+      "label": "actor reentrancy",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "swift-actor",
+        "swift-mainactor",
+        "swift-sendable",
+        "swift-actor-isolation"
+      ]
+    },
+    {
+      "id": "swift-structured-concurrency",
+      "label": "structured concurrency",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-unstructured-task",
+      "label": "unstructured task",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-tasklocal",
+      "label": "TaskLocal",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-continuation",
+      "label": "continuation",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-checked-continuation",
+      "label": "checked continuation",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-data-race",
+      "label": "data race",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-global-actor",
+      "label": "global actor",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-foundation",
+      "label": "Foundation",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-swiftui",
+      "label": "SwiftUI",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "swift-swiftui-state",
+        "swift-swiftui-binding",
+        "swift-observation",
+        "swift-stateobject"
+      ]
+    },
+    {
+      "id": "swift-uikit",
+      "label": "UIKit",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-appkit",
+      "label": "AppKit",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-combine",
+      "label": "Combine",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-observableobject",
+      "label": "ObservableObject",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-published",
+      "label": "Published",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-stateobject",
+      "label": "StateObject",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "swift-swiftui-state",
+        "swift-swiftui-binding",
+        "swift-observation",
+        "swift-swiftui"
+      ]
+    },
+    {
+      "id": "swift-environment",
+      "label": "Environment",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-swiftdata",
+      "label": "SwiftData",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-core-data",
+      "label": "Core Data",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-urlsession",
+      "label": "URLSession",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-xcode",
+      "label": "Xcode",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-swift-package-manager",
+      "label": "Swift Package Manager",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-swiftpm",
+      "label": "SwiftPM",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-xctest",
+      "label": "XCTest",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-swift-testing",
+      "label": "Swift Testing",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-instruments",
+      "label": "Instruments",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-objective-c-bridging",
+      "label": "Objective-C bridging",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-clang-importer",
+      "label": "Clang importer",
+      "grade": 3,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-c-interoperability",
+      "label": "C interoperability",
+      "grade": 2,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-swift-on-server",
+      "label": "Swift on server",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "swift-vapor",
+      "label": "Vapor",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Official language/library documentation",
+      "url": "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/",
+      "coverage": "Reference for further checking; editorially selected recall vocabulary and fragments, not an exhaustive survey or compiler-certified examples."
+    }
+  ]
+}

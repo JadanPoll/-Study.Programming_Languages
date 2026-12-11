@@ -1,0 +1,826 @@
+{
+  "schema": 1,
+  "domain": "Software.Python.NumPy",
+  "terms": [
+    {
+      "id": "python-numpy-ndarray",
+      "label": "ndarray",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Arrays and shape",
+      "aliases": [
+        "np.ndarray",
+        "numpy array"
+      ],
+      "description": "```python\nimport numpy as np\nx = np.array([[1, 2], [3, 4]], dtype=np.float32)\nprint(x.shape, x.dtype, x.strides)\n```",
+      "related_ids": [
+        "python-numpy-dtype",
+        "python-numpy-stride",
+        "python-numpy-views-and-copies",
+        "python-numpy-contiguous-array"
+      ]
+    },
+    {
+      "id": "python-numpy-reshape",
+      "label": "reshape",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Arrays and shape",
+      "aliases": [],
+      "description": "```python\nx = np.arange(12).reshape(3, 4)\ny = x.reshape(2, -1)\n```",
+      "related_ids": [
+        "python-numpy-transpose",
+        "python-numpy-newaxis",
+        "python-numpy-broadcasting",
+        "python-numpy-axis-reduction"
+      ]
+    },
+    {
+      "id": "python-numpy-transpose",
+      "label": "transpose",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Arrays and shape",
+      "aliases": [],
+      "description": "```python\nx = np.arange(24).reshape(2, 3, 4)\ny = x.transpose(0, 2, 1)\n```",
+      "related_ids": [
+        "python-numpy-reshape",
+        "python-numpy-newaxis",
+        "python-numpy-broadcasting",
+        "python-numpy-axis-reduction"
+      ]
+    },
+    {
+      "id": "python-numpy-broadcasting",
+      "label": "broadcasting",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Arrays and shape",
+      "aliases": [
+        "broadcast"
+      ],
+      "description": "Compare shapes from the trailing dimension; dimensions must match or one must be 1.\n\n```python\nx = np.ones((4, 3))\nbias = np.array([1, 2, 3])\ny = x + bias # (4, 3)\n```",
+      "related_ids": [
+        "python-numpy-reshape",
+        "python-numpy-transpose",
+        "python-numpy-newaxis",
+        "python-numpy-axis-reduction"
+      ]
+    },
+    {
+      "id": "python-numpy-newaxis",
+      "label": "newaxis",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Arrays and shape",
+      "aliases": [
+        "np.newaxis"
+      ],
+      "description": "```python\na = np.arange(3)[:, None]\nb = np.arange(4)[None, :]\nprint((a + b).shape) # (3, 4)\n```",
+      "related_ids": [
+        "python-numpy-reshape",
+        "python-numpy-transpose",
+        "python-numpy-broadcasting",
+        "python-numpy-axis-reduction"
+      ]
+    },
+    {
+      "id": "python-numpy-boolean-indexing",
+      "label": "boolean indexing",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Arrays and shape",
+      "aliases": [],
+      "description": "```python\nx = np.array([-2, 0, 4, 5])\nprint(x[x > 0])\n```"
+    },
+    {
+      "id": "python-numpy-advanced-indexing",
+      "label": "advanced indexing",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Arrays and shape",
+      "aliases": [],
+      "description": "```python\nx = np.arange(12).reshape(3, 4)\nprint(x[[0, 2], [1, 3]]) # paired coordinates\n```"
+    },
+    {
+      "id": "python-numpy-views-and-copies",
+      "label": "views and copies",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Arrays and shape",
+      "aliases": [
+        "array view",
+        "array copy"
+      ],
+      "description": "Basic slicing usually shares storage; integer-array and boolean indexing create copies.\n\n```python\nx = np.arange(5)\nv = x[1:3]; v[0] = 99\nc = x[[1, 2]]; c[0] = -1\nprint(x) # [0, 99, 2, 3, 4]\n```",
+      "related_ids": [
+        "python-numpy-ndarray",
+        "python-numpy-dtype",
+        "python-numpy-stride",
+        "python-numpy-contiguous-array"
+      ]
+    },
+    {
+      "id": "python-numpy-contiguous-array",
+      "label": "contiguous array",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Arrays and shape",
+      "aliases": [],
+      "description": "```python\nx = np.arange(12).reshape(3, 4).T\ny = np.ascontiguousarray(x)\nprint(x.strides, y.strides)\n```",
+      "related_ids": [
+        "python-numpy-ndarray",
+        "python-numpy-dtype",
+        "python-numpy-stride",
+        "python-numpy-views-and-copies"
+      ]
+    },
+    {
+      "id": "python-numpy-concatenate-and-stack",
+      "label": "concatenate and stack",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Arrays and shape",
+      "aliases": [],
+      "description": "```python\na = np.zeros((2, 3)); b = np.ones((2, 3))\nprint(np.concatenate([a,b], axis=0).shape) # (4,3)\nprint(np.stack([a,b], axis=0).shape) # (2,2,3)\n```"
+    },
+    {
+      "id": "python-numpy-axis-reduction",
+      "label": "axis reduction",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Numerical operations",
+      "aliases": [
+        "keepdims"
+      ],
+      "description": "The axis is removed unless keepdims retains it as a length-one dimension.\n\n```python\nx = np.arange(12).reshape(3, 4)\nmu = x.mean(axis=0, keepdims=True)\nprint((x-mu).shape)\n```",
+      "related_ids": [
+        "python-numpy-reshape",
+        "python-numpy-transpose",
+        "python-numpy-newaxis",
+        "python-numpy-broadcasting"
+      ]
+    },
+    {
+      "id": "python-numpy-matrix-multiplication",
+      "label": "matrix multiplication",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Numerical operations",
+      "aliases": [
+        "matmul",
+        "np.matmul"
+      ],
+      "description": "```python\na = np.ones((8, 4)); b = np.ones((4, 3))\ny = a @ b # (8, 3)\n```",
+      "related_ids": [
+        "python-numpy-einsum",
+        "python-numpy-tensor-contraction",
+        "python-numpy-blas"
+      ]
+    },
+    {
+      "id": "python-numpy-einsum",
+      "label": "einsum",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Numerical operations",
+      "aliases": [
+        "np.einsum"
+      ],
+      "description": "Named indices expose which axes are contracted and which survive; useful for recognizing attention and batched linear algebra.\n\n```python\nq = np.ones((2, 4, 8)); k = np.ones((2, 5, 8))\nscores = np.einsum('bqd,bkd->bqk', q, k) # (2,4,5)\n```",
+      "related_ids": [
+        "python-numpy-matrix-multiplication",
+        "python-numpy-tensor-contraction",
+        "python-numpy-blas"
+      ]
+    },
+    {
+      "id": "python-numpy-vectorization",
+      "label": "vectorization",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Numerical operations",
+      "aliases": [],
+      "description": "```python\nx = np.arange(1000, dtype=float)\ny = np.sin(x) ** 2 + np.cos(x) ** 2\n```"
+    },
+    {
+      "id": "python-numpy-where",
+      "label": "where",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Numerical operations",
+      "aliases": [],
+      "description": "```python\nx = np.array([-1, 2, -3])\ny = np.where(x > 0, x, 0)\n```"
+    },
+    {
+      "id": "python-numpy-argmax",
+      "label": "argmax",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Numerical operations",
+      "aliases": [],
+      "description": "```python\nscores = np.array([[.1,.9],[.8,.2]])\nlabels = scores.argmax(axis=-1)\n```"
+    },
+    {
+      "id": "python-numpy-stable-softmax",
+      "label": "stable softmax",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Numerical operations",
+      "aliases": [],
+      "description": "```python\nz = np.array([[1000.,1001.,1002.]])\ne = np.exp(z-z.max(axis=-1, keepdims=True))\np = e/e.sum(axis=-1, keepdims=True)\n```",
+      "related_ids": [
+        "python-numpy-normalization",
+        "python-numpy-numerical-stability",
+        "python-numpy-floating-point-precision"
+      ]
+    },
+    {
+      "id": "python-numpy-normalization",
+      "label": "normalization",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Numerical operations",
+      "aliases": [],
+      "description": "```python\nx = np.array([[1.,2.],[3.,4.]])\nz = (x-x.mean(0))/(x.std(0)+1e-8)\n```",
+      "related_ids": [
+        "python-numpy-stable-softmax",
+        "python-numpy-numerical-stability",
+        "python-numpy-floating-point-precision"
+      ]
+    },
+    {
+      "id": "python-numpy-random-generator",
+      "label": "random generator",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Numerical operations",
+      "aliases": [
+        "default_rng"
+      ],
+      "description": "```python\nrng = np.random.default_rng(42)\nx = rng.normal(size=(32, 128))\n```"
+    },
+    {
+      "id": "python-numpy-linear-solve",
+      "label": "linear solve",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Numerical operations",
+      "aliases": [],
+      "description": "```python\nA = np.array([[3.,1.],[1.,2.]])\nb = np.array([9.,8.])\nx = np.linalg.solve(A,b)\n```"
+    },
+    {
+      "id": "python-numpy-svd",
+      "label": "SVD",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Numerical operations",
+      "aliases": [],
+      "description": "```python\nU, s, Vh = np.linalg.svd(A, full_matrices=False)\nreconstructed = (U*s) @ Vh\n```"
+    },
+    {
+      "id": "python-numpy-memory-mapping",
+      "label": "memory mapping",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Numerical operations",
+      "aliases": [],
+      "description": "```python\nx = np.load('features.npy', mmap_mode='r')\nbatch = x[:128]\n```"
+    },
+    {
+      "id": "python-numpy-numpy",
+      "label": "NumPy",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-scipy",
+      "label": "SciPy",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-array-shape",
+      "label": "array shape",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-rank",
+      "label": "rank",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-dimension",
+      "label": "dimension",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-dtype",
+      "label": "dtype",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-numpy-ndarray",
+        "python-numpy-stride",
+        "python-numpy-views-and-copies",
+        "python-numpy-contiguous-array"
+      ]
+    },
+    {
+      "id": "python-numpy-stride",
+      "label": "stride",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-numpy-ndarray",
+        "python-numpy-dtype",
+        "python-numpy-views-and-copies",
+        "python-numpy-contiguous-array"
+      ]
+    },
+    {
+      "id": "python-numpy-itemsize",
+      "label": "itemsize",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-c-order",
+      "label": "C order",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-fortran-order",
+      "label": "Fortran order",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-row-major",
+      "label": "row-major",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-column-major",
+      "label": "column-major",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-ufunc",
+      "label": "ufunc",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-simd",
+      "label": "SIMD",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-blas",
+      "label": "BLAS",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-numpy-einsum",
+        "python-numpy-matrix-multiplication",
+        "python-numpy-tensor-contraction"
+      ]
+    },
+    {
+      "id": "python-numpy-lapack",
+      "label": "LAPACK",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-openblas",
+      "label": "OpenBLAS",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-mkl",
+      "label": "MKL",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-type-promotion",
+      "label": "type promotion",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-float32",
+      "label": "float32",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-float64",
+      "label": "float64",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-float16",
+      "label": "float16",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-integer-overflow",
+      "label": "integer overflow",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-nan",
+      "label": "NaN",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-inf",
+      "label": "Inf",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-floating-point-precision",
+      "label": "floating-point precision",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-numpy-stable-softmax",
+        "python-numpy-normalization",
+        "python-numpy-numerical-stability"
+      ]
+    },
+    {
+      "id": "python-numpy-numerical-stability",
+      "label": "numerical stability",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-numpy-stable-softmax",
+        "python-numpy-normalization",
+        "python-numpy-floating-point-precision"
+      ]
+    },
+    {
+      "id": "python-numpy-zero-copy",
+      "label": "zero-copy",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-memory-ownership",
+      "label": "memory ownership",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-broadcast-dimension",
+      "label": "broadcast dimension",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-batch-dimension",
+      "label": "batch dimension",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-feature-dimension",
+      "label": "feature dimension",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-tensor-contraction",
+      "label": "tensor contraction",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-numpy-einsum",
+        "python-numpy-matrix-multiplication",
+        "python-numpy-blas"
+      ]
+    },
+    {
+      "id": "python-numpy-dot-product",
+      "label": "dot product",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-outer-product",
+      "label": "outer product",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-hadamard-product",
+      "label": "Hadamard product",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-norm",
+      "label": "norm",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-covariance",
+      "label": "covariance",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-eigenvalue",
+      "label": "eigenvalue",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-condition-number",
+      "label": "condition number",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-pseudoinverse",
+      "label": "pseudoinverse",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-least-squares",
+      "label": "least squares",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-fft",
+      "label": "FFT",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-convolution",
+      "label": "convolution",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-histogram",
+      "label": "histogram",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-mask",
+      "label": "mask",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-fancy-indexing",
+      "label": "fancy indexing",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-argpartition",
+      "label": "argpartition",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-take-along-axis",
+      "label": "take_along_axis",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-sliding-window-view",
+      "label": "sliding_window_view",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-np-save",
+      "label": "np.save",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-np-load",
+      "label": "np.load",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-npy",
+      "label": "NPY",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-npz",
+      "label": "NPZ",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-memmap",
+      "label": "memmap",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-numpy-random-seed",
+      "label": "NumPy random seed",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-array-api-standard",
+      "label": "Array API standard",
+      "grade": 2,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-cupy",
+      "label": "CuPy",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-jax",
+      "label": "JAX",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-numba",
+      "label": "Numba",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-pandas",
+      "label": "Pandas",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-numpy-dlpack",
+      "label": "DLPack",
+      "grade": 3,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Official language/library documentation",
+      "url": "https://numpy.org/doc/stable/user/",
+      "coverage": "Reference for further checking; editorially selected recall vocabulary and fragments, not an exhaustive survey or compiler-certified examples."
+    }
+  ]
+}

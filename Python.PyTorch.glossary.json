@@ -1,0 +1,1212 @@
+{
+  "schema": 1,
+  "domain": "Software.Python.PyTorch",
+  "terms": [
+    {
+      "id": "python-pytorch-torch-tensor",
+      "label": "torch.Tensor",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Tensor semantics",
+      "aliases": [
+        "torch.tensor"
+      ],
+      "description": "```python\nimport torch\nx = torch.randn(32, 128, dtype=torch.float32)\nprint(x.shape, x.dtype, x.device)\n```",
+      "related_ids": [
+        "python-pytorch-device-placement",
+        "python-pytorch-view-and-reshape",
+        "python-pytorch-permute",
+        "python-pytorch-tensor-broadcasting"
+      ]
+    },
+    {
+      "id": "python-pytorch-device-placement",
+      "label": "device placement",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Tensor semantics",
+      "aliases": [],
+      "description": "Model parameters, input tensors and relevant labels must be placed compatibly.\n\n```python\ndevice = torch.device('cuda' if torch.cuda.is_available() else 'cpu')\nx = torch.randn(32, 128, device=device)\n```",
+      "related_ids": [
+        "python-pytorch-torch-tensor",
+        "python-pytorch-view-and-reshape",
+        "python-pytorch-permute",
+        "python-pytorch-tensor-broadcasting"
+      ]
+    },
+    {
+      "id": "python-pytorch-view-and-reshape",
+      "label": "view and reshape",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Tensor semantics",
+      "aliases": [],
+      "description": "view requires compatible strides; reshape may allocate a copy.\n\n```python\nx = torch.randn(2, 3, 4).transpose(1, 2)\ny = x.reshape(2, -1) # may copy if non-contiguous\n```",
+      "related_ids": [
+        "python-pytorch-torch-tensor",
+        "python-pytorch-device-placement",
+        "python-pytorch-permute",
+        "python-pytorch-tensor-broadcasting"
+      ]
+    },
+    {
+      "id": "python-pytorch-permute",
+      "label": "permute",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Tensor semantics",
+      "aliases": [],
+      "description": "```python\nx = torch.randn(16, 32, 32, 3) # NHWC\nx = x.permute(0, 3, 1, 2) # NCHW\n```",
+      "related_ids": [
+        "python-pytorch-torch-tensor",
+        "python-pytorch-device-placement",
+        "python-pytorch-view-and-reshape",
+        "python-pytorch-tensor-broadcasting"
+      ]
+    },
+    {
+      "id": "python-pytorch-tensor-broadcasting",
+      "label": "tensor broadcasting",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Tensor semantics",
+      "aliases": [],
+      "description": "```python\nx = torch.randn(32, 128)\nbias = torch.randn(128)\ny = x + bias\n```",
+      "related_ids": [
+        "python-pytorch-torch-tensor",
+        "python-pytorch-device-placement",
+        "python-pytorch-view-and-reshape",
+        "python-pytorch-permute"
+      ]
+    },
+    {
+      "id": "python-pytorch-torch-einsum",
+      "label": "torch.einsum",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Tensor semantics",
+      "aliases": [],
+      "description": "```python\nq = torch.randn(2, 4, 8); k = torch.randn(2, 5, 8)\nscores = torch.einsum('bqd,bkd->bqk', q, k)\n```"
+    },
+    {
+      "id": "python-pytorch-gather",
+      "label": "gather",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Tensor semantics",
+      "aliases": [],
+      "description": "```python\nlogits = torch.randn(4, 10)\nlabels = torch.tensor([1,2,3,4])\nchosen = logits.gather(1, labels[:,None]).squeeze(1)\n```"
+    },
+    {
+      "id": "python-pytorch-tensor-detachment",
+      "label": "tensor detachment",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Tensor semantics",
+      "aliases": [
+        "detach"
+      ],
+      "description": "```python\nx = torch.tensor([2.], requires_grad=True)\ny = (x*x).detach() # no gradient history for y\n```",
+      "related_ids": [
+        "python-pytorch-autograd",
+        "python-pytorch-gradient-accumulation",
+        "python-pytorch-leaf-tensor",
+        "python-pytorch-grad-fn"
+      ]
+    },
+    {
+      "id": "python-pytorch-numpy-interoperability",
+      "label": "NumPy interoperability",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Tensor semantics",
+      "aliases": [],
+      "description": "```python\na = np.array([1.,2.], dtype=np.float32)\nx = torch.from_numpy(a) # shares CPU memory\nb = x.detach().cpu().numpy()\n```"
+    },
+    {
+      "id": "python-pytorch-autograd",
+      "label": "autograd",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Autograd and training",
+      "aliases": [
+        "torch.autograd"
+      ],
+      "description": "```python\nx = torch.tensor(3., requires_grad=True)\ny = x*x + 2*x\ny.backward()\nprint(x.grad) # tensor(8.)\n```",
+      "related_ids": [
+        "python-pytorch-gradient-accumulation",
+        "python-pytorch-leaf-tensor",
+        "python-pytorch-grad-fn",
+        "python-pytorch-tensor-detachment"
+      ]
+    },
+    {
+      "id": "python-pytorch-gradient-accumulation",
+      "label": "gradient accumulation",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Autograd and training",
+      "aliases": [],
+      "description": "backward adds into leaf .grad; clear gradients at optimizer boundaries, or accumulate intentionally.\n\n```python\nx = torch.tensor(2., requires_grad=True)\n(x*x).backward()\n(x*x).backward()\nprint(x.grad) # tensor(8.)\n```",
+      "related_ids": [
+        "python-pytorch-autograd",
+        "python-pytorch-leaf-tensor",
+        "python-pytorch-grad-fn",
+        "python-pytorch-tensor-detachment"
+      ]
+    },
+    {
+      "id": "python-pytorch-nn-module",
+      "label": "nn.Module",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Autograd and training",
+      "aliases": [
+        "torch.nn.Module"
+      ],
+      "description": "```python\nfrom torch import nn\nclass MLP(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.net = nn.Sequential(nn.Linear(128,64), nn.ReLU(), nn.Linear(64,10))\n    def forward(self,x): return self.net(x)\n```"
+    },
+    {
+      "id": "python-pytorch-training-step",
+      "label": "training step",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Autograd and training",
+      "aliases": [
+        "training loop"
+      ],
+      "description": "One optimizer update: clear gradients, forward, compute loss, backward, update.\n\n```python\nmodel.train()\noptimizer.zero_grad(set_to_none=True)\nlogits = model(x)\nloss = criterion(logits, y)\nloss.backward()\noptimizer.step()\n```",
+      "related_ids": [
+        "python-pytorch-crossentropyloss",
+        "python-pytorch-adamw",
+        "python-pytorch-gradient-clipping",
+        "python-pytorch-learning-rate-scheduler"
+      ]
+    },
+    {
+      "id": "python-pytorch-crossentropyloss",
+      "label": "CrossEntropyLoss",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Autograd and training",
+      "aliases": [],
+      "description": "For ordinary multiclass classification pass raw logits and integer class indices; do not pre-softmax.\n\n```python\nlogits = torch.randn(32,10, requires_grad=True)\ny = torch.randint(0,10,(32,))\nloss = torch.nn.functional.cross_entropy(logits,y)\nloss.backward() # raw logits, not softmax\n```",
+      "related_ids": [
+        "python-pytorch-training-step",
+        "python-pytorch-adamw",
+        "python-pytorch-gradient-clipping",
+        "python-pytorch-learning-rate-scheduler"
+      ]
+    },
+    {
+      "id": "python-pytorch-adamw",
+      "label": "AdamW",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Autograd and training",
+      "aliases": [],
+      "description": "```python\noptimizer = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.01)\n```",
+      "related_ids": [
+        "python-pytorch-training-step",
+        "python-pytorch-crossentropyloss",
+        "python-pytorch-gradient-clipping",
+        "python-pytorch-learning-rate-scheduler"
+      ]
+    },
+    {
+      "id": "python-pytorch-inference-mode",
+      "label": "inference mode",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Autograd and training",
+      "aliases": [
+        "torch.inference_mode"
+      ],
+      "description": "eval changes layer behavior; inference_mode disables autograd bookkeeping. They solve different problems.\n\n```python\nmodel.eval()\nwith torch.inference_mode():\n    prediction = model(x).argmax(dim=-1)\n```",
+      "related_ids": [
+        "python-pytorch-evaluation-mode",
+        "python-pytorch-dropout",
+        "python-pytorch-batchnorm",
+        "python-pytorch-no-grad"
+      ]
+    },
+    {
+      "id": "python-pytorch-dataloader",
+      "label": "DataLoader",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Autograd and training",
+      "aliases": [],
+      "description": "```python\nfrom torch.utils.data import TensorDataset, DataLoader\nloader = DataLoader(TensorDataset(X,y), batch_size=32, shuffle=True)\nfor xb,yb in loader: train_step(xb,yb)\n```"
+    },
+    {
+      "id": "python-pytorch-mixed-precision",
+      "label": "mixed precision",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Autograd and training",
+      "aliases": [
+        "autocast",
+        "GradScaler"
+      ],
+      "description": "```python\n# CUDA FP16 training\nscaler = torch.amp.GradScaler('cuda')\noptimizer.zero_grad(set_to_none=True)\nwith torch.autocast('cuda',dtype=torch.float16):\n    loss = criterion(model(x),y)\nscaler.scale(loss).backward()\nscaler.step(optimizer)\nscaler.update()\n```"
+    },
+    {
+      "id": "python-pytorch-gradient-clipping",
+      "label": "gradient clipping",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Autograd and training",
+      "aliases": [],
+      "description": "```python\nloss.backward()\ntorch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)\noptimizer.step()\n```",
+      "related_ids": [
+        "python-pytorch-training-step",
+        "python-pytorch-crossentropyloss",
+        "python-pytorch-adamw",
+        "python-pytorch-learning-rate-scheduler"
+      ]
+    },
+    {
+      "id": "python-pytorch-checkpoint",
+      "label": "checkpoint",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Autograd and training",
+      "aliases": [
+        "torch.save",
+        "torch.load"
+      ],
+      "description": "```python\ntorch.save(model.state_dict(), 'weights.pt')\nmodel.load_state_dict(torch.load('weights.pt', weights_only=True, map_location='cpu'))\n```"
+    },
+    {
+      "id": "python-pytorch-conv2d",
+      "label": "Conv2d",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Models and performance",
+      "aliases": [],
+      "description": "```python\nconv = torch.nn.Conv2d(3,64,kernel_size=3,padding=1)\nx = torch.randn(8,3,32,32)\nprint(conv(x).shape) # (8,64,32,32)\n```"
+    },
+    {
+      "id": "python-pytorch-embedding",
+      "label": "Embedding",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Models and performance",
+      "aliases": [],
+      "description": "```python\nembedding = torch.nn.Embedding(10000,128)\nids = torch.randint(0,10000,(8,32))\nx = embedding(ids) # (8,32,128)\n```"
+    },
+    {
+      "id": "python-pytorch-scaled-dot-product-attention",
+      "label": "scaled dot-product attention",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Models and performance",
+      "aliases": [
+        "scaled_dot_product_attention"
+      ],
+      "description": "```python\nimport torch.nn.functional as F\nq,k,v = [torch.randn(2,4,32,64) for _ in range(3)]\ny = F.scaled_dot_product_attention(q,k,v,is_causal=True)\n```"
+    },
+    {
+      "id": "python-pytorch-layernorm",
+      "label": "LayerNorm",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Models and performance",
+      "aliases": [],
+      "description": "```python\nnorm = torch.nn.LayerNorm(128)\ny = norm(torch.randn(8,32,128))\n```"
+    },
+    {
+      "id": "python-pytorch-torch-compile",
+      "label": "torch.compile",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Models and performance",
+      "aliases": [],
+      "description": "```python\ncompiled = torch.compile(model)\ny = compiled(x) # first calls can include compilation\n```",
+      "related_ids": [
+        "python-pytorch-torchdynamo",
+        "python-pytorch-torchinductor",
+        "python-pytorch-graph-break",
+        "python-pytorch-triton"
+      ]
+    },
+    {
+      "id": "python-pytorch-cuda-synchronization",
+      "label": "CUDA synchronization",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Models and performance",
+      "aliases": [],
+      "description": "GPU launches are asynchronous; CPU wall-clock timing without synchronization can measure dispatch rather than execution.\n\n```python\ntorch.cuda.synchronize()\nt0 = time.perf_counter()\ny = model(x)\ntorch.cuda.synchronize()\nprint(time.perf_counter()-t0)\n```"
+    },
+    {
+      "id": "python-pytorch-profiler",
+      "label": "profiler",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Models and performance",
+      "aliases": [],
+      "description": "```python\nwith torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU]) as prof:\n    y = model(x)\nprint(prof.key_averages().table(sort_by='self_cpu_time_total'))\n```"
+    },
+    {
+      "id": "python-pytorch-distributed-data-parallel",
+      "label": "distributed data parallel",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Models and performance",
+      "aliases": [
+        "DistributedDataParallel",
+        "DDP"
+      ],
+      "description": "```python\n# One process per GPU; launch with torchrun\nimport os\nimport torch.distributed as dist\nfrom torch.nn.parallel import DistributedDataParallel as DDP\nrank = int(os.environ['LOCAL_RANK'])\ntorch.cuda.set_device(rank)\ndist.init_process_group('nccl')\nmodel = DDP(model.to(rank), device_ids=[rank])\n# Use DistributedSampler and call sampler.set_epoch(epoch).\n```",
+      "related_ids": [
+        "python-pytorch-all-reduce",
+        "python-pytorch-nccl",
+        "python-pytorch-fsdp",
+        "python-pytorch-distributedsampler"
+      ]
+    },
+    {
+      "id": "python-pytorch-pytorch",
+      "label": "PyTorch",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-torch",
+      "label": "torch",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-tensor",
+      "label": "tensor",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-computation-graph",
+      "label": "computation graph",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-dynamic-computation-graph",
+      "label": "dynamic computation graph",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-reverse-mode-automatic-differentiation",
+      "label": "reverse-mode automatic differentiation",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-backpropagation",
+      "label": "backpropagation",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-gradient",
+      "label": "gradient",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-gradient-tape",
+      "label": "gradient tape",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-leaf-tensor",
+      "label": "leaf tensor",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-pytorch-autograd",
+        "python-pytorch-gradient-accumulation",
+        "python-pytorch-grad-fn",
+        "python-pytorch-tensor-detachment"
+      ]
+    },
+    {
+      "id": "python-pytorch-grad-fn",
+      "label": "grad_fn",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-pytorch-autograd",
+        "python-pytorch-gradient-accumulation",
+        "python-pytorch-leaf-tensor",
+        "python-pytorch-tensor-detachment"
+      ]
+    },
+    {
+      "id": "python-pytorch-requires-grad",
+      "label": "requires_grad",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-in-place-operation",
+      "label": "in-place operation",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-autograd-graph-retention",
+      "label": "autograd graph retention",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-no-grad",
+      "label": "no_grad",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-pytorch-inference-mode",
+        "python-pytorch-evaluation-mode",
+        "python-pytorch-dropout",
+        "python-pytorch-batchnorm"
+      ]
+    },
+    {
+      "id": "python-pytorch-detach",
+      "label": "detach",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-optimizer",
+      "label": "optimizer",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-loss-function",
+      "label": "loss function",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-learning-rate",
+      "label": "learning rate",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-weight-decay",
+      "label": "weight decay",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-momentum",
+      "label": "momentum",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-sgd",
+      "label": "SGD",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-adam",
+      "label": "Adam",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-learning-rate-scheduler",
+      "label": "learning rate scheduler",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-pytorch-training-step",
+        "python-pytorch-crossentropyloss",
+        "python-pytorch-adamw",
+        "python-pytorch-gradient-clipping"
+      ]
+    },
+    {
+      "id": "python-pytorch-batch",
+      "label": "batch",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-epoch",
+      "label": "epoch",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-mini-batch",
+      "label": "mini-batch",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-logits",
+      "label": "logits",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-softmax",
+      "label": "softmax",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-negative-log-likelihood",
+      "label": "negative log likelihood",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-mseloss",
+      "label": "MSELoss",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-bcewithlogitsloss",
+      "label": "BCEWithLogitsLoss",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-parameter",
+      "label": "parameter",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-register-buffer",
+      "label": "register_buffer",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-state-dict",
+      "label": "state_dict",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-training-mode",
+      "label": "training mode",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-evaluation-mode",
+      "label": "evaluation mode",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-pytorch-inference-mode",
+        "python-pytorch-dropout",
+        "python-pytorch-batchnorm",
+        "python-pytorch-no-grad"
+      ]
+    },
+    {
+      "id": "python-pytorch-dropout",
+      "label": "Dropout",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-pytorch-inference-mode",
+        "python-pytorch-evaluation-mode",
+        "python-pytorch-batchnorm",
+        "python-pytorch-no-grad"
+      ]
+    },
+    {
+      "id": "python-pytorch-batchnorm",
+      "label": "BatchNorm",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-pytorch-inference-mode",
+        "python-pytorch-evaluation-mode",
+        "python-pytorch-dropout",
+        "python-pytorch-no-grad"
+      ]
+    },
+    {
+      "id": "python-pytorch-activation-function",
+      "label": "activation function",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-relu",
+      "label": "ReLU",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-gelu",
+      "label": "GELU",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-silu",
+      "label": "SiLU",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-residual-connection",
+      "label": "residual connection",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-attention-mask",
+      "label": "attention mask",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-causal-mask",
+      "label": "causal mask",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-multi-head-attention",
+      "label": "multi-head attention",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-flashattention",
+      "label": "FlashAttention",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-transformerencoder",
+      "label": "TransformerEncoder",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-kv-cache",
+      "label": "KV cache",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-cuda",
+      "label": "CUDA",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-cudnn",
+      "label": "cuDNN",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-cublas",
+      "label": "cuBLAS",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-tensor-core",
+      "label": "Tensor Core",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-gpu-memory-allocator",
+      "label": "GPU memory allocator",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-pinned-memory",
+      "label": "pinned memory",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-non-blocking-transfer",
+      "label": "non_blocking transfer",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-cuda-stream",
+      "label": "CUDA stream",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-cuda-event",
+      "label": "CUDA event",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-automatic-mixed-precision",
+      "label": "automatic mixed precision",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-bfloat16",
+      "label": "bfloat16",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-fp16",
+      "label": "FP16",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-tf32",
+      "label": "TF32",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-activation-checkpointing",
+      "label": "activation checkpointing",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-gradient-checkpointing",
+      "label": "gradient checkpointing",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-quantization",
+      "label": "quantization",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-int8",
+      "label": "INT8",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-int4",
+      "label": "INT4",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-torchdynamo",
+      "label": "TorchDynamo",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-pytorch-torch-compile",
+        "python-pytorch-torchinductor",
+        "python-pytorch-graph-break",
+        "python-pytorch-triton"
+      ]
+    },
+    {
+      "id": "python-pytorch-torchinductor",
+      "label": "TorchInductor",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-pytorch-torch-compile",
+        "python-pytorch-torchdynamo",
+        "python-pytorch-graph-break",
+        "python-pytorch-triton"
+      ]
+    },
+    {
+      "id": "python-pytorch-aotautograd",
+      "label": "AOTAutograd",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-graph-break",
+      "label": "graph break",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-pytorch-torch-compile",
+        "python-pytorch-torchdynamo",
+        "python-pytorch-torchinductor",
+        "python-pytorch-triton"
+      ]
+    },
+    {
+      "id": "python-pytorch-triton",
+      "label": "Triton",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-pytorch-torch-compile",
+        "python-pytorch-torchdynamo",
+        "python-pytorch-torchinductor",
+        "python-pytorch-graph-break"
+      ]
+    },
+    {
+      "id": "python-pytorch-torch-export",
+      "label": "torch.export",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-onnx",
+      "label": "ONNX",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-torchscript",
+      "label": "TorchScript",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-nccl",
+      "label": "NCCL",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-pytorch-distributed-data-parallel",
+        "python-pytorch-all-reduce",
+        "python-pytorch-fsdp",
+        "python-pytorch-distributedsampler"
+      ]
+    },
+    {
+      "id": "python-pytorch-all-reduce",
+      "label": "all-reduce",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-pytorch-distributed-data-parallel",
+        "python-pytorch-nccl",
+        "python-pytorch-fsdp",
+        "python-pytorch-distributedsampler"
+      ]
+    },
+    {
+      "id": "python-pytorch-ddp",
+      "label": "DDP",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-fsdp",
+      "label": "FSDP",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-pytorch-distributed-data-parallel",
+        "python-pytorch-all-reduce",
+        "python-pytorch-nccl",
+        "python-pytorch-distributedsampler"
+      ]
+    },
+    {
+      "id": "python-pytorch-tensor-parallelism",
+      "label": "tensor parallelism",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-pipeline-parallelism",
+      "label": "pipeline parallelism",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-distributedsampler",
+      "label": "DistributedSampler",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-pytorch-distributed-data-parallel",
+        "python-pytorch-all-reduce",
+        "python-pytorch-nccl",
+        "python-pytorch-fsdp"
+      ]
+    },
+    {
+      "id": "python-pytorch-torchrun",
+      "label": "torchrun",
+      "grade": 2,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-hugging-face-transformers",
+      "label": "Hugging Face Transformers",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-datasets",
+      "label": "datasets",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-safetensors",
+      "label": "safetensors",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-peft",
+      "label": "PEFT",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-lora",
+      "label": "LoRA",
+      "grade": 3,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-accelerate",
+      "label": "accelerate",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-torchvision",
+      "label": "torchvision",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-torchaudio",
+      "label": "torchaudio",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-pytorch-lightning",
+      "label": "Lightning",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Official language/library documentation",
+      "url": "https://docs.pytorch.org/tutorials/",
+      "coverage": "Reference for further checking; editorially selected recall vocabulary and fragments, not an exhaustive survey or compiler-certified examples."
+    }
+  ]
+}

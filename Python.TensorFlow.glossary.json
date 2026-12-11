@@ -1,0 +1,988 @@
+{
+  "schema": 1,
+  "domain": "Software.Python.TensorFlow",
+  "terms": [
+    {
+      "id": "python-tensorflow-tf-tensor",
+      "label": "tf.Tensor",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Tensor mechanics",
+      "aliases": [
+        "tf.constant"
+      ],
+      "description": "```python\nimport tensorflow as tf\nx = tf.constant([[1.,2.],[3.,4.]])\nprint(x.shape, x.dtype)\n```"
+    },
+    {
+      "id": "python-tensorflow-tf-variable",
+      "label": "tf.Variable",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Tensor mechanics",
+      "aliases": [],
+      "description": "```python\nw = tf.Variable(2.0)\nw.assign_add(1.0)\nprint(w.numpy())\n```",
+      "related_ids": [
+        "python-tensorflow-tf-gradienttape",
+        "python-tensorflow-custom-training-step",
+        "python-tensorflow-trainable-variable",
+        "python-tensorflow-stop-gradient"
+      ]
+    },
+    {
+      "id": "python-tensorflow-tf-reshape",
+      "label": "tf.reshape",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Tensor mechanics",
+      "aliases": [],
+      "description": "```python\nx = tf.range(12)\ny = tf.reshape(x,[3,-1])\n```"
+    },
+    {
+      "id": "python-tensorflow-tf-transpose",
+      "label": "tf.transpose",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Tensor mechanics",
+      "aliases": [],
+      "description": "```python\nx = tf.zeros([8,32,32,3])\ny = tf.transpose(x,[0,3,1,2])\n```"
+    },
+    {
+      "id": "python-tensorflow-tf-broadcast-to",
+      "label": "tf.broadcast_to",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Tensor mechanics",
+      "aliases": [],
+      "description": "```python\nbias = tf.constant([1.,2.,3.])\ny = tf.zeros([4,3]) + bias\n```"
+    },
+    {
+      "id": "python-tensorflow-tf-gradienttape",
+      "label": "tf.GradientTape",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Tensor mechanics",
+      "aliases": [
+        "GradientTape"
+      ],
+      "description": "Records differentiable operations for reverse-mode differentiation; trainable variables are watched automatically.\n\n```python\nx = tf.Variable(3.)\nwith tf.GradientTape() as tape:\n    y = x*x + 2*x\nprint(tape.gradient(y,x)) # 8.0\n```",
+      "related_ids": [
+        "python-tensorflow-tf-variable",
+        "python-tensorflow-custom-training-step",
+        "python-tensorflow-trainable-variable",
+        "python-tensorflow-stop-gradient"
+      ]
+    },
+    {
+      "id": "python-tensorflow-tf-function",
+      "label": "tf.function",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Tensor mechanics",
+      "aliases": [
+        "tf.function decorator"
+      ],
+      "description": "Traces a graph from TensorFlow operations; Python side effects generally occur at trace time, not every graph execution.\n\n```python\n@tf.function\ndef step(x): return tf.nn.relu(x @ w + b)\ny = step(x) # traces TensorFlow operations\n```",
+      "related_ids": [
+        "python-tensorflow-tracing",
+        "python-tensorflow-retracing",
+        "python-tensorflow-input-signature",
+        "python-tensorflow-concretefunction",
+        "python-tensorflow-autograph"
+      ]
+    },
+    {
+      "id": "python-tensorflow-input-signature",
+      "label": "input signature",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Tensor mechanics",
+      "aliases": [],
+      "description": "A None dimension permits varying batch sizes without requiring a new concrete signature.\n\n```python\n@tf.function(input_signature=[tf.TensorSpec([None,128],tf.float32)])\ndef norm(x): return tf.math.l2_normalize(x,axis=-1)\n```",
+      "related_ids": [
+        "python-tensorflow-tf-function",
+        "python-tensorflow-tracing",
+        "python-tensorflow-retracing",
+        "python-tensorflow-concretefunction",
+        "python-tensorflow-autograph"
+      ]
+    },
+    {
+      "id": "python-tensorflow-tf-data",
+      "label": "tf.data",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Tensor mechanics",
+      "aliases": [
+        "tf.data.Dataset"
+      ],
+      "description": "```python\nds = tf.data.Dataset.from_tensor_slices((X,y))\nds = ds.shuffle(1000).batch(32).prefetch(tf.data.AUTOTUNE)\n```",
+      "related_ids": [
+        "python-tensorflow-tf-data-map",
+        "python-tensorflow-prefetch",
+        "python-tensorflow-autotune",
+        "python-tensorflow-input-pipeline-bottleneck"
+      ]
+    },
+    {
+      "id": "python-tensorflow-tf-data-map",
+      "label": "tf.data map",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Tensor mechanics",
+      "aliases": [],
+      "description": "```python\nds = ds.map(lambda x,y:(tf.cast(x,tf.float32)/255.,y),num_parallel_calls=tf.data.AUTOTUNE)\n```",
+      "related_ids": [
+        "python-tensorflow-tf-data",
+        "python-tensorflow-prefetch",
+        "python-tensorflow-autotune",
+        "python-tensorflow-input-pipeline-bottleneck"
+      ]
+    },
+    {
+      "id": "python-tensorflow-sequential-model",
+      "label": "Sequential model",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Keras and training",
+      "aliases": [
+        "keras.Sequential"
+      ],
+      "description": "```python\nfrom tensorflow import keras\nfrom tensorflow.keras import layers\nmodel = keras.Sequential([keras.Input((128,)),layers.Dense(64,activation='relu'),layers.Dense(10)])\n```",
+      "related_ids": [
+        "python-tensorflow-functional-api",
+        "python-tensorflow-custom-layer",
+        "python-tensorflow-model-compile",
+        "python-tensorflow-model-fit"
+      ]
+    },
+    {
+      "id": "python-tensorflow-functional-api",
+      "label": "Functional API",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Keras and training",
+      "aliases": [
+        "keras.Model"
+      ],
+      "description": "```python\ninputs = keras.Input(shape=(128,))\nx = layers.Dense(64,activation='relu')(inputs)\noutputs = layers.Dense(10)(x)\nmodel = keras.Model(inputs,outputs)\n```",
+      "related_ids": [
+        "python-tensorflow-sequential-model",
+        "python-tensorflow-custom-layer",
+        "python-tensorflow-model-compile",
+        "python-tensorflow-model-fit"
+      ]
+    },
+    {
+      "id": "python-tensorflow-model-compile",
+      "label": "model.compile",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Keras and training",
+      "aliases": [],
+      "description": "```python\nmodel.compile(optimizer=keras.optimizers.Adam(3e-4),\n    loss=keras.losses.SparseCategoricalCrossentropy(from_logits=True),\n    metrics=['accuracy'])\n```",
+      "related_ids": [
+        "python-tensorflow-sequential-model",
+        "python-tensorflow-functional-api",
+        "python-tensorflow-custom-layer",
+        "python-tensorflow-model-fit"
+      ]
+    },
+    {
+      "id": "python-tensorflow-model-fit",
+      "label": "model.fit",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Keras and training",
+      "aliases": [
+        "keras fit"
+      ],
+      "description": "```python\nhistory = model.fit(train_ds, validation_data=val_ds, epochs=5)\n```",
+      "related_ids": [
+        "python-tensorflow-sequential-model",
+        "python-tensorflow-functional-api",
+        "python-tensorflow-custom-layer",
+        "python-tensorflow-model-compile"
+      ]
+    },
+    {
+      "id": "python-tensorflow-custom-training-step",
+      "label": "custom training step",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Keras and training",
+      "aliases": [],
+      "description": "Separates explicit gradient calculation from optimizer application; training=True controls training-specific layers.\n\n```python\nwith tf.GradientTape() as tape:\n    logits = model(x,training=True)\n    loss = loss_fn(y,logits)\ngrads = tape.gradient(loss,model.trainable_variables)\noptimizer.apply_gradients(zip(grads,model.trainable_variables))\n```",
+      "related_ids": [
+        "python-tensorflow-tf-gradienttape",
+        "python-tensorflow-tf-variable",
+        "python-tensorflow-trainable-variable",
+        "python-tensorflow-stop-gradient"
+      ]
+    },
+    {
+      "id": "python-tensorflow-custom-layer",
+      "label": "custom layer",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Keras and training",
+      "aliases": [],
+      "description": "```python\nclass Scale(layers.Layer):\n    def build(self,shape):\n        self.scale = self.add_weight(shape=(),initializer='ones',trainable=True)\n    def call(self,x): return x*self.scale\n```",
+      "related_ids": [
+        "python-tensorflow-sequential-model",
+        "python-tensorflow-functional-api",
+        "python-tensorflow-model-compile",
+        "python-tensorflow-model-fit"
+      ]
+    },
+    {
+      "id": "python-tensorflow-keras-callback",
+      "label": "Keras callback",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Keras and training",
+      "aliases": [],
+      "description": "```python\nstop = keras.callbacks.EarlyStopping(monitor='val_loss',patience=3,restore_best_weights=True)\nmodel.fit(train_ds,validation_data=val_ds,callbacks=[stop])\n```"
+    },
+    {
+      "id": "python-tensorflow-model-saving",
+      "label": "model saving",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Keras and training",
+      "aliases": [],
+      "description": "```python\nmodel.save('model.keras')\nrestored = keras.models.load_model('model.keras')\n```",
+      "related_ids": [
+        "python-tensorflow-savedmodel-export",
+        "python-tensorflow-tensorflow-serving",
+        "python-tensorflow-litert"
+      ]
+    },
+    {
+      "id": "python-tensorflow-savedmodel-export",
+      "label": "SavedModel export",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Keras and training",
+      "aliases": [
+        "model.export"
+      ],
+      "description": "Keras 3 .keras is the native model format; export creates a SavedModel artifact for serving or inference.\n\n```python\n# Keras 3\nmodel.export('saved_model')\nrestored = tf.saved_model.load('saved_model')\n```",
+      "related_ids": [
+        "python-tensorflow-model-saving",
+        "python-tensorflow-tensorflow-serving",
+        "python-tensorflow-litert"
+      ]
+    },
+    {
+      "id": "python-tensorflow-mixed-precision-policy",
+      "label": "mixed precision policy",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Keras and training",
+      "aliases": [],
+      "description": "```python\nkeras.mixed_precision.set_global_policy('mixed_float16')\n# Construct model after setting policy; use FP32 outputs for sensitive losses.\n```"
+    },
+    {
+      "id": "python-tensorflow-mirroredstrategy",
+      "label": "MirroredStrategy",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Keras and training",
+      "aliases": [
+        "tf.distribute.MirroredStrategy"
+      ],
+      "description": "```python\nstrategy = tf.distribute.MirroredStrategy()\nwith strategy.scope():\n    model = build_model()\n    model.compile(optimizer='adam',loss=loss_fn)\nmodel.fit(train_ds,epochs=3)\n```"
+    },
+    {
+      "id": "python-tensorflow-tensorflow",
+      "label": "TensorFlow",
+      "grade": 1,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-keras",
+      "label": "Keras",
+      "grade": 1,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-keras-3",
+      "label": "Keras 3",
+      "grade": 1,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-tf2",
+      "label": "TF2",
+      "grade": 1,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-eager-execution",
+      "label": "eager execution",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-graph-execution",
+      "label": "graph execution",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-tracing",
+      "label": "tracing",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-tensorflow-tf-function",
+        "python-tensorflow-retracing",
+        "python-tensorflow-input-signature",
+        "python-tensorflow-concretefunction",
+        "python-tensorflow-autograph"
+      ]
+    },
+    {
+      "id": "python-tensorflow-retracing",
+      "label": "retracing",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-tensorflow-tf-function",
+        "python-tensorflow-tracing",
+        "python-tensorflow-input-signature",
+        "python-tensorflow-concretefunction",
+        "python-tensorflow-autograph"
+      ]
+    },
+    {
+      "id": "python-tensorflow-autograph",
+      "label": "AutoGraph",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-tensorflow-tf-function",
+        "python-tensorflow-tracing",
+        "python-tensorflow-retracing",
+        "python-tensorflow-input-signature",
+        "python-tensorflow-concretefunction"
+      ]
+    },
+    {
+      "id": "python-tensorflow-concretefunction",
+      "label": "ConcreteFunction",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-tensorflow-tf-function",
+        "python-tensorflow-tracing",
+        "python-tensorflow-retracing",
+        "python-tensorflow-input-signature",
+        "python-tensorflow-autograph"
+      ]
+    },
+    {
+      "id": "python-tensorflow-tensorspec",
+      "label": "TensorSpec",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-graphdef",
+      "label": "GraphDef",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-static-shape",
+      "label": "static shape",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-dynamic-shape",
+      "label": "dynamic shape",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-raggedtensor",
+      "label": "RaggedTensor",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-sparsetensor",
+      "label": "SparseTensor",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-resource-variable",
+      "label": "resource variable",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-trainable-variable",
+      "label": "trainable variable",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-tensorflow-tf-gradienttape",
+        "python-tensorflow-tf-variable",
+        "python-tensorflow-custom-training-step",
+        "python-tensorflow-stop-gradient"
+      ]
+    },
+    {
+      "id": "python-tensorflow-gradient-tape",
+      "label": "gradient tape",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-persistent-tape",
+      "label": "persistent tape",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-stop-gradient",
+      "label": "stop_gradient",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-tensorflow-tf-gradienttape",
+        "python-tensorflow-tf-variable",
+        "python-tensorflow-custom-training-step",
+        "python-tensorflow-trainable-variable"
+      ]
+    },
+    {
+      "id": "python-tensorflow-automatic-differentiation",
+      "label": "automatic differentiation",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-tf-while-loop",
+      "label": "tf.while_loop",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-tf-cond",
+      "label": "tf.cond",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-tf-module",
+      "label": "tf.Module",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-tf-keras-model",
+      "label": "tf.keras.Model",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-dense",
+      "label": "Dense",
+      "grade": 1,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-conv2d",
+      "label": "Conv2D",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-batchnormalization",
+      "label": "BatchNormalization",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-dropout",
+      "label": "Dropout",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-embedding",
+      "label": "Embedding",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-multiheadattention",
+      "label": "MultiHeadAttention",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-loss-reduction",
+      "label": "loss reduction",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-from-logits",
+      "label": "from_logits",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-sparsecategoricalcrossentropy",
+      "label": "SparseCategoricalCrossentropy",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-categoricalcrossentropy",
+      "label": "CategoricalCrossentropy",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-optimizer-slot",
+      "label": "optimizer slot",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-metric",
+      "label": "metric",
+      "grade": 1,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-validation-dataset",
+      "label": "validation dataset",
+      "grade": 1,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-tensorboard",
+      "label": "TensorBoard",
+      "grade": 1,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-modelcheckpoint",
+      "label": "ModelCheckpoint",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-earlystopping",
+      "label": "EarlyStopping",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-tf-data-pipeline",
+      "label": "tf.data pipeline",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-prefetch",
+      "label": "prefetch",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-tensorflow-tf-data",
+        "python-tensorflow-tf-data-map",
+        "python-tensorflow-autotune",
+        "python-tensorflow-input-pipeline-bottleneck"
+      ]
+    },
+    {
+      "id": "python-tensorflow-shuffle-buffer",
+      "label": "shuffle buffer",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-autotune",
+      "label": "AUTOTUNE",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-tensorflow-tf-data",
+        "python-tensorflow-tf-data-map",
+        "python-tensorflow-prefetch",
+        "python-tensorflow-input-pipeline-bottleneck"
+      ]
+    },
+    {
+      "id": "python-tensorflow-dataset-cache",
+      "label": "dataset cache",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-interleave",
+      "label": "interleave",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-tfrecord",
+      "label": "TFRecord",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-tf-example",
+      "label": "tf.Example",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-input-pipeline-bottleneck",
+      "label": "input pipeline bottleneck",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-tensorflow-tf-data",
+        "python-tensorflow-tf-data-map",
+        "python-tensorflow-prefetch",
+        "python-tensorflow-autotune"
+      ]
+    },
+    {
+      "id": "python-tensorflow-xla",
+      "label": "XLA",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-hlo",
+      "label": "HLO",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-mlir",
+      "label": "MLIR",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-tpu",
+      "label": "TPU",
+      "grade": 1,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-gpu-device-placement",
+      "label": "GPU device placement",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-loss-scaling",
+      "label": "loss scaling",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-bfloat16",
+      "label": "bfloat16",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-tf-distribute",
+      "label": "tf.distribute",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-replica",
+      "label": "replica",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-per-replica-value",
+      "label": "per-replica value",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-cross-replica-reduction",
+      "label": "cross-replica reduction",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-multiworkermirroredstrategy",
+      "label": "MultiWorkerMirroredStrategy",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-tpustrategy",
+      "label": "TPUStrategy",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-savedmodel",
+      "label": "SavedModel",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-checkpoint",
+      "label": "Checkpoint",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-tensorflow-serving",
+      "label": "TensorFlow Serving",
+      "grade": 1,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-tensorflow-savedmodel-export",
+        "python-tensorflow-model-saving",
+        "python-tensorflow-litert"
+      ]
+    },
+    {
+      "id": "python-tensorflow-tensorflow-lite",
+      "label": "TensorFlow Lite",
+      "grade": 1,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-litert",
+      "label": "LiteRT",
+      "grade": 1,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "python-tensorflow-savedmodel-export",
+        "python-tensorflow-model-saving",
+        "python-tensorflow-tensorflow-serving"
+      ]
+    },
+    {
+      "id": "python-tensorflow-tflite-converter",
+      "label": "TFLite converter",
+      "grade": 2,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-quantization-aware-training",
+      "label": "quantization-aware training",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-post-training-quantization",
+      "label": "post-training quantization",
+      "grade": 3,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-tensorflow-js",
+      "label": "TensorFlow.js",
+      "grade": 1,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-tf-hub",
+      "label": "TF Hub",
+      "grade": 1,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-tensorflow-datasets",
+      "label": "TensorFlow Datasets",
+      "grade": 1,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-jax",
+      "label": "JAX",
+      "grade": 1,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "python-tensorflow-onnx",
+      "label": "ONNX",
+      "grade": 1,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Official language/library documentation",
+      "url": "https://www.tensorflow.org/guide",
+      "coverage": "Reference for further checking; editorially selected recall vocabulary and fragments, not an exhaustive survey or compiler-certified examples."
+    }
+  ]
+}

@@ -1,0 +1,1810 @@
+{
+  "schema": 1,
+  "domain": "Software.C.Algorithmic_Patterns",
+  "terms": [
+    {
+      "id": "c-algorithmic_patterns-intrusive-linked-list",
+      "label": "intrusive linked list",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Representation and lookup",
+      "aliases": [
+        "intrusive list",
+        "container_of"
+      ],
+      "description": "Fingerprint: link nodes embedded inside payload structs; container_of recovers ownership without separate allocations.\n\n```c\nstruct node { struct node *next, *prev; };\nstruct task { int id; struct node link; };\n#define OWNER(p,T,m) ((T *)((char *)(p)-offsetof(T,m)))\n// Recover enclosing task from its embedded link.\n```",
+      "related_ids": [
+        "c-algorithmic_patterns-sentinel-node",
+        "c-algorithmic_patterns-container-of",
+        "c-algorithmic_patterns-opaque-handle"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-ring-buffer",
+      "label": "ring buffer",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Representation and lookup",
+      "aliases": [
+        "circular buffer",
+        "circular queue"
+      ],
+      "description": "Fingerprint: head/tail indexes, wraparound, full/empty invariant; distinguish a reserved slot from count-based designs.\n\n```c\n// Single-threaded; power-of-two capacity, one slot unused.\n#define N 256u\nstruct ring { unsigned head, tail; int data[N]; };\nint push(struct ring *r,int x){\n    unsigned next=(r->head+1)&(N-1);\n    if(next==r->tail)return 0;\n    r->data[r->head]=x;r->head=next;return 1;\n}\n```",
+      "related_ids": [
+        "c-algorithmic_patterns-spsc-atomic-ring",
+        "c-algorithmic_patterns-spsc",
+        "c-algorithmic_patterns-mpmc",
+        "c-algorithmic_patterns-acquire-release"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-open-addressing",
+      "label": "open addressing",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Representation and lookup",
+      "aliases": [
+        "linear probing"
+      ],
+      "description": "Fingerprint: hash-derived index and probe sequence in one array; deletion requires tombstones or a compatible repair scheme.\n\n```c\n// Power-of-two capacity; unused slots represented by used=false.\nsize_t i=hash(key)&(capacity-1);\nfor(size_t n=0;n<capacity;n++,i=(i+1)&(capacity-1)){\n    if(!slots[i].used || slots[i].key==key) break;\n}\n```",
+      "related_ids": [
+        "c-algorithmic_patterns-tombstone",
+        "c-algorithmic_patterns-load-factor",
+        "c-algorithmic_patterns-robin-hood-hashing"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-binary-heap",
+      "label": "binary heap",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Representation and lookup",
+      "aliases": [
+        "sift up",
+        "sift down"
+      ],
+      "description": "Fingerprint: parent/child arithmetic plus sift-up/down preserves a partial order.\n\n```c\n// Restore max-heap invariant upward after insertion.\nwhile(i>0){\n    size_t p=(i-1)/2;\n    if(a[p]>=a[i])break;\n    int t=a[p];a[p]=a[i];a[i]=t;i=p;\n}\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-bitmap-allocation",
+      "label": "bitmap allocation",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Representation and lookup",
+      "aliases": [],
+      "description": "```c\n// Free bit=0; operate on a non-full 64-bit word.\nuint64_t free_bits=~used;\nif(free_bits){\n    unsigned i=__builtin_ctzll(free_bits);\n    used|=UINT64_C(1)<<i;\n}\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-union-find",
+      "label": "union find",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Representation and lookup",
+      "aliases": [],
+      "description": "```c\nint root(int x){\n    while(parent[x]!=x){parent[x]=parent[parent[x]];x=parent[x];}\n    return x;\n}\n// Union by rank/size complements path compression.\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-prefix-sum",
+      "label": "prefix sum",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Representation and lookup",
+      "aliases": [],
+      "description": "```c\nprefix[0]=0;\nfor(size_t i=0;i<n;i++)prefix[i+1]=prefix[i]+a[i];\n// Sum over [l,r): prefix[r]-prefix[l].\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-sliding-window",
+      "label": "sliding window",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Representation and lookup",
+      "aliases": [],
+      "description": "```c\n// Fixed-width sum; 0<k<=n; accumulator wide enough.\nfor(size_t i=0;i<k;i++)sum+=a[i];\nfor(size_t i=k;i<n;i++){sum+=a[i];sum-=a[i-k];}\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-two-pointers",
+      "label": "two pointers",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Representation and lookup",
+      "aliases": [],
+      "description": "```c\n// Sorted array; sum computed in a wide type.\nsize_t l=0,r=n;\nwhile(l<r && r-l>1){\n    long long s=(long long)a[l]+a[r-1];\n    if(s==target)break;\n    if(s<target)l++;else r--;\n}\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-binary-search-lower-bound",
+      "label": "binary search lower bound",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Representation and lookup",
+      "aliases": [],
+      "description": "```c\nsize_t lo=0,hi=n;\nwhile(lo<hi){\n    size_t mid=lo+(hi-lo)/2;\n    if(a[mid]<key)lo=mid+1;else hi=mid;\n}\n// lo is first index with a[lo]>=key, or n.\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-bump-allocator",
+      "label": "bump allocator",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Memory and ownership",
+      "aliases": [
+        "arena bump allocator"
+      ],
+      "description": "Fingerprint: monotonic aligned offset into a backing region; reclamation is whole-region rather than per allocation.\n\n```c\n// Arena backing buffer aligned for max_align_t.\n// a is a power-of-two alignment; <= backing alignment.\nif(off>SIZE_MAX-(a-1))return NULL;\nsize_t start=(off+a-1)&~(a-1);\nif(start>cap || n>cap-start)return NULL;\noff=start+n;return base+start;\n```",
+      "related_ids": [
+        "c-algorithmic_patterns-free-list-allocator",
+        "c-algorithmic_patterns-slab-allocator",
+        "c-algorithmic_patterns-buddy-allocator",
+        "c-algorithmic_patterns-arena-allocation"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-free-list-allocator",
+      "label": "free list allocator",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Memory and ownership",
+      "aliases": [],
+      "description": "Fingerprint: freed storage becomes its own link; fixed-size pool uses O(1) push/pop.\n\n```c\nstruct block { struct block *next; };\nstruct block *alloc_block(void){\n    struct block *b=free_head;\n    if(b)free_head=b->next;\n    return b;\n}\nvoid free_block(struct block *b){b->next=free_head;free_head=b;}\n```",
+      "related_ids": [
+        "c-algorithmic_patterns-bump-allocator",
+        "c-algorithmic_patterns-slab-allocator",
+        "c-algorithmic_patterns-buddy-allocator",
+        "c-algorithmic_patterns-arena-allocation"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-reference-counting",
+      "label": "reference counting",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Memory and ownership",
+      "aliases": [],
+      "description": "```c\n// Single-threaded ownership protocol; counts must not overflow.\nvoid release(struct object *o){\n    if(--o->refs==0){destroy_payload(o);free(o);}\n}\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-cleanup-ladder",
+      "label": "cleanup ladder",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Memory and ownership",
+      "aliases": [
+        "goto cleanup"
+      ],
+      "description": "Fingerprint: acquire in order, release in reverse, common error exits; avoids duplicated partial cleanup.\n\n```c\nint run(void){\n    int rc=-1; FILE *f=fopen(path,\"rb\");\n    if(!f)return rc;\n    void *buf=malloc(n);\n    if(!buf)goto close;\n    rc=process(f,buf);\n    free(buf);\nclose:\n    fclose(f);return rc;\n}\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-structure-of-arrays",
+      "label": "structure of arrays",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Memory and ownership",
+      "aliases": [],
+      "description": "```c\nstruct particles {\n    float *x,*y,*vx,*vy;\n    size_t n;\n};\nfor(size_t i=0;i<p->n;i++)p->x[i]+=p->vx[i]*dt;\n```",
+      "related_ids": [
+        "c-algorithmic_patterns-tiled-loop",
+        "c-algorithmic_patterns-cache-line",
+        "c-algorithmic_patterns-false-sharing",
+        "c-algorithmic_patterns-simd-vectorization"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-flexible-array-member",
+      "label": "flexible array member",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Memory and ownership",
+      "aliases": [],
+      "description": "```c\nstruct packet { size_t len; unsigned char data[]; };\nif(n>SIZE_MAX-sizeof(struct packet))return NULL;\nstruct packet *p=malloc(sizeof *p+n);\nif(p)p->len=n;\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-state-machine",
+      "label": "state machine",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Control and concurrency",
+      "aliases": [],
+      "description": "```c\nswitch(state){\ncase IDLE: if(event==START)state=RUNNING; break;\ncase RUNNING: if(event==STOP)state=IDLE; break;\ncase ERROR: if(event==RESET)state=IDLE; break;\n}\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-dispatch-table",
+      "label": "dispatch table",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Control and concurrency",
+      "aliases": [],
+      "description": "```c\ntypedef int (*handler)(struct request *);\nstatic handler ops[]={read_op,write_op,close_op};\nif(op>=sizeof ops/sizeof ops[0])return -1;\nreturn ops[op](req);\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-callback-with-context",
+      "label": "callback with context",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Control and concurrency",
+      "aliases": [],
+      "description": "```c\ntypedef void (*visit_fn)(void *ctx,int value);\nvoid visit(const int *a,size_t n,visit_fn f,void *ctx){\n    for(size_t i=0;i<n;i++)f(ctx,a[i]);\n}\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-producer-consumer",
+      "label": "producer consumer",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Control and concurrency",
+      "aliases": [],
+      "description": "```c\n// All queue access protected by the same mutex.\npthread_mutex_lock(&m);\nwhile(queue_empty())pthread_cond_wait(&ready,&m);\nitem=pop();\npthread_mutex_unlock(&m);\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-spsc-atomic-ring",
+      "label": "SPSC atomic ring",
+      "grade": 4,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Control and concurrency",
+      "aliases": [
+        "single producer single consumer"
+      ],
+      "description": "Fingerprint: each index has a single writer; acquire/release publishes data and protects reuse. Producer fragment only, not a complete queue.\n\n```c\n// One producer; consumer owns tail. Capacity N is power of two.\nunsigned h=atomic_load_explicit(&head,memory_order_relaxed);\nunsigned next=(h+1)&(N-1);\nif(next==atomic_load_explicit(&tail,memory_order_acquire))return 0;\ndata[h]=value;\natomic_store_explicit(&head,next,memory_order_release);\n// Consumer symmetrically acquires head and releases tail.\n```",
+      "related_ids": [
+        "c-algorithmic_patterns-ring-buffer",
+        "c-algorithmic_patterns-spsc",
+        "c-algorithmic_patterns-mpmc",
+        "c-algorithmic_patterns-acquire-release"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-compare-exchange-loop",
+      "label": "compare exchange loop",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Control and concurrency",
+      "aliases": [
+        "CAS loop",
+        "compare_exchange_weak"
+      ],
+      "description": "Fingerprint: optimistic read, conditional update, retry on observed change.\n\n```c\nint old=atomic_load(&value);\nwhile(old<limit && !atomic_compare_exchange_weak(&value,&old,old+1)){}\n// Failure updates old with the observed value.\n```",
+      "related_ids": [
+        "c-algorithmic_patterns-aba-problem",
+        "c-algorithmic_patterns-hazard-pointer",
+        "c-algorithmic_patterns-epoch-based-reclamation"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-sequence-counter",
+      "label": "sequence counter",
+      "grade": 4,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Control and concurrency",
+      "aliases": [],
+      "description": "Fingerprint: version before/after snapshot; reject odd or changed versions. Platform-specific barriers and access rules are essential.\n\n```c\n// Recognition sketch, not portable C synchronization.\n// Writer: sequence odd -> update fields -> sequence even.\n// Reader: sample even sequence -> snapshot -> retry if changed.\n// Use a correct platform primitive; ordinary concurrent C accesses race.\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-memory-mapped-io",
+      "label": "memory-mapped IO",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Control and concurrency",
+      "aliases": [],
+      "description": "```c\n// Platform-specific MMIO address and ordering requirements.\nvolatile uint32_t *reg=(volatile uint32_t *)REG_ADDR;\nuint32_t v=*reg;\n*reg=v|MASK;\n// volatile alone is not an atomic or memory barrier.\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-worklist-traversal",
+      "label": "worklist traversal",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Traversal and parsing",
+      "aliases": [
+        "worklist algorithm"
+      ],
+      "description": "Fingerprint: pending frontier, visited set, successor expansion; frontier policy determines traversal.\n\n```c\npush(root);\nwhile(!empty()){\n    node *x=pop();\n    if(visited(x))continue;\n    mark(x);\n    for_each_successor(x,y)push(y);\n}\n// Stack yields DFS; FIFO yields BFS.\n```",
+      "related_ids": [
+        "c-algorithmic_patterns-topological-sort",
+        "c-algorithmic_patterns-strongly-connected-component",
+        "c-algorithmic_patterns-fixed-point-iteration"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-topological-sort",
+      "label": "topological sort",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Traversal and parsing",
+      "aliases": [
+        "Kahn algorithm"
+      ],
+      "description": "Fingerprint: incoming-edge counts, zero-indegree frontier, decrement successors; exposes dependency order.\n\n```c\n// Kahn: indegree initialized from directed edges.\nfor_each_vertex(v)if(!indegree[v])enqueue(v);\nwhile(!empty()){\n    v=dequeue();emit(v);\n    for_each_successor(v,w)if(--indegree[w]==0)enqueue(w);\n}\n// Fewer emitted vertices than total means a cycle.\n```",
+      "related_ids": [
+        "c-algorithmic_patterns-worklist-traversal",
+        "c-algorithmic_patterns-strongly-connected-component",
+        "c-algorithmic_patterns-fixed-point-iteration"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-table-driven-parser",
+      "label": "table-driven parser",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Traversal and parsing",
+      "aliases": [],
+      "description": "```c\n// State transition table indexed by state and token class.\nwhile((token=next_token())!=END){\n    action=table[state][classify(token)];\n    if(action==INVALID)return ERROR;\n    state=transition(state,action);\n}\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-tlv-parser",
+      "label": "TLV parser",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Traversal and parsing",
+      "aliases": [
+        "type length value"
+      ],
+      "description": "Fingerprint: inspect header, validate remaining length, consume payload, advance cursor.\n\n```c\n// 1-byte type, 1-byte length; bounds checked before advancing.\nwhile(n>=2){\n    size_t len=p[1];\n    if(len>n-2)return ERROR;\n    consume(p[0],p+2,len);\n    p+=2+len;n-=2+len;\n}\nif(n)return ERROR;\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-hash-mixing",
+      "label": "hash mixing",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Traversal and parsing",
+      "aliases": [],
+      "description": "```c\n// Integer avalanche mixer; not a cryptographic hash.\nuint32_t mix(uint32_t x){\n    x^=x>>16;x*=UINT32_C(0x7feb352d);\n    x^=x>>15;x*=UINT32_C(0x846ca68b);\n    return x^(x>>16);\n}\n```"
+    },
+    {
+      "id": "c-algorithmic_patterns-tiled-loop",
+      "label": "tiled loop",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Traversal and parsing",
+      "aliases": [
+        "loop tiling",
+        "cache blocking"
+      ],
+      "description": "Fingerprint: outer block coordinates, inner bounded iteration; changes locality rather than the mathematical operation.\n\n```c\n// Block traversal for cache reuse; handles remainder tiles.\nfor(size_t ii=0;ii<n;ii+=B)\n for(size_t jj=0;jj<m;jj+=B)\n  for(size_t i=ii;i<n&&i-ii<B;i++)\n   for(size_t j=jj;j<m&&j-jj<B;j++)process(i,j);\n```",
+      "related_ids": [
+        "c-algorithmic_patterns-structure-of-arrays",
+        "c-algorithmic_patterns-cache-line",
+        "c-algorithmic_patterns-false-sharing",
+        "c-algorithmic_patterns-simd-vectorization"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-sentinel-node",
+      "label": "sentinel node",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-intrusive-linked-list",
+        "c-algorithmic_patterns-container-of",
+        "c-algorithmic_patterns-opaque-handle"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-dummy-head",
+      "label": "dummy head",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-container-of",
+      "label": "container_of",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-intrusive-linked-list",
+        "c-algorithmic_patterns-sentinel-node",
+        "c-algorithmic_patterns-opaque-handle"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-offsetof",
+      "label": "offsetof",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-pointer-tagging",
+      "label": "pointer tagging",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-tagged-pointer",
+      "label": "tagged pointer",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-tagged-union",
+      "label": "tagged union",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-discriminated-union",
+      "label": "discriminated union",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-tombstone",
+      "label": "tombstone",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-open-addressing",
+        "c-algorithmic_patterns-load-factor",
+        "c-algorithmic_patterns-robin-hood-hashing"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-load-factor",
+      "label": "load factor",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-open-addressing",
+        "c-algorithmic_patterns-tombstone",
+        "c-algorithmic_patterns-robin-hood-hashing"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-linear-probing",
+      "label": "linear probing",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-quadratic-probing",
+      "label": "quadratic probing",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-robin-hood-hashing",
+      "label": "Robin Hood hashing",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-open-addressing",
+        "c-algorithmic_patterns-tombstone",
+        "c-algorithmic_patterns-load-factor"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-cuckoo-hashing",
+      "label": "cuckoo hashing",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-separate-chaining",
+      "label": "separate chaining",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-rehashing",
+      "label": "rehashing",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-heapify",
+      "label": "heapify",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-priority-queue",
+      "label": "priority queue",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-monotonic-queue",
+      "label": "monotonic queue",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-monotonic-stack",
+      "label": "monotonic stack",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-fenwick-tree",
+      "label": "Fenwick tree",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-segment-tree",
+      "label": "segment tree",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-trie",
+      "label": "trie",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-radix-tree",
+      "label": "radix tree",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-patricia-trie",
+      "label": "Patricia trie",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-b-tree",
+      "label": "B-tree",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-red-black-tree",
+      "label": "red-black tree",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-avl-tree",
+      "label": "AVL tree",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-skip-list",
+      "label": "skip list",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-bloom-filter",
+      "label": "Bloom filter",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-lru-cache",
+      "label": "LRU cache",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-lfu-cache",
+      "label": "LFU cache",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-clock-replacement",
+      "label": "clock replacement",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-slab-allocator",
+      "label": "slab allocator",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-bump-allocator",
+        "c-algorithmic_patterns-free-list-allocator",
+        "c-algorithmic_patterns-buddy-allocator",
+        "c-algorithmic_patterns-arena-allocation"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-buddy-allocator",
+      "label": "buddy allocator",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-bump-allocator",
+        "c-algorithmic_patterns-free-list-allocator",
+        "c-algorithmic_patterns-slab-allocator",
+        "c-algorithmic_patterns-arena-allocation"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-object-pool",
+      "label": "object pool",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-arena-allocation",
+      "label": "arena allocation",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-bump-allocator",
+        "c-algorithmic_patterns-free-list-allocator",
+        "c-algorithmic_patterns-slab-allocator",
+        "c-algorithmic_patterns-buddy-allocator"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-region-allocation",
+      "label": "region allocation",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-size-class",
+      "label": "size class",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-boundary-tag",
+      "label": "boundary tag",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-coalescing-free-blocks",
+      "label": "coalescing free blocks",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-memory-alignment",
+      "label": "memory alignment",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-alignment-padding",
+      "label": "alignment padding",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-false-sharing",
+      "label": "false sharing",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-structure-of-arrays",
+        "c-algorithmic_patterns-tiled-loop",
+        "c-algorithmic_patterns-cache-line",
+        "c-algorithmic_patterns-simd-vectorization"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-cache-line",
+      "label": "cache line",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-structure-of-arrays",
+        "c-algorithmic_patterns-tiled-loop",
+        "c-algorithmic_patterns-false-sharing",
+        "c-algorithmic_patterns-simd-vectorization"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-aos",
+      "label": "AoS",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-soa",
+      "label": "SoA",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-cache-blocking",
+      "label": "cache blocking",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-loop-unrolling",
+      "label": "loop unrolling",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-simd-vectorization",
+      "label": "SIMD vectorization",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-structure-of-arrays",
+        "c-algorithmic_patterns-tiled-loop",
+        "c-algorithmic_patterns-cache-line",
+        "c-algorithmic_patterns-false-sharing"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-branchless-programming",
+      "label": "branchless programming",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-bitset",
+      "label": "bitset",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-popcount",
+      "label": "popcount",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-count-trailing-zeros",
+      "label": "count trailing zeros",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-bit-scan",
+      "label": "bit scan",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-bit-field",
+      "label": "bit field",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-endianness",
+      "label": "endianness",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-byte-swapping",
+      "label": "byte swapping",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-serialization",
+      "label": "serialization",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-length-prefix",
+      "label": "length prefix",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-varint",
+      "label": "varint",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-escape-sequence",
+      "label": "escape sequence",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-checksum",
+      "label": "checksum",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-crc",
+      "label": "CRC",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-rolling-hash",
+      "label": "rolling hash",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-finite-state-machine",
+      "label": "finite state machine",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-transition-table",
+      "label": "transition table",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-event-loop",
+      "label": "event loop",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-reactor-pattern",
+      "label": "reactor pattern",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-proactor-pattern",
+      "label": "proactor pattern",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-polling",
+      "label": "polling",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-interrupt-handler",
+      "label": "interrupt handler",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-deferred-work",
+      "label": "deferred work",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-bottom-half",
+      "label": "bottom half",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-work-queue",
+      "label": "work queue",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-thread-pool",
+      "label": "thread pool",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-work-stealing",
+      "label": "work stealing",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-barrier",
+      "label": "barrier",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-semaphore",
+      "label": "semaphore",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-condition-variable",
+      "label": "condition variable",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-spinlock",
+      "label": "spinlock",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-ticket-lock",
+      "label": "ticket lock",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-mcs-lock",
+      "label": "MCS lock",
+      "grade": 4,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-futex",
+      "label": "futex",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-read-copy-update",
+      "label": "read-copy-update",
+      "grade": 4,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-rcu",
+      "label": "RCU",
+      "grade": 4,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-hazard-pointer",
+      "label": "hazard pointer",
+      "grade": 4,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-compare-exchange-loop",
+        "c-algorithmic_patterns-aba-problem",
+        "c-algorithmic_patterns-epoch-based-reclamation"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-epoch-based-reclamation",
+      "label": "epoch-based reclamation",
+      "grade": 4,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-compare-exchange-loop",
+        "c-algorithmic_patterns-aba-problem",
+        "c-algorithmic_patterns-hazard-pointer"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-aba-problem",
+      "label": "ABA problem",
+      "grade": 4,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-compare-exchange-loop",
+        "c-algorithmic_patterns-hazard-pointer",
+        "c-algorithmic_patterns-epoch-based-reclamation"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-memory-ordering",
+      "label": "memory ordering",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-acquire-release",
+      "label": "acquire-release",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-ring-buffer",
+        "c-algorithmic_patterns-spsc-atomic-ring",
+        "c-algorithmic_patterns-spsc",
+        "c-algorithmic_patterns-mpmc"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-sequential-consistency",
+      "label": "sequential consistency",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-lock-free",
+      "label": "lock-free",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-wait-free",
+      "label": "wait-free",
+      "grade": 4,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-atomic-read-modify-write",
+      "label": "atomic read-modify-write",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-cas",
+      "label": "CAS",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-spsc",
+      "label": "SPSC",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-ring-buffer",
+        "c-algorithmic_patterns-spsc-atomic-ring",
+        "c-algorithmic_patterns-mpmc",
+        "c-algorithmic_patterns-acquire-release"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-mpsc",
+      "label": "MPSC",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-mpmc",
+      "label": "MPMC",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-ring-buffer",
+        "c-algorithmic_patterns-spsc-atomic-ring",
+        "c-algorithmic_patterns-spsc",
+        "c-algorithmic_patterns-acquire-release"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-double-buffering",
+      "label": "double buffering",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-ping-pong-buffer",
+      "label": "ping-pong buffer",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-scatter-gather",
+      "label": "scatter gather",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-dma-descriptor-ring",
+      "label": "DMA descriptor ring",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-scatter-gather-dma",
+      "label": "scatter-gather DMA",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-reference-count",
+      "label": "reference count",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-ownership-transfer",
+      "label": "ownership transfer",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-borrowed-pointer",
+      "label": "borrowed pointer",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-opaque-handle",
+      "label": "opaque handle",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-intrusive-linked-list",
+        "c-algorithmic_patterns-sentinel-node",
+        "c-algorithmic_patterns-container-of"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-pimpl",
+      "label": "PIMPL",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-vtable",
+      "label": "vtable",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-function-pointer-table",
+      "label": "function pointer table",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-x-macro",
+      "label": "X macro",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-designated-initializer",
+      "label": "designated initializer",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-error-code-propagation",
+      "label": "error code propagation",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-out-parameter",
+      "label": "out parameter",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-goto-cleanup",
+      "label": "goto cleanup",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-invariant",
+      "label": "invariant",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-loop-invariant",
+      "label": "loop invariant",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-fixed-point-iteration",
+      "label": "fixed-point iteration",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-worklist-traversal",
+        "c-algorithmic_patterns-topological-sort",
+        "c-algorithmic_patterns-strongly-connected-component"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-dynamic-programming",
+      "label": "dynamic programming",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-memoization",
+      "label": "memoization",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-tabulation",
+      "label": "tabulation",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-divide-and-conquer",
+      "label": "divide and conquer",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-backtracking",
+      "label": "backtracking",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-branch-and-bound",
+      "label": "branch and bound",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-dijkstra",
+      "label": "Dijkstra",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-a-star-search",
+      "label": "A star search",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-bellman-ford",
+      "label": "Bellman-Ford",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-floyd-warshall",
+      "label": "Floyd-Warshall",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-strongly-connected-component",
+      "label": "strongly connected component",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "c-algorithmic_patterns-worklist-traversal",
+        "c-algorithmic_patterns-topological-sort",
+        "c-algorithmic_patterns-fixed-point-iteration"
+      ]
+    },
+    {
+      "id": "c-algorithmic_patterns-tarjan-algorithm",
+      "label": "Tarjan algorithm",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-kosaraju-algorithm",
+      "label": "Kosaraju algorithm",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-disjoint-set",
+      "label": "disjoint set",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-path-compression",
+      "label": "path compression",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-union-by-rank",
+      "label": "union by rank",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-kmp",
+      "label": "KMP",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-aho-corasick",
+      "label": "Aho-Corasick",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-boyer-moore",
+      "label": "Boyer-Moore",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-rabin-karp",
+      "label": "Rabin-Karp",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-rolling-window",
+      "label": "rolling window",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-difference-array",
+      "label": "difference array",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-sweep-line",
+      "label": "sweep line",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-coordinate-compression",
+      "label": "coordinate compression",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-reservoir-sampling",
+      "label": "reservoir sampling",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-fisher-yates-shuffle",
+      "label": "Fisher-Yates shuffle",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-quickselect",
+      "label": "quickselect",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-partition",
+      "label": "partition",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-stable-sort",
+      "label": "stable sort",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-merge-sort",
+      "label": "merge sort",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-radix-sort",
+      "label": "radix sort",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-counting-sort",
+      "label": "counting sort",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-insertion-sort",
+      "label": "insertion sort",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-introsort",
+      "label": "introsort",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-binary-lifting",
+      "label": "binary lifting",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-interval-tree",
+      "label": "interval tree",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-page-table-walk",
+      "label": "page table walk",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-tlb-shootdown",
+      "label": "TLB shootdown",
+      "grade": 4,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-copy-on-write",
+      "label": "copy-on-write",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-lru-eviction",
+      "label": "LRU eviction",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-dirty-bit",
+      "label": "dirty bit",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-writeback-cache",
+      "label": "writeback cache",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-write-ahead-log",
+      "label": "write-ahead log",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-transaction-journal",
+      "label": "transaction journal",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-undo-log",
+      "label": "undo log",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-redo-log",
+      "label": "redo log",
+      "grade": 3,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "c-algorithmic_patterns-idempotency",
+      "label": "idempotency",
+      "grade": 2,
+      "scope": "C.Algorithmic_Patterns",
+      "category": "Recognition",
+      "aliases": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Linux kernel implementation reference",
+      "url": "https://github.com/torvalds/linux",
+      "coverage": "Reference for further checking; editorially selected recall vocabulary and fragments, not an exhaustive survey or compiler-certified examples."
+    }
+  ]
+}
