@@ -1,0 +1,577 @@
+{
+  "schema": 1,
+  "domain": "Software.JavaScript.React",
+  "terms": [
+    {
+      "id": "react-component",
+      "label": "component",
+      "grade": 1,
+      "scope": "React",
+      "category": "Components",
+      "aliases": [],
+      "description": "```jsx\nfunction Greeting({ name }) {\n  return <h1>Hello {name}</h1>;\n}\n```"
+    },
+    {
+      "id": "react-props",
+      "label": "props",
+      "grade": 2,
+      "scope": "React",
+      "category": "Components",
+      "aliases": [],
+      "description": "```jsx\nfunction Card({ title, children }) {\n  return <section><h2>{title}</h2>{children}</section>;\n}\n```"
+    },
+    {
+      "id": "react-list-rendering",
+      "label": "list rendering",
+      "grade": 2,
+      "scope": "React",
+      "category": "Components",
+      "aliases": [],
+      "description": "```jsx\nfunction List({ items }) {\n  return <ul>{items.map(item => <li key={item.id}>{item.name}</li>)}</ul>;\n}\n```"
+    },
+    {
+      "id": "react-conditional-rendering",
+      "label": "conditional rendering",
+      "grade": 2,
+      "scope": "React",
+      "category": "Components",
+      "aliases": [],
+      "description": "```jsx\nreturn isLoading ? <Spinner /> : <Results />;\n```"
+    },
+    {
+      "id": "react-controlled-input",
+      "label": "controlled input",
+      "grade": 2,
+      "scope": "React",
+      "category": "Components",
+      "aliases": [],
+      "description": "```jsx\nconst [name, setName] = useState('');\nreturn <input value={name} onChange={e => setName(e.target.value)} />;\n```"
+    },
+    {
+      "id": "react-lifting-state",
+      "label": "lifting state",
+      "grade": 2,
+      "scope": "React",
+      "category": "Components",
+      "aliases": [],
+      "description": "```jsx\nfunction Parent() {\n  const [value, setValue] = useState('');\n  return <Editor value={value} onChange={setValue} />;\n}\n```"
+    },
+    {
+      "id": "react-usestate",
+      "label": "useState",
+      "grade": 2,
+      "scope": "React",
+      "category": "State and effects",
+      "aliases": [],
+      "description": "```jsx\nconst [count, setCount] = useState(0);\nreturn <button onClick={() => setCount(c => c + 1)}>{count}</button>;\n```"
+    },
+    {
+      "id": "react-immutable-update",
+      "label": "immutable update",
+      "grade": 2,
+      "scope": "React",
+      "category": "State and effects",
+      "aliases": [],
+      "description": "```jsx\nsetItems(items => items.map(x => x.id === id ? { ...x, done: true } : x));\n```"
+    },
+    {
+      "id": "react-useeffect",
+      "label": "useEffect",
+      "grade": 3,
+      "scope": "React",
+      "category": "State and effects",
+      "aliases": [],
+      "description": "Synchronize with an external system; cleanup reverses setup. Do not use effects merely to derive render data.\n\n```jsx\nuseEffect(() => {\n  const connection = connect(roomId);\n  return () => connection.disconnect();\n}, [roomId]);\n```"
+    },
+    {
+      "id": "react-useref",
+      "label": "useRef",
+      "grade": 2,
+      "scope": "React",
+      "category": "State and effects",
+      "aliases": [],
+      "description": "```jsx\nconst input = useRef(null);\nreturn <><input ref={input} /><button onClick={() => input.current.focus()}>Focus</button></>;\n```"
+    },
+    {
+      "id": "react-usereducer",
+      "label": "useReducer",
+      "grade": 3,
+      "scope": "React",
+      "category": "State and effects",
+      "aliases": [],
+      "description": "```jsx\nfunction reducer(state, action) {\n  return action.type === 'increment' ? state + 1 : state;\n}\nconst [count, dispatch] = useReducer(reducer, 0);\n```"
+    },
+    {
+      "id": "react-usecontext",
+      "label": "useContext",
+      "grade": 3,
+      "scope": "React",
+      "category": "State and effects",
+      "aliases": [],
+      "description": "```jsx\nconst Theme = createContext('light');\nfunction Child() { return <p>{useContext(Theme)}</p>; }\n// Parent: <Theme.Provider value=\"dark\"><Child /></Theme.Provider>\n```"
+    },
+    {
+      "id": "react-custom-hook",
+      "label": "custom hook",
+      "grade": 3,
+      "scope": "React",
+      "category": "State and effects",
+      "aliases": [],
+      "description": "```jsx\nfunction useOnline() {\n  const [online, setOnline] = useState(navigator.onLine);\n  useEffect(() => {\n    const update = () => setOnline(navigator.onLine);\n    window.addEventListener('online', update);\n    window.addEventListener('offline', update);\n    return () => { window.removeEventListener('online', update); window.removeEventListener('offline', update); };\n  }, []);\n  return online;\n}\n```"
+    },
+    {
+      "id": "react-usememo",
+      "label": "useMemo",
+      "grade": 3,
+      "scope": "React",
+      "category": "Rendering and performance",
+      "aliases": [],
+      "description": "Performance optimization, not a semantic guarantee.\n\n```jsx\nconst visible = useMemo(() => items.filter(x => x.active), [items]);\n```"
+    },
+    {
+      "id": "react-usecallback",
+      "label": "useCallback",
+      "grade": 3,
+      "scope": "React",
+      "category": "Rendering and performance",
+      "aliases": [],
+      "description": "Caches function identity, not the result of calling it.\n\n```jsx\nconst onSave = useCallback(() => save(documentId), [documentId]);\n```"
+    },
+    {
+      "id": "react-memo",
+      "label": "memo",
+      "grade": 3,
+      "scope": "React",
+      "category": "Rendering and performance",
+      "aliases": [],
+      "description": "```jsx\nconst Row = memo(function Row({ name }) { return <li>{name}</li>; });\n```"
+    },
+    {
+      "id": "react-suspense",
+      "label": "Suspense",
+      "grade": 3,
+      "scope": "React",
+      "category": "Rendering and performance",
+      "aliases": [],
+      "description": "```jsx\nconst Panel = lazy(() => import('./Panel.jsx'));\nreturn <Suspense fallback={<p>Loading...</p>}><Panel /></Suspense>;\n```"
+    },
+    {
+      "id": "react-usetransition",
+      "label": "useTransition",
+      "grade": 3,
+      "scope": "React",
+      "category": "Rendering and performance",
+      "aliases": [],
+      "description": "Marks non-urgent updates; pending reflects transition work.\n\n```jsx\nconst [pending, startTransition] = useTransition();\nfunction select(tab) { startTransition(() => setTab(tab)); }\n```"
+    },
+    {
+      "id": "react-portal",
+      "label": "portal",
+      "grade": 3,
+      "scope": "React",
+      "category": "Rendering and performance",
+      "aliases": [],
+      "description": "```jsx\nreturn createPortal(<Dialog />, document.body);\n```"
+    },
+    {
+      "id": "react-createroot",
+      "label": "createRoot",
+      "grade": 2,
+      "scope": "React",
+      "category": "Rendering and performance",
+      "aliases": [],
+      "description": "```jsx\nimport { createRoot } from 'react-dom/client';\ncreateRoot(document.getElementById('root')).render(<App />);\n```"
+    },
+    {
+      "id": "react-react",
+      "label": "React",
+      "grade": 1,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-reactdom",
+      "label": "ReactDOM",
+      "grade": 1,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-jsx",
+      "label": "JSX",
+      "grade": 1,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-virtual-dom",
+      "label": "virtual DOM",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-reconciliation",
+      "label": "reconciliation",
+      "grade": 3,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-fiber",
+      "label": "Fiber",
+      "grade": 3,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-render-phase",
+      "label": "render phase",
+      "grade": 3,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-commit-phase",
+      "label": "commit phase",
+      "grade": 3,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-component-identity",
+      "label": "component identity",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-key",
+      "label": "key",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-state-snapshot",
+      "label": "state snapshot",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-batching",
+      "label": "batching",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-functional-updater",
+      "label": "functional updater",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-derived-state",
+      "label": "derived state",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-single-source-of-truth",
+      "label": "single source of truth",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-uncontrolled-input",
+      "label": "uncontrolled input",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-composition",
+      "label": "composition",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-children",
+      "label": "children",
+      "grade": 1,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-fragment",
+      "label": "fragment",
+      "grade": 1,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-event-handler",
+      "label": "event handler",
+      "grade": 1,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-synthetic-event",
+      "label": "synthetic event",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-rules-of-hooks",
+      "label": "Rules of Hooks",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-dependency-array",
+      "label": "dependency array",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-stale-closure",
+      "label": "stale closure",
+      "grade": 3,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-effect-cleanup",
+      "label": "effect cleanup",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-strictmode",
+      "label": "StrictMode",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-error-boundary",
+      "label": "error boundary",
+      "grade": 3,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-hydration",
+      "label": "hydration",
+      "grade": 3,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-server-side-rendering",
+      "label": "server-side rendering",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-react-server-components",
+      "label": "React Server Components",
+      "grade": 3,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-client-component",
+      "label": "client component",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-streaming-ssr",
+      "label": "streaming SSR",
+      "grade": 3,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-react-compiler",
+      "label": "React Compiler",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-concurrent-rendering",
+      "label": "concurrent rendering",
+      "grade": 3,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-usedeferredvalue",
+      "label": "useDeferredValue",
+      "grade": 3,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-usesyncexternalstore",
+      "label": "useSyncExternalStore",
+      "grade": 3,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-useid",
+      "label": "useId",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-react-devtools",
+      "label": "React DevTools",
+      "grade": 1,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-profiler",
+      "label": "Profiler",
+      "grade": 2,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-vite",
+      "label": "Vite",
+      "grade": 1,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-next-js",
+      "label": "Next.js",
+      "grade": 1,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-react-router",
+      "label": "React Router",
+      "grade": 1,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-tanstack-query",
+      "label": "TanStack Query",
+      "grade": 1,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-redux-toolkit",
+      "label": "Redux Toolkit",
+      "grade": 1,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-zustand",
+      "label": "Zustand",
+      "grade": 1,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-react-testing-library",
+      "label": "React Testing Library",
+      "grade": 1,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-vitest",
+      "label": "Vitest",
+      "grade": 1,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "react-storybook",
+      "label": "Storybook",
+      "grade": 1,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Official documentation",
+      "url": "https://react.dev/learn",
+      "coverage": "Reference for checking and further study; snippets and vocabulary are editorially curated, not an exhaustive documentation survey."
+    }
+  ]
+}

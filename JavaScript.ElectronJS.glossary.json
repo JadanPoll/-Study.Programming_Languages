@@ -1,0 +1,427 @@
+{
+  "schema": 1,
+  "domain": "Software.JavaScript.ElectronJS",
+  "terms": [
+    {
+      "id": "electronjs-main-process",
+      "label": "main process",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Architecture",
+      "aliases": [],
+      "description": "```javascript\nconst { app, BrowserWindow } = require('electron');\napp.whenReady().then(() => {\n  const win = new BrowserWindow({ width: 800, height: 600 });\n  win.loadFile('index.html');\n});\n```"
+    },
+    {
+      "id": "electronjs-preload-script",
+      "label": "preload script",
+      "grade": 3,
+      "scope": "ElectronJS",
+      "category": "Architecture",
+      "aliases": [],
+      "description": "Expose narrow capabilities, not the entire ipcRenderer or Node API.\n\n```javascript\n// preload.js\nconst { contextBridge, ipcRenderer } = require('electron');\ncontextBridge.exposeInMainWorld('desktop', {\n  version: () => ipcRenderer.invoke('app:version')\n});\n```"
+    },
+    {
+      "id": "electronjs-browserwindow",
+      "label": "BrowserWindow",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Architecture",
+      "aliases": [],
+      "description": "```javascript\nconst win = new BrowserWindow({\n  webPreferences: { preload: require('node:path').join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }\n});\nwin.loadFile('index.html');\n```"
+    },
+    {
+      "id": "electronjs-ipc-invoke",
+      "label": "IPC invoke",
+      "grade": 3,
+      "scope": "ElectronJS",
+      "category": "Architecture",
+      "aliases": [],
+      "description": "Request/response across renderer and main. The preload bridge exposes only the intended capability.\n\n```javascript\n// main.js\nipcMain.handle('app:version', () => app.getVersion());\n// renderer.js (using preload bridge)\nconst version = await window.desktop.version();\n```"
+    },
+    {
+      "id": "electronjs-ipc-send",
+      "label": "IPC send",
+      "grade": 3,
+      "scope": "ElectronJS",
+      "category": "Architecture",
+      "aliases": [],
+      "description": "One-way message. Validate sender and arguments before privileged operations.\n\n```javascript\n// preload: expose a narrowly scoped function\ncontextBridge.exposeInMainWorld('desktop', { save: text => ipcRenderer.send('save', text) });\n// main\nipcMain.on('save', (event, text) => { /* validate and persist text */ });\n```"
+    },
+    {
+      "id": "electronjs-window-lifecycle",
+      "label": "window lifecycle",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Architecture",
+      "aliases": [],
+      "description": "```javascript\napp.on('window-all-closed', () => {\n  if (process.platform !== 'darwin') app.quit();\n});\napp.on('activate', () => {\n  if (BrowserWindow.getAllWindows().length === 0) createWindow();\n});\n```"
+    },
+    {
+      "id": "electronjs-dialog",
+      "label": "dialog",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Native capabilities",
+      "aliases": [],
+      "description": "```javascript\nconst { canceled, filePaths } = await dialog.showOpenDialog(win, { properties: ['openFile'] });\nif (!canceled) console.log(filePaths[0]);\n```"
+    },
+    {
+      "id": "electronjs-app-data-path",
+      "label": "app data path",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Native capabilities",
+      "aliases": [],
+      "description": "```javascript\nconst file = require('node:path').join(app.getPath('userData'), 'settings.json');\n```"
+    },
+    {
+      "id": "electronjs-menu",
+      "label": "Menu",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Native capabilities",
+      "aliases": [],
+      "description": "```javascript\nMenu.setApplicationMenu(Menu.buildFromTemplate([{ label: 'File', submenu: [{ role: 'quit' }] }]));\n```"
+    },
+    {
+      "id": "electronjs-globalshortcut",
+      "label": "globalShortcut",
+      "grade": 3,
+      "scope": "ElectronJS",
+      "category": "Native capabilities",
+      "aliases": [],
+      "description": "```javascript\napp.whenReady().then(() => globalShortcut.register('CommandOrControl+Shift+K', () => console.log('pressed')));\napp.on('will-quit', () => globalShortcut.unregisterAll());\n```"
+    },
+    {
+      "id": "electronjs-shell",
+      "label": "shell",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Native capabilities",
+      "aliases": [],
+      "description": "```javascript\nawait shell.openExternal('https://example.com');\n```"
+    },
+    {
+      "id": "electronjs-clipboard",
+      "label": "clipboard",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Native capabilities",
+      "aliases": [],
+      "description": "```javascript\nclipboard.writeText('hello');\nconsole.log(clipboard.readText());\n```"
+    },
+    {
+      "id": "electronjs-webcontents",
+      "label": "webContents",
+      "grade": 3,
+      "scope": "ElectronJS",
+      "category": "Native capabilities",
+      "aliases": [],
+      "description": "```javascript\nwin.webContents.on('did-finish-load', () => console.log('ready'));\n```"
+    },
+    {
+      "id": "electronjs-session",
+      "label": "session",
+      "grade": 3,
+      "scope": "ElectronJS",
+      "category": "Native capabilities",
+      "aliases": [],
+      "description": "```javascript\nconst ses = session.fromPartition('persist:workspace');\nconst win = new BrowserWindow({ webPreferences: { session: ses } });\n```"
+    },
+    {
+      "id": "electronjs-electron",
+      "label": "Electron",
+      "grade": 1,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-electron-js",
+      "label": "Electron.js",
+      "grade": 1,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-chromium",
+      "label": "Chromium",
+      "grade": 1,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-node-js",
+      "label": "Node.js",
+      "grade": 1,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-renderer-process",
+      "label": "renderer process",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-process-isolation",
+      "label": "process isolation",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-context-isolation",
+      "label": "context isolation",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-sandbox",
+      "label": "sandbox",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-contextbridge",
+      "label": "contextBridge",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-ipcmain",
+      "label": "ipcMain",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-ipcrenderer",
+      "label": "ipcRenderer",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-structured-clone",
+      "label": "structured clone",
+      "grade": 3,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-utility-process",
+      "label": "utility process",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-event-loop",
+      "label": "event loop",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-native-module",
+      "label": "native module",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-abi-compatibility",
+      "label": "ABI compatibility",
+      "grade": 3,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-electron-rebuild",
+      "label": "electron-rebuild",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-electron-forge",
+      "label": "Electron Forge",
+      "grade": 1,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-electron-builder",
+      "label": "electron-builder",
+      "grade": 1,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-asar",
+      "label": "ASAR",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-code-signing",
+      "label": "code signing",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-notarization",
+      "label": "notarization",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-autoupdater",
+      "label": "autoUpdater",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-tray",
+      "label": "Tray",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-nativetheme",
+      "label": "nativeTheme",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-protocol-handler",
+      "label": "protocol handler",
+      "grade": 3,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-deep-link",
+      "label": "deep link",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-single-instance-lock",
+      "label": "single instance lock",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-crashreporter",
+      "label": "crashReporter",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-devtools",
+      "label": "DevTools",
+      "grade": 1,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-webcontentsview",
+      "label": "WebContentsView",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-content-security-policy",
+      "label": "Content Security Policy",
+      "grade": 2,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-permission-handler",
+      "label": "permission handler",
+      "grade": 3,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-navigation-restriction",
+      "label": "navigation restriction",
+      "grade": 3,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-electron-vite",
+      "label": "electron-vite",
+      "grade": 1,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "electronjs-desktop-application",
+      "label": "desktop application",
+      "grade": 1,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Official documentation",
+      "url": "https://www.electronjs.org/docs/latest/",
+      "coverage": "Reference for checking and further study; snippets and vocabulary are editorially curated, not an exhaustive documentation survey."
+    }
+  ]
+}

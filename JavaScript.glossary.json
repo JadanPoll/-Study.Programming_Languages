@@ -1,0 +1,1652 @@
+{
+  "schema": 1,
+  "domain": "Software.JavaScript",
+  "terms": [
+    {
+      "id": "javascript-let-and-const",
+      "label": "let and const",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Bindings and values",
+      "aliases": [],
+      "description": "```javascript\nlet count = 0;\nconst config = { mode: 'dark' };\nconfig.mode = 'light'; // const fixes the binding, not the object\n```"
+    },
+    {
+      "id": "javascript-destructuring",
+      "label": "destructuring",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Bindings and values",
+      "aliases": [],
+      "description": "```javascript\nconst { name, age = 20 } = user;\nconst [first, ...rest] = items;\n```"
+    },
+    {
+      "id": "javascript-spread-syntax",
+      "label": "spread syntax",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Bindings and values",
+      "aliases": [],
+      "description": "```javascript\nconst next = { ...user, active: true };\nconst merged = [...left, ...right];\n```"
+    },
+    {
+      "id": "javascript-optional-chaining",
+      "label": "optional chaining",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Bindings and values",
+      "aliases": [
+        "?. operator"
+      ],
+      "description": "```javascript\nconst city = user.address?.city;\n```"
+    },
+    {
+      "id": "javascript-nullish-coalescing",
+      "label": "nullish coalescing",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Bindings and values",
+      "aliases": [
+        "?? operator"
+      ],
+      "description": "```javascript\nconst limit = options.limit ?? 10; // preserves 0\n```"
+    },
+    {
+      "id": "javascript-strict-equality",
+      "label": "strict equality",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Bindings and values",
+      "aliases": [],
+      "description": "```javascript\nconsole.log(0 === false); // false\nconsole.log(0 == false);  // true\n```"
+    },
+    {
+      "id": "javascript-template-literal",
+      "label": "template literal",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Bindings and values",
+      "aliases": [],
+      "description": "```javascript\nconst message = `Hello ${user.name}`;\n```"
+    },
+    {
+      "id": "javascript-default-parameter",
+      "label": "default parameter",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Bindings and values",
+      "aliases": [],
+      "description": "```javascript\nfunction greet(name = 'guest') { return `Hi ${name}`; }\n```"
+    },
+    {
+      "id": "javascript-closure",
+      "label": "closure",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Functions and objects",
+      "aliases": [
+        "lexical closure"
+      ],
+      "description": "A function retains access to the lexical environment in which it was created.\n\n```javascript\nfunction counter() {\n  let n = 0;\n  return () => ++n;\n}\nconst next = counter();\nconsole.log(next(), next()); // 1, 2\n```",
+      "related_ids": [
+        "javascript-lexical-scope",
+        "javascript-lexical-environment",
+        "javascript-hoisting",
+        "javascript-temporal-dead-zone"
+      ]
+    },
+    {
+      "id": "javascript-arrow-function",
+      "label": "arrow function",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Functions and objects",
+      "aliases": [],
+      "description": "```javascript\nconst double = x => x * 2;\nconst make = x => ({ value: x });\n```"
+    },
+    {
+      "id": "javascript-this-binding",
+      "label": "this binding",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Functions and objects",
+      "aliases": [
+        "bind method",
+        "this keyword"
+      ],
+      "description": "Ordinary function calls determine this from the invocation; arrow functions capture it lexically.\n\n```javascript\nconst counter = { n: 0, inc() { return ++this.n; } };\nconst inc = counter.inc.bind(counter);\ninc(); // 1\n```",
+      "related_ids": [
+        "javascript-prototype-chain",
+        "javascript-class",
+        "javascript-property-lookup"
+      ]
+    },
+    {
+      "id": "javascript-prototype-chain",
+      "label": "prototype chain",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Functions and objects",
+      "aliases": [
+        "prototype inheritance"
+      ],
+      "description": "```javascript\nconst parent = { greet() { return 'hi'; } };\nconst child = Object.create(parent);\nconsole.log(child.greet());\nconsole.log(Object.getPrototypeOf(child) === parent);\n```",
+      "related_ids": [
+        "javascript-class",
+        "javascript-this-binding",
+        "javascript-property-lookup"
+      ]
+    },
+    {
+      "id": "javascript-class",
+      "label": "class",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Functions and objects",
+      "aliases": [],
+      "description": "```javascript\nclass Counter {\n  #n = 0;\n  increment() { return ++this.#n; }\n}\nconst c = new Counter();\n```",
+      "related_ids": [
+        "javascript-prototype-chain",
+        "javascript-this-binding",
+        "javascript-property-lookup"
+      ]
+    },
+    {
+      "id": "javascript-getter-and-setter",
+      "label": "getter and setter",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Functions and objects",
+      "aliases": [],
+      "description": "```javascript\nconst box = { _n: 0, get value() { return this._n; }, set value(n) { this._n = n; } };\n```"
+    },
+    {
+      "id": "javascript-rest-parameter",
+      "label": "rest parameter",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Functions and objects",
+      "aliases": [],
+      "description": "```javascript\nfunction sum(...xs) { return xs.reduce((a, b) => a + b, 0); }\n```"
+    },
+    {
+      "id": "javascript-object-property-descriptor",
+      "label": "object property descriptor",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Functions and objects",
+      "aliases": [],
+      "description": "```javascript\nObject.defineProperty(obj, 'id', { value: 1, writable: false, enumerable: true });\n```"
+    },
+    {
+      "id": "javascript-array-map",
+      "label": "Array.map",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Collections and transformations",
+      "aliases": [
+        "map method"
+      ],
+      "description": "```javascript\nconst names = users.map(u => u.name);\n```"
+    },
+    {
+      "id": "javascript-array-filter",
+      "label": "Array.filter",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Collections and transformations",
+      "aliases": [
+        "filter method"
+      ],
+      "description": "```javascript\nconst active = users.filter(u => u.active);\n```"
+    },
+    {
+      "id": "javascript-array-reduce",
+      "label": "Array.reduce",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Collections and transformations",
+      "aliases": [
+        "reduce method"
+      ],
+      "description": "```javascript\nconst counts = words.reduce((m, w) => m.set(w, (m.get(w) ?? 0) + 1), new Map());\n```"
+    },
+    {
+      "id": "javascript-array-find",
+      "label": "Array.find",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Collections and transformations",
+      "aliases": [],
+      "description": "```javascript\nconst user = users.find(u => u.id === id);\n```"
+    },
+    {
+      "id": "javascript-array-sort",
+      "label": "Array.sort",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Collections and transformations",
+      "aliases": [],
+      "description": "```javascript\nconst sorted = [...scores].sort((a, b) => b - a);\n```"
+    },
+    {
+      "id": "javascript-object-entries",
+      "label": "Object.entries",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Collections and transformations",
+      "aliases": [],
+      "description": "```javascript\nconst active = Object.fromEntries(Object.entries(settings).filter(([k, v]) => v != null));\n```"
+    },
+    {
+      "id": "javascript-map",
+      "label": "Map",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Collections and transformations",
+      "aliases": [],
+      "description": "```javascript\nconst cache = new Map();\ncache.set('key', 42);\nconsole.log(cache.get('key'));\n```"
+    },
+    {
+      "id": "javascript-set",
+      "label": "Set",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Collections and transformations",
+      "aliases": [],
+      "description": "```javascript\nconst unique = [...new Set(items)];\n```"
+    },
+    {
+      "id": "javascript-generator",
+      "label": "generator",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Collections and transformations",
+      "aliases": [
+        "function*",
+        "yield"
+      ],
+      "description": "```javascript\nfunction* range(n) { for (let i = 0; i < n; i++) yield i; }\nconsole.log([...range(3)]);\n```"
+    },
+    {
+      "id": "javascript-typed-array",
+      "label": "typed array",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Collections and transformations",
+      "aliases": [
+        "Uint8Array",
+        "Float32Array"
+      ],
+      "description": "```javascript\nconst bytes = new Uint8Array(4);\nbytes[0] = 255;\nconst view = new DataView(bytes.buffer);\nview.setUint16(1, 0x1234, true);\n```",
+      "related_ids": [
+        "javascript-arraybuffer",
+        "javascript-dataview",
+        "javascript-sharedarraybuffer",
+        "javascript-atomics"
+      ]
+    },
+    {
+      "id": "javascript-promise",
+      "label": "Promise",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Asynchronous execution",
+      "aliases": [],
+      "description": "```javascript\nconst delay = ms => new Promise(resolve => setTimeout(resolve, ms));\ndelay(100).then(() => console.log('done'));\n```",
+      "related_ids": [
+        "javascript-async-await",
+        "javascript-promise-all",
+        "javascript-promise-allsettled",
+        "javascript-abortcontroller"
+      ]
+    },
+    {
+      "id": "javascript-async-await",
+      "label": "async await",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Asynchronous execution",
+      "aliases": [
+        "async function",
+        "await"
+      ],
+      "description": "Await suspends the async function, not the JavaScript thread.\n\n```javascript\nasync function load(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json();\n}\n```",
+      "related_ids": [
+        "javascript-promise",
+        "javascript-promise-all",
+        "javascript-promise-allsettled",
+        "javascript-abortcontroller"
+      ]
+    },
+    {
+      "id": "javascript-promise-all",
+      "label": "Promise.all",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Asynchronous execution",
+      "aliases": [],
+      "description": "Runs independent already-started promises concurrently; rejection does not cancel the other operations.\n\n```javascript\nconst [a, b] = await Promise.all([load('/a'), load('/b')]);\n```",
+      "related_ids": [
+        "javascript-promise",
+        "javascript-async-await",
+        "javascript-promise-allsettled",
+        "javascript-abortcontroller"
+      ]
+    },
+    {
+      "id": "javascript-promise-allsettled",
+      "label": "Promise.allSettled",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Asynchronous execution",
+      "aliases": [],
+      "description": "```javascript\nconst results = await Promise.allSettled(tasks);\n```",
+      "related_ids": [
+        "javascript-promise",
+        "javascript-async-await",
+        "javascript-promise-all",
+        "javascript-abortcontroller"
+      ]
+    },
+    {
+      "id": "javascript-try-catch-finally",
+      "label": "try catch finally",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Asynchronous execution",
+      "aliases": [],
+      "description": "```javascript\ntry { await save(); } catch (err) { console.error(err); } finally { setBusy(false); }\n```"
+    },
+    {
+      "id": "javascript-microtask",
+      "label": "microtask",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Asynchronous execution",
+      "aliases": [
+        "queueMicrotask"
+      ],
+      "description": "Microtasks run after the current synchronous stack clears, before the next task in this browser example.\n\n```javascript\nconsole.log('A');\nsetTimeout(() => console.log('timer'), 0);\nqueueMicrotask(() => console.log('microtask'));\nconsole.log('B');\n// A, B, microtask, timer\n```",
+      "related_ids": [
+        "javascript-event-loop",
+        "javascript-call-stack",
+        "javascript-task-queue",
+        "javascript-microtask-queue"
+      ]
+    },
+    {
+      "id": "javascript-abortcontroller",
+      "label": "AbortController",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Asynchronous execution",
+      "aliases": [],
+      "description": "Cancellation is cooperative; only APIs that honor its signal are canceled.\n\n```javascript\nconst controller = new AbortController();\nconst request = fetch(url, { signal: controller.signal });\n// Later: controller.abort();\nawait request;\n```",
+      "related_ids": [
+        "javascript-promise",
+        "javascript-async-await",
+        "javascript-promise-all",
+        "javascript-promise-allsettled"
+      ]
+    },
+    {
+      "id": "javascript-async-iterator",
+      "label": "async iterator",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Asynchronous execution",
+      "aliases": [],
+      "description": "```javascript\nasync function* pages() {\n  yield await load('/page/1');\n  yield await load('/page/2');\n}\nfor await (const page of pages()) console.log(page);\n```"
+    },
+    {
+      "id": "javascript-es-module",
+      "label": "ES module",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Modules and runtime",
+      "aliases": [
+        "ESM",
+        "import export"
+      ],
+      "description": "```javascript\n// math.js\nexport const add = (a, b) => a + b;\n// main.js\nimport { add } from './math.js';\n```",
+      "related_ids": [
+        "javascript-dynamic-import",
+        "javascript-commonjs",
+        "javascript-tree-shaking"
+      ]
+    },
+    {
+      "id": "javascript-dynamic-import",
+      "label": "dynamic import",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Modules and runtime",
+      "aliases": [],
+      "description": "```javascript\nconst { add } = await import('./math.js');\n```",
+      "related_ids": [
+        "javascript-es-module",
+        "javascript-commonjs",
+        "javascript-tree-shaking"
+      ]
+    },
+    {
+      "id": "javascript-commonjs",
+      "label": "CommonJS",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Modules and runtime",
+      "aliases": [],
+      "description": "```javascript\n// math.cjs\nmodule.exports = { add: (a, b) => a + b };\n// main.cjs\nconst { add } = require('./math.cjs');\n```",
+      "related_ids": [
+        "javascript-es-module",
+        "javascript-dynamic-import",
+        "javascript-tree-shaking"
+      ]
+    },
+    {
+      "id": "javascript-json-serialization",
+      "label": "JSON serialization",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Modules and runtime",
+      "aliases": [
+        "JSON.stringify",
+        "JSON.parse"
+      ],
+      "description": "```javascript\nconst text = JSON.stringify({ id: 1 });\nconst data = JSON.parse(text);\n```"
+    },
+    {
+      "id": "javascript-structuredclone",
+      "label": "structuredClone",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Modules and runtime",
+      "aliases": [],
+      "description": "Copies supported data graphs, including cycles; functions and DOM nodes are not cloneable.\n\n```javascript\nconst copy = structuredClone(original);\n```"
+    },
+    {
+      "id": "javascript-dom-query",
+      "label": "DOM query",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Browser APIs",
+      "aliases": [
+        "querySelector",
+        "querySelectorAll"
+      ],
+      "description": "```javascript\nconst panel = document.querySelector('#panel');\nconst rows = panel.querySelectorAll('.row');\n```",
+      "related_ids": [
+        "javascript-dom-creation",
+        "javascript-event-delegation",
+        "javascript-event-bubbling",
+        "javascript-mutationobserver"
+      ]
+    },
+    {
+      "id": "javascript-dom-creation",
+      "label": "DOM creation",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Browser APIs",
+      "aliases": [
+        "createElement",
+        "textContent"
+      ],
+      "description": "```javascript\nconst p = document.createElement('p');\np.textContent = userInput;\ndocument.body.append(p);\n```",
+      "related_ids": [
+        "javascript-dom-query",
+        "javascript-event-delegation",
+        "javascript-event-bubbling",
+        "javascript-mutationobserver"
+      ]
+    },
+    {
+      "id": "javascript-event-delegation",
+      "label": "event delegation",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Browser APIs",
+      "aliases": [
+        "closest method"
+      ],
+      "description": "```javascript\nlist.addEventListener('click', e => {\n  const button = e.target.closest('button[data-id]');\n  if (button && list.contains(button)) select(button.dataset.id);\n});\n```",
+      "related_ids": [
+        "javascript-dom-query",
+        "javascript-dom-creation",
+        "javascript-event-bubbling",
+        "javascript-mutationobserver"
+      ]
+    },
+    {
+      "id": "javascript-mutationobserver",
+      "label": "MutationObserver",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Browser APIs",
+      "aliases": [],
+      "description": "```javascript\nconst observer = new MutationObserver(records => scheduleRefresh());\nobserver.observe(document.body, { childList: true, subtree: true });\n// Cleanup: observer.disconnect();\n```",
+      "related_ids": [
+        "javascript-dom-query",
+        "javascript-dom-creation",
+        "javascript-event-delegation",
+        "javascript-event-bubbling"
+      ]
+    },
+    {
+      "id": "javascript-localstorage",
+      "label": "localStorage",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Browser APIs",
+      "aliases": [],
+      "description": "```javascript\nlocalStorage.setItem('prefs', JSON.stringify(prefs));\nconst saved = JSON.parse(localStorage.getItem('prefs') ?? '{}');\n```"
+    },
+    {
+      "id": "javascript-fetch",
+      "label": "fetch",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Browser APIs",
+      "aliases": [],
+      "description": "```javascript\nconst res = await fetch('/api/items', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(item) });\nif (!res.ok) throw new Error(String(res.status));\n```"
+    },
+    {
+      "id": "javascript-urlsearchparams",
+      "label": "URLSearchParams",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Browser APIs",
+      "aliases": [],
+      "description": "```javascript\nconst url = new URL('/search', location.origin);\nurl.searchParams.set('q', query);\n```"
+    },
+    {
+      "id": "javascript-web-worker",
+      "label": "Web Worker",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Browser APIs",
+      "aliases": [
+        "Worker"
+      ],
+      "description": "```javascript\n// main.js\nconst worker = new Worker('./worker.js', { type: 'module' });\nworker.onmessage = e => console.log(e.data);\nworker.postMessage(42);\n// worker.js\nself.onmessage = e => self.postMessage(e.data * 2);\n```"
+    },
+    {
+      "id": "javascript-requestanimationframe",
+      "label": "requestAnimationFrame",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Browser APIs",
+      "aliases": [],
+      "description": "```javascript\nlet frame;\nfunction tick(t) { draw(t); frame = requestAnimationFrame(tick); }\nframe = requestAnimationFrame(tick);\n// Cleanup: cancelAnimationFrame(frame);\n```"
+    },
+    {
+      "id": "javascript-intersectionobserver",
+      "label": "IntersectionObserver",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Browser APIs",
+      "aliases": [],
+      "description": "```javascript\nconst io = new IntersectionObserver(entries => {\n  for (const e of entries) if (e.isIntersecting) loadMore();\n});\nio.observe(sentinel);\n```"
+    },
+    {
+      "id": "javascript-javascript",
+      "label": "JavaScript",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [
+        "JS",
+        "javascript language"
+      ]
+    },
+    {
+      "id": "javascript-ecmascript",
+      "label": "ECMAScript",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-ecmascript-specification",
+      "label": "ECMAScript specification",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-tc39",
+      "label": "TC39",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-v8",
+      "label": "V8",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-javascriptcore",
+      "label": "JavaScriptCore",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [
+        "JSC"
+      ]
+    },
+    {
+      "id": "javascript-spidermonkey",
+      "label": "SpiderMonkey",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-node-js",
+      "label": "Node.js",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-deno",
+      "label": "Deno",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-bun",
+      "label": "Bun",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-npm",
+      "label": "npm",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-pnpm",
+      "label": "pnpm",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-package-json",
+      "label": "package.json",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-package-lock-json",
+      "label": "package-lock.json",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-eslint",
+      "label": "ESLint",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-prettier",
+      "label": "Prettier",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-vite",
+      "label": "Vite",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-webpack",
+      "label": "webpack",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-rollup",
+      "label": "Rollup",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-esbuild",
+      "label": "esbuild",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-babel",
+      "label": "Babel",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-typescript",
+      "label": "TypeScript",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-strict-mode",
+      "label": "strict mode",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-lexical-scope",
+      "label": "lexical scope",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-closure",
+        "javascript-lexical-environment",
+        "javascript-hoisting",
+        "javascript-temporal-dead-zone"
+      ]
+    },
+    {
+      "id": "javascript-block-scope",
+      "label": "block scope",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-hoisting",
+      "label": "hoisting",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-closure",
+        "javascript-lexical-scope",
+        "javascript-lexical-environment",
+        "javascript-temporal-dead-zone"
+      ]
+    },
+    {
+      "id": "javascript-temporal-dead-zone",
+      "label": "temporal dead zone",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "description": "A let or const binding exists but cannot be accessed before initialization.",
+      "related_ids": [
+        "javascript-closure",
+        "javascript-lexical-scope",
+        "javascript-lexical-environment",
+        "javascript-hoisting"
+      ]
+    },
+    {
+      "id": "javascript-var",
+      "label": "var",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-undefined",
+      "label": "undefined",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-null",
+      "label": "null",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-nan",
+      "label": "NaN",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-bigint",
+      "label": "BigInt",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-symbol",
+      "label": "Symbol",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-primitive-value",
+      "label": "primitive value",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-object-identity",
+      "label": "object identity",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-truthiness",
+      "label": "truthiness",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-type-coercion",
+      "label": "type coercion",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "description": "Implicit conversions can change comparison and arithmetic behavior; prefer explicit conversion where it matters."
+    },
+    {
+      "id": "javascript-reference-semantics",
+      "label": "reference semantics",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-shallow-copy",
+      "label": "shallow copy",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "description": "Spread copies the outer container; nested objects remain shared."
+    },
+    {
+      "id": "javascript-deep-copy",
+      "label": "deep copy",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-garbage-collection",
+      "label": "garbage collection",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-weak-reference",
+      "label": "weak reference",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-weakmap",
+      "label": "WeakMap",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-weakset",
+      "label": "WeakSet",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-function-declaration",
+      "label": "function declaration",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-function-expression",
+      "label": "function expression",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-higher-order-function",
+      "label": "higher-order function",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-callback",
+      "label": "callback",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-pure-function",
+      "label": "pure function",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-side-effect",
+      "label": "side effect",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-lexical-environment",
+      "label": "lexical environment",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-closure",
+        "javascript-lexical-scope",
+        "javascript-hoisting",
+        "javascript-temporal-dead-zone"
+      ]
+    },
+    {
+      "id": "javascript-execution-context",
+      "label": "execution context",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-call-stack",
+      "label": "call stack",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-event-loop",
+        "javascript-microtask",
+        "javascript-task-queue",
+        "javascript-microtask-queue"
+      ]
+    },
+    {
+      "id": "javascript-event-loop",
+      "label": "event loop",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "description": "Coordinates execution of tasks and microtasks; asynchronous waiting does not make CPU-bound JS parallel.",
+      "related_ids": [
+        "javascript-call-stack",
+        "javascript-microtask",
+        "javascript-task-queue",
+        "javascript-microtask-queue"
+      ]
+    },
+    {
+      "id": "javascript-task-queue",
+      "label": "task queue",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-event-loop",
+        "javascript-call-stack",
+        "javascript-microtask",
+        "javascript-microtask-queue"
+      ]
+    },
+    {
+      "id": "javascript-microtask-queue",
+      "label": "microtask queue",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-event-loop",
+        "javascript-call-stack",
+        "javascript-microtask",
+        "javascript-task-queue"
+      ]
+    },
+    {
+      "id": "javascript-promise-rejection",
+      "label": "promise rejection",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-unhandled-rejection",
+      "label": "unhandled rejection",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-concurrency",
+      "label": "concurrency",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-parallelism",
+      "label": "parallelism",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-race-condition",
+      "label": "race condition",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "description": "An outcome depends on ordering; asynchronous operations can race even on one thread."
+    },
+    {
+      "id": "javascript-backpressure",
+      "label": "backpressure",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-iterable",
+      "label": "iterable",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-iterator-protocol",
+      "label": "iterator protocol",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-symbol-iterator",
+      "label": "Symbol.iterator",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-arraybuffer",
+      "label": "ArrayBuffer",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-typed-array",
+        "javascript-dataview",
+        "javascript-sharedarraybuffer",
+        "javascript-atomics"
+      ]
+    },
+    {
+      "id": "javascript-dataview",
+      "label": "DataView",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-typed-array",
+        "javascript-arraybuffer",
+        "javascript-sharedarraybuffer",
+        "javascript-atomics"
+      ]
+    },
+    {
+      "id": "javascript-sharedarraybuffer",
+      "label": "SharedArrayBuffer",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-typed-array",
+        "javascript-arraybuffer",
+        "javascript-dataview",
+        "javascript-atomics"
+      ]
+    },
+    {
+      "id": "javascript-atomics",
+      "label": "Atomics",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-typed-array",
+        "javascript-arraybuffer",
+        "javascript-dataview",
+        "javascript-sharedarraybuffer"
+      ]
+    },
+    {
+      "id": "javascript-proxy",
+      "label": "Proxy",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-reflect",
+      "label": "Reflect",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-property-lookup",
+      "label": "property lookup",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-prototype-chain",
+        "javascript-class",
+        "javascript-this-binding"
+      ]
+    },
+    {
+      "id": "javascript-enumerable-property",
+      "label": "enumerable property",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-prototype-pollution",
+      "label": "prototype pollution",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-module-scope",
+      "label": "module scope",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-tree-shaking",
+      "label": "tree shaking",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-es-module",
+        "javascript-dynamic-import",
+        "javascript-commonjs"
+      ]
+    },
+    {
+      "id": "javascript-bundling",
+      "label": "bundling",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-transpilation",
+      "label": "transpilation",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-source-map",
+      "label": "source map",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-jit-compilation",
+      "label": "JIT compilation",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-hidden-class",
+        "javascript-inline-cache",
+        "javascript-deoptimization"
+      ]
+    },
+    {
+      "id": "javascript-hidden-class",
+      "label": "hidden class",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-jit-compilation",
+        "javascript-inline-cache",
+        "javascript-deoptimization"
+      ]
+    },
+    {
+      "id": "javascript-inline-cache",
+      "label": "inline cache",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-jit-compilation",
+        "javascript-hidden-class",
+        "javascript-deoptimization"
+      ]
+    },
+    {
+      "id": "javascript-deoptimization",
+      "label": "deoptimization",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-jit-compilation",
+        "javascript-hidden-class",
+        "javascript-inline-cache"
+      ]
+    },
+    {
+      "id": "javascript-dom",
+      "label": "DOM",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-bom",
+      "label": "BOM",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-event-bubbling",
+      "label": "event bubbling",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-dom-query",
+        "javascript-dom-creation",
+        "javascript-event-delegation",
+        "javascript-mutationobserver"
+      ]
+    },
+    {
+      "id": "javascript-event-capturing",
+      "label": "event capturing",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-preventdefault",
+      "label": "preventDefault",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-stoppropagation",
+      "label": "stopPropagation",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-cors",
+      "label": "CORS",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-same-origin-policy",
+      "label": "same-origin policy",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-websocket",
+      "label": "WebSocket",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-server-sent-events",
+      "label": "Server-Sent Events",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-indexeddb",
+      "label": "IndexedDB",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-sessionstorage",
+      "label": "sessionStorage",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-service-worker",
+      "label": "Service Worker",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-webassembly",
+      "label": "WebAssembly",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-shadow-dom",
+      "label": "Shadow DOM",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-custom-element",
+      "label": "custom element",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-resizeobserver",
+      "label": "ResizeObserver",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-layout-thrashing",
+      "label": "layout thrashing",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-debounce",
+      "label": "debounce",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-throttle",
+      "label": "throttle",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-userscript",
+      "label": "userscript",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-tampermonkey",
+        "javascript-gm-setvalue",
+        "javascript-gm-xmlhttprequest"
+      ]
+    },
+    {
+      "id": "javascript-tampermonkey",
+      "label": "Tampermonkey",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-userscript",
+        "javascript-gm-setvalue",
+        "javascript-gm-xmlhttprequest"
+      ]
+    },
+    {
+      "id": "javascript-gm-setvalue",
+      "label": "GM.setValue",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-userscript",
+        "javascript-tampermonkey",
+        "javascript-gm-xmlhttprequest"
+      ]
+    },
+    {
+      "id": "javascript-gm-xmlhttprequest",
+      "label": "GM.xmlHttpRequest",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [],
+      "related_ids": [
+        "javascript-userscript",
+        "javascript-tampermonkey",
+        "javascript-gm-setvalue"
+      ]
+    },
+    {
+      "id": "javascript-node-event-loop",
+      "label": "Node event loop",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-buffer",
+      "label": "Buffer",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-node-streams",
+      "label": "Node streams",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-eventemitter",
+      "label": "EventEmitter",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-worker-threads",
+      "label": "worker_threads",
+      "grade": 3,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    },
+    {
+      "id": "javascript-child-process",
+      "label": "child_process",
+      "grade": 2,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "MDN JavaScript Guide",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+      "coverage": "Reference for language semantics; editorially selected recall fragments, not a full survey."
+    },
+    {
+      "name": "MDN Web APIs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API",
+      "coverage": "Browser APIs selected for practical JavaScript and userscript development."
+    },
+    {
+      "name": "Node.js documentation",
+      "url": "https://nodejs.org/api/",
+      "coverage": "Runtime ecosystem recognition; not an exhaustive survey."
+    }
+  ]
+}
