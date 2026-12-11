@@ -11,7 +11,7 @@
       "aliases": [
         "torch.tensor"
       ],
-      "description": "The central multidimensional numerical object carries shape, data type and device information; models transform tensors and autograd can track their operations.\n\n```python\nimport torch\nx = torch.randn(32, 128, dtype=torch.float32)\nprint(x.shape, x.dtype, x.device)\n```",
+      "description": "A batch of images, a layer's weights and the gradient of those weights can all be tensors. The same array abstraction carries shape, numerical type and location (CPU or GPU); unlike a plain NumPy array, it can participate in automatic differentiation.\n\n```python\nimport torch\nx = torch.randn(32, 128, dtype=torch.float32)\nprint(x.shape, x.dtype, x.device)\n```",
       "related_ids": [
         "python-pytorch-device-placement",
         "python-pytorch-view-and-reshape",
@@ -26,7 +26,7 @@
       "scope": "Python.PyTorch",
       "category": "Tensor semantics",
       "aliases": [],
-      "description": "Model parameters, input tensors and relevant labels must be placed compatibly.\n\n```python\ndevice = torch.device('cuda' if torch.cuda.is_available() else 'cpu')\nx = torch.randn(32, 128, device=device)\n```",
+      "description": "Moving a model to the GPU isn't enough if the incoming image batch remains in CPU memory. Place tensors and parameters on compatible devices; transfers cost time and may erase acceleration gains for small workloads.\n\n```python\ndevice = torch.device('cuda' if torch.cuda.is_available() else 'cpu')\nx = torch.randn(32, 128, device=device)\n```",
       "related_ids": [
         "python-pytorch-torch-tensor",
         "python-pytorch-view-and-reshape",
@@ -41,7 +41,7 @@
       "scope": "Python.PyTorch",
       "category": "Tensor semantics",
       "aliases": [],
-      "description": "view requires compatible strides; reshape may allocate a copy.\n\n```python\nx = torch.randn(2, 3, 4).transpose(1, 2)\ny = x.reshape(2, -1) # may copy if non-contiguous\n```",
+      "description": "A convolution might produce (batch, channels, height, width), but a dense layer expects a feature vector per image. reshape can flatten those dimensions. view requires compatible memory strides, whereas reshape can silently make a copy when needed.\n\n```python\nx = torch.randn(2, 3, 4).transpose(1, 2)\ny = x.reshape(2, -1) # may copy if non-contiguous\n```",
       "related_ids": [
         "python-pytorch-torch-tensor",
         "python-pytorch-device-placement",
@@ -56,7 +56,7 @@
       "scope": "Python.PyTorch",
       "category": "Tensor semantics",
       "aliases": [],
-      "description": "Reorder tensor axes without necessarily copying storage, commonly to convert between image layouts expected by different kernels.\n\n```python\nx = torch.randn(16, 32, 32, 3) # NHWC\nx = x.permute(0, 3, 1, 2) # NCHW\n```",
+      "description": "An image with shape (batch, height, width, channels) can be incompatible with a convolution expecting channels first. permute changes which axis each index addresses without rearranging all storage. A subsequent kernel may still require contiguous layout.\n\n```python\nx = torch.randn(16, 32, 32, 3) # NHWC\nx = x.permute(0, 3, 1, 2) # NCHW\n```",
       "related_ids": [
         "python-pytorch-torch-tensor",
         "python-pytorch-device-placement",
@@ -71,7 +71,7 @@
       "scope": "Python.PyTorch",
       "category": "Tensor semantics",
       "aliases": [],
-      "description": "Apply operations across compatible dimensions without manually duplicating smaller tensors.\n\n```python\nx = torch.randn(32, 128)\nbias = torch.randn(128)\ny = x + bias\n```",
+      "description": "To give every row in a 32-by-128 feature matrix the same 128 learned biases, use a length-128 tensor rather than constructing 32 identical copies. Trailing dimensions align when equal or one is 1.\n\n```python\nx = torch.randn(32, 128)\nbias = torch.randn(128)\ny = x + bias\n```",
       "related_ids": [
         "python-pytorch-torch-tensor",
         "python-pytorch-device-placement",
@@ -86,7 +86,7 @@
       "scope": "Python.PyTorch",
       "category": "Tensor semantics",
       "aliases": [],
-      "description": "Specify tensor contractions using named axes, making batched matrix multiplication and attention relationships explicit.\n\n```python\nq = torch.randn(2, 4, 8); k = torch.randn(2, 5, 8)\nscores = torch.einsum('bqd,bkd->bqk', q, k)\n```"
+      "description": "Suppose each query token must be compared to every key token. Label query position q, key position k and feature d; summing over d leaves one score per (q,k). The equation string is a compact description of which dimensions interact and which survive.\n\n```python\nq = torch.randn(2, 4, 8); k = torch.randn(2, 5, 8)\nscores = torch.einsum('bqd,bkd->bqk', q, k)\n```"
     },
     {
       "id": "python-pytorch-gather",
@@ -95,7 +95,7 @@
       "scope": "Python.PyTorch",
       "category": "Tensor semantics",
       "aliases": [],
-      "description": "Select values along an axis using an index tensor, for example retrieving each sample's score for its target class.\n\n```python\nlogits = torch.randn(4, 10)\nlabels = torch.tensor([1,2,3,4])\nchosen = logits.gather(1, labels[:,None]).squeeze(1)\n```"
+      "description": "A classifier produces ten scores for each image, but each image has a different correct class. gather lets us retrieve precisely those per-row scores using a vector of class indices, without a Python loop.\n\n```python\nlogits = torch.randn(4, 10)\nlabels = torch.tensor([1,2,3,4])\nchosen = logits.gather(1, labels[:,None]).squeeze(1)\n```"
     },
     {
       "id": "python-pytorch-tensor-detachment",
@@ -106,7 +106,7 @@
       "aliases": [
         "detach"
       ],
-      "description": "Create a tensor disconnected from its previous autograd history; it can still share storage with the original.\n\n```python\nx = torch.tensor([2.], requires_grad=True)\ny = (x*x).detach() # no gradient history for y\n```",
+      "description": "When using a model's output as a fixed target for another calculation, you may not want gradients flowing back into the producing model. detach cuts that connection without necessarily copying the values; modifying shared storage can still matter.\n\n```python\nx = torch.tensor([2.], requires_grad=True)\ny = (x*x).detach() # no gradient history for y\n```",
       "related_ids": [
         "python-pytorch-autograd",
         "python-pytorch-gradient-accumulation",
@@ -121,7 +121,7 @@
       "scope": "Python.PyTorch",
       "category": "Tensor semantics",
       "aliases": [],
-      "description": "Exchange CPU arrays with NumPy, often sharing memory; detach gradient-tracked tensors and move GPU tensors to CPU before conversion.\n\n```python\na = np.array([1.,2.], dtype=np.float32)\nx = torch.from_numpy(a) # shares CPU memory\nb = x.detach().cpu().numpy()\n```"
+      "description": "You may want to preprocess a NumPy array or plot a model's outputs without serializing data through lists. CPU NumPy arrays and PyTorch tensors can share their backing memory; GPU tensors must first come back to CPU, and gradient-tracked tensors generally need detaching.\n\n```python\na = np.array([1.,2.], dtype=np.float32)\nx = torch.from_numpy(a) # shares CPU memory\nb = x.detach().cpu().numpy()\n```"
     },
     {
       "id": "python-pytorch-autograd",
@@ -132,7 +132,7 @@
       "aliases": [
         "torch.autograd"
       ],
-      "description": "Record differentiable operations during the forward computation and apply the chain rule backward to compute gradients automatically.\n\n```python\nx = torch.tensor(3., requires_grad=True)\ny = x*x + 2*x\ny.backward()\nprint(x.grad) # tensor(8.)\n```",
+      "description": "Write the forward calculation as ordinary tensor operations, and PyTorch can discover the derivative of the final loss with respect to each participating weight. backward follows the recorded graph in reverse, applying the chain rule. In the scalar example we can verify the gradient by hand.\n\n```python\nx = torch.tensor(3., requires_grad=True)\ny = x*x + 2*x\ny.backward()\nprint(x.grad) # tensor(8.)\n```",
       "related_ids": [
         "python-pytorch-gradient-accumulation",
         "python-pytorch-leaf-tensor",
@@ -147,7 +147,7 @@
       "scope": "Python.PyTorch",
       "category": "Autograd and training",
       "aliases": [],
-      "description": "backward adds into leaf .grad; clear gradients at optimizer boundaries, or accumulate intentionally.\n\n```python\nx = torch.tensor(2., requires_grad=True)\n(x*x).backward()\n(x*x).backward()\nprint(x.grad) # tensor(8.)\n```",
+      "description": "If a large batch will not fit in memory, split it into smaller forward/backward passes and add their gradients before one optimizer update. backward adds to existing leaf gradients, so forgetting to clear them can accidentally combine unrelated training steps. Scale microbatch losses appropriately when emulating a larger batch.\n\n```python\nx = torch.tensor(2., requires_grad=True)\n(x*x).backward()\n(x*x).backward()\nprint(x.grad) # tensor(8.)\n```",
       "related_ids": [
         "python-pytorch-autograd",
         "python-pytorch-leaf-tensor",
@@ -164,7 +164,7 @@
       "aliases": [
         "torch.nn.Module"
       ],
-      "description": "The standard building block for neural networks: groups learnable parameters and child layers, defines the forward computation, and exposes device, training-mode and serialization operations.\n\n```python\nfrom torch import nn\nclass MLP(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.net = nn.Sequential(nn.Linear(128,64), nn.ReLU(), nn.Linear(64,10))\n    def forward(self,x): return self.net(x)\n```"
+      "description": "Think of a neural network as a tree of reusable transformations, each potentially owning learnable parameters. nn.Module makes that structure explicit: define how inputs flow through child layers, and PyTorch can find their weights, move the tree to a device and switch it between training and inference.\n\n```python\nfrom torch import nn\nclass MLP(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.net = nn.Sequential(nn.Linear(128,64), nn.ReLU(), nn.Linear(64,10))\n    def forward(self,x): return self.net(x)\n```"
     },
     {
       "id": "python-pytorch-training-step",
@@ -175,7 +175,7 @@
       "aliases": [
         "training loop"
       ],
-      "description": "One optimizer update: clear gradients, forward, compute loss, backward, update.\n\n```python\nmodel.train()\noptimizer.zero_grad(set_to_none=True)\nlogits = model(x)\nloss = criterion(logits, y)\nloss.backward()\noptimizer.step()\n```",
+      "description": "A model makes a prediction, a loss measures how wrong it was, backward discovers how changing weights would change that error, and the optimizer takes a step. Clearing old gradients first prevents earlier steps from contaminating the current update. These five operations are the core of most training loops.\n\n```python\nmodel.train()\noptimizer.zero_grad(set_to_none=True)\nlogits = model(x)\nloss = criterion(logits, y)\nloss.backward()\noptimizer.step()\n```",
       "related_ids": [
         "python-pytorch-crossentropyloss",
         "python-pytorch-adamw",
@@ -190,7 +190,7 @@
       "scope": "Python.PyTorch",
       "category": "Autograd and training",
       "aliases": [],
-      "description": "For ordinary multiclass classification pass raw logits and integer class indices; do not pre-softmax.\n\n```python\nlogits = torch.randn(32,10, requires_grad=True)\ny = torch.randint(0,10,(32,))\nloss = torch.nn.functional.cross_entropy(logits,y)\nloss.backward() # raw logits, not softmax\n```",
+      "description": "A classifier may assign ten raw scores to an image. Cross-entropy makes the loss large when the correct class receives little probability. Pass raw logits and integer class labels: PyTorch combines log-softmax and the target loss internally for numerical stability.\n\n```python\nlogits = torch.randn(32,10, requires_grad=True)\ny = torch.randint(0,10,(32,))\nloss = torch.nn.functional.cross_entropy(logits,y)\nloss.backward() # raw logits, not softmax\n```",
       "related_ids": [
         "python-pytorch-training-step",
         "python-pytorch-adamw",
@@ -205,7 +205,7 @@
       "scope": "Python.PyTorch",
       "category": "Autograd and training",
       "aliases": [],
-      "description": "Update parameters using adaptive gradient statistics with decoupled weight decay, a common optimizer for neural networks.\n\n```python\noptimizer = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.01)\n```",
+      "description": "Different weights can have gradients with very different scales. AdamW tracks recent gradient statistics to adapt updates per parameter while applying weight decay separately. This is distinct from simply adding an L2 term to Adam's gradient.\n\n```python\noptimizer = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.01)\n```",
       "related_ids": [
         "python-pytorch-training-step",
         "python-pytorch-crossentropyloss",
@@ -222,7 +222,7 @@
       "aliases": [
         "torch.inference_mode"
       ],
-      "description": "eval changes layer behavior; inference_mode disables autograd bookkeeping. They solve different problems.\n\n```python\nmodel.eval()\nwith torch.inference_mode():\n    prediction = model(x).argmax(dim=-1)\n```",
+      "description": "When deploying a trained network, you generally don't need to build a gradient graph. inference_mode avoids that work; model.eval separately disables training-specific behavior such as random Dropout. One does not substitute for the other.\n\n```python\nmodel.eval()\nwith torch.inference_mode():\n    prediction = model(x).argmax(dim=-1)\n```",
       "related_ids": [
         "python-pytorch-evaluation-mode",
         "python-pytorch-dropout",
@@ -237,7 +237,7 @@
       "scope": "Python.PyTorch",
       "category": "Autograd and training",
       "aliases": [],
-      "description": "Group dataset samples into batches and optionally shuffle or load them concurrently so the training loop receives prepared inputs.\n\n```python\nfrom torch.utils.data import TensorDataset, DataLoader\nloader = DataLoader(TensorDataset(X,y), batch_size=32, shuffle=True)\nfor xb,yb in loader: train_step(xb,yb)\n```"
+      "description": "A model consumes tensors in batches, while the underlying dataset may be individual images on disk. DataLoader bridges those representations and can shuffle examples and prepare batches using worker processes. This separates the learning algorithm from the mechanics of feeding it.\n\n```python\nfrom torch.utils.data import TensorDataset, DataLoader\nloader = DataLoader(TensorDataset(X,y), batch_size=32, shuffle=True)\nfor xb,yb in loader: train_step(xb,yb)\n```"
     },
     {
       "id": "python-pytorch-mixed-precision",
@@ -249,7 +249,7 @@
         "autocast",
         "GradScaler"
       ],
-      "description": "Run suitable operations at lower precision to reduce memory and improve throughput; gradient scaling helps prevent FP16 gradient underflow.\n\n```python\n# CUDA FP16 training\nscaler = torch.amp.GradScaler('cuda')\noptimizer.zero_grad(set_to_none=True)\nwith torch.autocast('cuda',dtype=torch.float16):\n    loss = criterion(model(x),y)\nscaler.scale(loss).backward()\nscaler.step(optimizer)\nscaler.update()\n```"
+      "description": "A model might be limited by GPU memory rather than arithmetic. autocast uses lower precision where suitable, and GradScaler protects small FP16 gradients during training. Scaling must be undone before the actual parameter update; the scaler handles that workflow.\n\n```python\n# CUDA FP16 training\nscaler = torch.amp.GradScaler('cuda')\noptimizer.zero_grad(set_to_none=True)\nwith torch.autocast('cuda',dtype=torch.float16):\n    loss = criterion(model(x),y)\nscaler.scale(loss).backward()\nscaler.step(optimizer)\nscaler.update()\n```"
     },
     {
       "id": "python-pytorch-gradient-clipping",
@@ -258,7 +258,7 @@
       "scope": "Python.PyTorch",
       "category": "Autograd and training",
       "aliases": [],
-      "description": "Limit the combined gradient norm before updating parameters to reduce damage from unusually large gradients.\n\n```python\nloss.backward()\ntorch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)\noptimizer.step()\n```",
+      "description": "One unusual batch can produce enormous gradients and destabilize an otherwise sensible training run. Clip the joint gradient norm after backward and before the optimizer step to limit the size of that update. This controls magnitude, not the underlying cause.\n\n```python\nloss.backward()\ntorch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)\noptimizer.step()\n```",
       "related_ids": [
         "python-pytorch-training-step",
         "python-pytorch-crossentropyloss",
@@ -276,7 +276,7 @@
         "torch.save",
         "torch.load"
       ],
-      "description": "Persist a model's parameter and buffer state for later loading; resuming training exactly also requires optimizer and other training state.\n\n```python\ntorch.save(model.state_dict(), 'weights.pt')\nmodel.load_state_dict(torch.load('weights.pt', weights_only=True, map_location='cpu'))\n```"
+      "description": "Weights learned over hours of training are simply persistent numerical state. state_dict captures a module's parameters and buffers so they can be restored into matching architecture. To resume training rather than just inference, save optimizer, scheduler and relevant random/progress state too.\n\n```python\ntorch.save(model.state_dict(), 'weights.pt')\nmodel.load_state_dict(torch.load('weights.pt', weights_only=True, map_location='cpu'))\n```"
     },
     {
       "id": "python-pytorch-conv2d",
@@ -285,7 +285,7 @@
       "scope": "Python.PyTorch",
       "category": "Models and performance",
       "aliases": [],
-      "description": "Apply learned spatial filters across image-like tensors, extracting local features while sharing weights across positions.\n\n```python\nconv = torch.nn.Conv2d(3,64,kernel_size=3,padding=1)\nx = torch.randn(8,3,32,32)\nprint(conv(x).shape) # (8,64,32,32)\n```"
+      "description": "A useful edge detector should recognize an edge wherever it appears in an image. Conv2d slides the same learned local filters across the image, producing feature maps rather than learning a separate detector for every location.\n\n```python\nconv = torch.nn.Conv2d(3,64,kernel_size=3,padding=1)\nx = torch.randn(8,3,32,32)\nprint(conv(x).shape) # (8,64,32,32)\n```"
     },
     {
       "id": "python-pytorch-embedding",
@@ -294,7 +294,7 @@
       "scope": "Python.PyTorch",
       "category": "Models and performance",
       "aliases": [],
-      "description": "Look up a learned vector for each discrete integer ID, turning tokens or categories into continuous representations.\n\n```python\nembedding = torch.nn.Embedding(10000,128)\nids = torch.randint(0,10000,(8,32))\nx = embedding(ids) # (8,32,128)\n```"
+      "description": "Token IDs such as 17 and 93 are arbitrary labels, not meaningful numerical distances. An embedding table gives each ID its own learned vector; gradient updates can move vectors toward useful relationships for the task.\n\n```python\nembedding = torch.nn.Embedding(10000,128)\nids = torch.randint(0,10000,(8,32))\nx = embedding(ids) # (8,32,128)\n```"
     },
     {
       "id": "python-pytorch-scaled-dot-product-attention",
@@ -305,7 +305,7 @@
       "aliases": [
         "scaled_dot_product_attention"
       ],
-      "description": "Compute query-key similarities, scale and normalize them, then use the resulting weights to combine value vectors; a causal mask prevents access to future tokens.\n\n```python\nimport torch.nn.functional as F\nq,k,v = [torch.randn(2,4,32,64) for _ in range(3)]\ny = F.scaled_dot_product_attention(q,k,v,is_causal=True)\n```"
+      "description": "For each query token, compare its vector with every allowed key, scale the similarities and convert them into weights. Use those weights to mix the corresponding value vectors. A causal mask stops a token from reading later positions; the output is a context-dependent mixture rather than a fixed lookup.\n\n```python\nimport torch.nn.functional as F\nq,k,v = [torch.randn(2,4,32,64) for _ in range(3)]\ny = F.scaled_dot_product_attention(q,k,v,is_causal=True)\n```"
     },
     {
       "id": "python-pytorch-layernorm",
@@ -314,7 +314,7 @@
       "scope": "Python.PyTorch",
       "category": "Models and performance",
       "aliases": [],
-      "description": "Normalize each sample across specified feature dimensions and apply learnable scaling and bias; useful in transformer blocks.\n\n```python\nnorm = torch.nn.LayerNorm(128)\ny = norm(torch.randn(8,32,128))\n```"
+      "description": "A transformer token carries a vector of features whose magnitudes can drift between layers. LayerNorm normalizes the selected features within each example, then learns a scale and offset. Unlike BatchNorm, it doesn't require statistics across the current batch.\n\n```python\nnorm = torch.nn.LayerNorm(128)\ny = norm(torch.randn(8,32,128))\n```"
     },
     {
       "id": "python-pytorch-torch-compile",
@@ -323,7 +323,7 @@
       "scope": "Python.PyTorch",
       "category": "Models and performance",
       "aliases": [],
-      "description": "Ask PyTorch to capture and optimize portions of a model's execution, potentially fusing operations and reducing dispatch overhead.\n\n```python\ncompiled = torch.compile(model)\ny = compiled(x) # first calls can include compilation\n```",
+      "description": "Eager PyTorch may dispatch many small GPU operations individually. Compilation can capture compatible regions and combine or optimize their execution, reducing launch overhead. The first call may be slower, and data-dependent Python behavior can break captured graphs.\n\n```python\ncompiled = torch.compile(model)\ny = compiled(x) # first calls can include compilation\n```",
       "related_ids": [
         "python-pytorch-torchdynamo",
         "python-pytorch-torchinductor",
@@ -338,7 +338,7 @@
       "scope": "Python.PyTorch",
       "category": "Models and performance",
       "aliases": [],
-      "description": "GPU launches are asynchronous; CPU wall-clock timing without synchronization can measure dispatch rather than execution.\n\n```python\ntorch.cuda.synchronize()\nt0 = time.perf_counter()\ny = model(x)\ntorch.cuda.synchronize()\nprint(time.perf_counter()-t0)\n```"
+      "description": "If you time a GPU operation from Python without waiting for completion, you may only measure how quickly the command was queued. Synchronize before and after the measured region (or use CUDA events) when comparing actual execution time.\n\n```python\ntorch.cuda.synchronize()\nt0 = time.perf_counter()\ny = model(x)\ntorch.cuda.synchronize()\nprint(time.perf_counter()-t0)\n```"
     },
     {
       "id": "python-pytorch-profiler",
@@ -347,7 +347,7 @@
       "scope": "Python.PyTorch",
       "category": "Models and performance",
       "aliases": [],
-      "description": "Measure which operators consume execution time and other resources instead of guessing where performance is lost.\n\n```python\nwith torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU]) as prof:\n    y = model(x)\nprint(prof.key_averages().table(sort_by='self_cpu_time_total'))\n```"
+      "description": "A slow training step could be waiting for data, launching too many small kernels, or spending time in one enormous matrix multiplication. Profiling exposes the operations and timings so you can distinguish these mechanisms before optimizing.\n\n```python\nwith torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU]) as prof:\n    y = model(x)\nprint(prof.key_averages().table(sort_by='self_cpu_time_total'))\n```"
     },
     {
       "id": "python-pytorch-distributed-data-parallel",
@@ -359,7 +359,7 @@
         "DistributedDataParallel",
         "DDP"
       ],
-      "description": "Run a replica of the model on each participating process, process different data batches, and synchronize gradients so replicas stay aligned during training.\n\n```python\n# One process per GPU; launch with torchrun\nimport os\nimport torch.distributed as dist\nfrom torch.nn.parallel import DistributedDataParallel as DDP\nrank = int(os.environ['LOCAL_RANK'])\ntorch.cuda.set_device(rank)\ndist.init_process_group('nccl')\nmodel = DDP(model.to(rank), device_ids=[rank])\n# Use DistributedSampler and call sampler.set_epoch(epoch).\n```",
+      "description": "Suppose training takes ten hours on one GPU and you have four. Give each a complete copy of the network and a different portion of the training data; combine their gradients before the replicas update. This parallelizes work on examples, not the model's storage. If the model itself won't fit on one GPU, investigate FSDP or tensor parallelism.\n\n```python\n# One process per GPU; launch with torchrun\nimport os\nimport torch.distributed as dist\nfrom torch.nn.parallel import DistributedDataParallel as DDP\nrank = int(os.environ['LOCAL_RANK'])\ntorch.cuda.set_device(rank)\ndist.init_process_group('nccl')\nmodel = DDP(model.to(rank), device_ids=[rank])\n# Use DistributedSampler and call sampler.set_epoch(epoch).\n```",
       "related_ids": [
         "python-pytorch-all-reduce",
         "python-pytorch-nccl",

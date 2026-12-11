@@ -12,7 +12,7 @@
         "np.ndarray",
         "numpy array"
       ],
-      "description": "Represent multidimensional homogeneous numerical data with explicit shape, element type and memory strides.\n\n```python\nimport numpy as np\nx = np.array([[1, 2], [3, 4]], dtype=np.float32)\nprint(x.shape, x.dtype, x.strides)\n```",
+      "description": "A Python list of lists doesn't expose a uniform numeric memory layout to a fast kernel. An ndarray couples a typed buffer with shape and stride information, so whole matrices or image batches can be manipulated as a single numerical object.\n\n```python\nimport numpy as np\nx = np.array([[1, 2], [3, 4]], dtype=np.float32)\nprint(x.shape, x.dtype, x.strides)\n```",
       "related_ids": [
         "python-numpy-dtype",
         "python-numpy-stride",
@@ -27,7 +27,7 @@
       "scope": "Python.NumPy",
       "category": "Arrays and shape",
       "aliases": [],
-      "description": "Reinterpret the dimensions of an array while preserving its element count; it may return a view or require a copy.\n\n```python\nx = np.arange(12).reshape(3, 4)\ny = x.reshape(2, -1)\n```",
+      "description": "Twelve numbers can represent three rows of four features or two rows of six without changing their sequence. reshape changes the grouping, not the order of values; incompatible storage layouts may require copying.\n\n```python\nx = np.arange(12).reshape(3, 4)\ny = x.reshape(2, -1)\n```",
       "related_ids": [
         "python-numpy-transpose",
         "python-numpy-newaxis",
@@ -42,7 +42,7 @@
       "scope": "Python.NumPy",
       "category": "Arrays and shape",
       "aliases": [],
-      "description": "Reorder axes, typically by changing strides rather than physically moving every element.\n\n```python\nx = np.arange(24).reshape(2, 3, 4)\ny = x.transpose(0, 2, 1)\n```",
+      "description": "Rows and columns can exchange their roles without physically moving the underlying values: change the strides that map indices to memory. This generalizes to any permutation of tensor axes.\n\n```python\nx = np.arange(24).reshape(2, 3, 4)\ny = x.transpose(0, 2, 1)\n```",
       "related_ids": [
         "python-numpy-reshape",
         "python-numpy-newaxis",
@@ -59,7 +59,7 @@
       "aliases": [
         "broadcast"
       ],
-      "description": "Compare shapes from the trailing dimension; dimensions must match or one must be 1.\n\n```python\nx = np.ones((4, 3))\nbias = np.array([1, 2, 3])\ny = x + bias # (4, 3)\n```",
+      "description": "Suppose you have 1,000 RGB images and want to subtract the same three channel averages from every pixel. Broadcasting avoids explicitly constructing another enormous array of repeated averages. Align dimensions from the right; each pair must match or one must be 1.\n\n```python\nx = np.ones((4, 3))\nbias = np.array([1, 2, 3])\ny = x + bias # (4, 3)\n```",
       "related_ids": [
         "python-numpy-reshape",
         "python-numpy-transpose",
@@ -76,7 +76,7 @@
       "aliases": [
         "np.newaxis"
       ],
-      "description": "Insert a length-one dimension so arrays can align for broadcasting, such as constructing every pairwise sum.\n\n```python\na = np.arange(3)[:, None]\nb = np.arange(4)[None, :]\nprint((a + b).shape) # (3, 4)\n```",
+      "description": "If you have three x-coordinates and four y-coordinates, you can produce all twelve pairwise sums without nested loops. Turn the first vector into a column and the second into a row by inserting length-one axes; broadcasting creates the grid.\n\n```python\na = np.arange(3)[:, None]\nb = np.arange(4)[None, :]\nprint((a + b).shape) # (3, 4)\n```",
       "related_ids": [
         "python-numpy-reshape",
         "python-numpy-transpose",
@@ -91,7 +91,7 @@
       "scope": "Python.NumPy",
       "category": "Arrays and shape",
       "aliases": [],
-      "description": "Select elements using a boolean condition, compacting matching values into a new array.\n\n```python\nx = np.array([-2, 0, 4, 5])\nprint(x[x > 0])\n```"
+      "description": "Want only readings above a sensor threshold? Build a boolean mask from the comparison, then use it to select values. Unlike where, this compacts the selected values and can change the array's shape.\n\n```python\nx = np.array([-2, 0, 4, 5])\nprint(x[x > 0])\n```"
     },
     {
       "id": "python-numpy-advanced-indexing",
@@ -100,7 +100,7 @@
       "scope": "Python.NumPy",
       "category": "Arrays and shape",
       "aliases": [],
-      "description": "Select specific coordinates using index arrays; paired index arrays do not automatically form a Cartesian product.\n\n```python\nx = np.arange(12).reshape(3, 4)\nprint(x[[0, 2], [1, 3]]) # paired coordinates\n```"
+      "description": "To retrieve values at scattered coordinates, supply arrays of row and column indices. Matching index positions select coordinate pairs, not every possible row/column combination; use np.ix_ when you want the Cartesian product.\n\n```python\nx = np.arange(12).reshape(3, 4)\nprint(x[[0, 2], [1, 3]]) # paired coordinates\n```"
     },
     {
       "id": "python-numpy-views-and-copies",
@@ -112,7 +112,7 @@
         "array view",
         "array copy"
       ],
-      "description": "Basic slicing usually shares storage; integer-array and boolean indexing create copies.\n\n```python\nx = np.arange(5)\nv = x[1:3]; v[0] = 99\nc = x[[1, 2]]; c[0] = -1\nprint(x) # [0, 99, 2, 3, 4]\n```",
+      "description": "A slice can behave like a window into a larger array: edit the window and the original changes. Fancy indexing instead creates a separate copy. Distinguishing these is essential when debugging accidental data mutation or memory usage.\n\n```python\nx = np.arange(5)\nv = x[1:3]; v[0] = 99\nc = x[[1, 2]]; c[0] = -1\nprint(x) # [0, 99, 2, 3, 4]\n```",
       "related_ids": [
         "python-numpy-ndarray",
         "python-numpy-dtype",
@@ -127,7 +127,7 @@
       "scope": "Python.NumPy",
       "category": "Arrays and shape",
       "aliases": [],
-      "description": "Obtain a predictable contiguous memory layout for native kernels or operations that require it.\n\n```python\nx = np.arange(12).reshape(3, 4).T\ny = np.ascontiguousarray(x)\nprint(x.strides, y.strides)\n```",
+      "description": "After transposing an array, neighboring logical elements may no longer be neighbors in memory. Some native libraries expect contiguous data; ascontiguousarray provides that layout, copying only when needed.\n\n```python\nx = np.arange(12).reshape(3, 4).T\ny = np.ascontiguousarray(x)\nprint(x.strides, y.strides)\n```",
       "related_ids": [
         "python-numpy-ndarray",
         "python-numpy-dtype",
@@ -142,7 +142,7 @@
       "scope": "Python.NumPy",
       "category": "Arrays and shape",
       "aliases": [],
-      "description": "Join arrays along an existing axis or introduce a new axis to group equally shaped arrays.\n\n```python\na = np.zeros((2, 3)); b = np.ones((2, 3))\nprint(np.concatenate([a,b], axis=0).shape) # (4,3)\nprint(np.stack([a,b], axis=0).shape) # (2,2,3)\n```"
+      "description": "If two batches each contain two images, concatenate makes a batch of four. Stack instead preserves the two batches as a new outer dimension. This distinction controls which axes later operations see.\n\n```python\na = np.zeros((2, 3)); b = np.ones((2, 3))\nprint(np.concatenate([a,b], axis=0).shape) # (4,3)\nprint(np.stack([a,b], axis=0).shape) # (2,2,3)\n```"
     },
     {
       "id": "python-numpy-axis-reduction",
@@ -153,7 +153,7 @@
       "aliases": [
         "keepdims"
       ],
-      "description": "The axis is removed unless keepdims retains it as a length-one dimension.\n\n```python\nx = np.arange(12).reshape(3, 4)\nmu = x.mean(axis=0, keepdims=True)\nprint((x-mu).shape)\n```",
+      "description": "A matrix can store one example per row and one feature per column. mean(axis=0) computes a mean per feature; keepdims retains a length-one batch axis so those means can be subtracted from the original matrix by broadcasting.\n\n```python\nx = np.arange(12).reshape(3, 4)\nmu = x.mean(axis=0, keepdims=True)\nprint((x-mu).shape)\n```",
       "related_ids": [
         "python-numpy-reshape",
         "python-numpy-transpose",
@@ -171,7 +171,7 @@
         "matmul",
         "np.matmul"
       ],
-      "description": "Contract the inner dimensions of matrices to implement linear transformations and batched numerical operations.\n\n```python\na = np.ones((8, 4)); b = np.ones((4, 3))\ny = a @ b # (8, 3)\n```",
+      "description": "A layer can transform each 4-feature input into three outputs using one 4-by-3 weight matrix. Multiplication sums over the shared feature axis, leaving the batch axis and output feature axis.\n\n```python\na = np.ones((8, 4)); b = np.ones((4, 3))\ny = a @ b # (8, 3)\n```",
       "related_ids": [
         "python-numpy-einsum",
         "python-numpy-tensor-contraction",
@@ -187,7 +187,7 @@
       "aliases": [
         "np.einsum"
       ],
-      "description": "Named indices expose which axes are contracted and which survive; useful for recognizing attention and batched linear algebra.\n\n```python\nq = np.ones((2, 4, 8)); k = np.ones((2, 5, 8))\nscores = np.einsum('bqd,bkd->bqk', q, k) # (2,4,5)\n```",
+      "description": "Rather than memorizing a different tensor operation for each shape, label the axes and specify which labels survive. In the snippet d disappears through summation while b,q,k remain; this computes all query-key dot products within each batch.\n\n```python\nq = np.ones((2, 4, 8)); k = np.ones((2, 5, 8))\nscores = np.einsum('bqd,bkd->bqk', q, k) # (2,4,5)\n```",
       "related_ids": [
         "python-numpy-matrix-multiplication",
         "python-numpy-tensor-contraction",
@@ -201,7 +201,7 @@
       "scope": "Python.NumPy",
       "category": "Numerical operations",
       "aliases": [],
-      "description": "Express elementwise work as whole-array operations so compiled numerical kernels perform the iteration.\n\n```python\nx = np.arange(1000, dtype=float)\ny = np.sin(x) ** 2 + np.cos(x) ** 2\n```"
+      "description": "A million Python-loop iterations incur interpreter overhead even for simple arithmetic. Express the operation on an entire numeric array so compiled loops perform the repeated work; this may also enable SIMD, although temporary arrays still cost memory.\n\n```python\nx = np.arange(1000, dtype=float)\ny = np.sin(x) ** 2 + np.cos(x) ** 2\n```"
     },
     {
       "id": "python-numpy-where",
@@ -210,7 +210,7 @@
       "scope": "Python.NumPy",
       "category": "Numerical operations",
       "aliases": [],
-      "description": "Choose values elementwise according to a condition, avoiding an explicit Python loop.\n\n```python\nx = np.array([-1, 2, -3])\ny = np.where(x > 0, x, 0)\n```"
+      "description": "If negative readings should become zero but the array must retain its shape, choose an output at every position using a condition. Boolean indexing would instead remove elements and lose their positions.\n\n```python\nx = np.array([-1, 2, -3])\ny = np.where(x > 0, x, 0)\n```"
     },
     {
       "id": "python-numpy-argmax",
@@ -219,7 +219,7 @@
       "scope": "Python.NumPy",
       "category": "Numerical operations",
       "aliases": [],
-      "description": "Return the position of the largest element along an axis, such as the predicted class for each sample.\n\n```python\nscores = np.array([[.1,.9],[.8,.2]])\nlabels = scores.argmax(axis=-1)\n```"
+      "description": "A classifier's score matrix has one row per sample and one column per class. argmax on the class axis returns the winning class index for every sample, rather than a single maximum over the entire batch.\n\n```python\nscores = np.array([[.1,.9],[.8,.2]])\nlabels = scores.argmax(axis=-1)\n```"
     },
     {
       "id": "python-numpy-stable-softmax",
@@ -228,7 +228,7 @@
       "scope": "Python.NumPy",
       "category": "Numerical operations",
       "aliases": [],
-      "description": "Convert logits into probabilities after subtracting their maximum to avoid unnecessary exponential overflow.\n\n```python\nz = np.array([[1000.,1001.,1002.]])\ne = np.exp(z-z.max(axis=-1, keepdims=True))\np = e/e.sum(axis=-1, keepdims=True)\n```",
+      "description": "The values exp(1000) and exp(1001) overflow even though their ratio is perfectly meaningful. Subtract the maximum logit before exponentiating; the shared factor cancels when normalizing, preserving probabilities without the overflow.\n\n```python\nz = np.array([[1000.,1001.,1002.]])\ne = np.exp(z-z.max(axis=-1, keepdims=True))\np = e/e.sum(axis=-1, keepdims=True)\n```",
       "related_ids": [
         "python-numpy-normalization",
         "python-numpy-numerical-stability",
@@ -242,7 +242,7 @@
       "scope": "Python.NumPy",
       "category": "Numerical operations",
       "aliases": [],
-      "description": "Center and scale features to comparable ranges using statistics computed along the desired axis.\n\n```python\nx = np.array([[1.,2.],[3.,4.]])\nz = (x-x.mean(0))/(x.std(0)+1e-8)\n```",
+      "description": "Features measured in dollars and millimeters may have radically different scales. Subtract each feature's mean and divide by its standard deviation so their magnitudes are comparable. For ML, learn those statistics from training data and reuse them on validation/test data.\n\n```python\nx = np.array([[1.,2.],[3.,4.]])\nz = (x-x.mean(0))/(x.std(0)+1e-8)\n```",
       "related_ids": [
         "python-numpy-stable-softmax",
         "python-numpy-numerical-stability",
@@ -258,7 +258,7 @@
       "aliases": [
         "default_rng"
       ],
-      "description": "Use an explicit pseudorandom generator for reproducible sampling without relying on global random state.\n\n```python\nrng = np.random.default_rng(42)\nx = rng.normal(size=(32, 128))\n```"
+      "description": "Reproducible experiments need control over sampling, not a hidden global random stream. Create an explicit generator with a seed and pass it to the parts of the experiment that draw random values.\n\n```python\nrng = np.random.default_rng(42)\nx = rng.normal(size=(32, 128))\n```"
     },
     {
       "id": "python-numpy-linear-solve",
@@ -267,7 +267,7 @@
       "scope": "Python.NumPy",
       "category": "Numerical operations",
       "aliases": [],
-      "description": "Solve a system of linear equations directly instead of computing and multiplying by an explicit matrix inverse.\n\n```python\nA = np.array([[3.,1.],[1.,2.]])\nb = np.array([9.,8.])\nx = np.linalg.solve(A,b)\n```"
+      "description": "If Ax=b describes a physical equilibrium or a regression subproblem, you want x, not necessarily the entire inverse of A. A direct solver generally avoids needless computation and is numerically preferable to forming inv(A) @ b.\n\n```python\nA = np.array([[3.,1.],[1.,2.]])\nb = np.array([9.,8.])\nx = np.linalg.solve(A,b)\n```"
     },
     {
       "id": "python-numpy-svd",
@@ -276,7 +276,7 @@
       "scope": "Python.NumPy",
       "category": "Numerical operations",
       "aliases": [],
-      "description": "Factor a matrix into singular vectors and singular values, useful for low-rank approximation and numerical analysis.\n\n```python\nU, s, Vh = np.linalg.svd(A, full_matrices=False)\nreconstructed = (U*s) @ Vh\n```"
+      "description": "A matrix can be decomposed into orthogonal input/output directions and singular values measuring how strongly each direction is transformed. Keeping only the largest singular values gives a lower-rank approximation; this explains its use in compression and dimensionality reduction.\n\n```python\nU, s, Vh = np.linalg.svd(A, full_matrices=False)\nreconstructed = (U*s) @ Vh\n```"
     },
     {
       "id": "python-numpy-memory-mapping",
@@ -285,7 +285,7 @@
       "scope": "Python.NumPy",
       "category": "Numerical operations",
       "aliases": [],
-      "description": "Access slices of a large on-disk array without eagerly loading the entire file into RAM.\n\n```python\nx = np.load('features.npy', mmap_mode='r')\nbatch = x[:128]\n```"
+      "description": "A feature dataset can be larger than available RAM even though you only train on a few examples at once. Memory-map the file and slice it normally; the operating system brings required pages into memory on demand.\n\n```python\nx = np.load('features.npy', mmap_mode='r')\nbatch = x[:128]\n```"
     },
     {
       "id": "python-numpy-numpy",

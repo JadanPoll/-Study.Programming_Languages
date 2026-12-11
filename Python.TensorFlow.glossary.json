@@ -11,7 +11,7 @@
       "aliases": [
         "tf.constant"
       ],
-      "description": "Represent multidimensional numerical values with shape and data type; ordinary tensors are immutable.\n\n```python\nimport tensorflow as tf\nx = tf.constant([[1.,2.],[3.,4.]])\nprint(x.shape, x.dtype)\n```"
+      "description": "Think of a batch of 32 RGB images as a single array of shape (32, 224, 224, 3). A tensor lets you process that entire collection with numerical operations rather than loops over pixels. Unlike a Variable, its contents cannot be changed in place.\n\n```python\nimport tensorflow as tf\nx = tf.constant([[1.,2.],[3.,4.]])\nprint(x.shape, x.dtype)\n```"
     },
     {
       "id": "python-tensorflow-tf-variable",
@@ -20,7 +20,7 @@
       "scope": "Python.TensorFlow",
       "category": "Tensor mechanics",
       "aliases": [],
-      "description": "Hold mutable numerical state, typically learnable parameters, that can be updated by assignment or an optimizer.\n\n```python\nw = tf.Variable(2.0)\nw.assign_add(1.0)\nprint(w.numpy())\n```",
+      "description": "A model needs weights that survive from one training step to the next. A Variable holds that changing state; an ordinary Tensor instead represents a computed value. The optimizer updates Variables, and the next forward pass uses their new values.\n\n```python\nw = tf.Variable(2.0)\nw.assign_add(1.0)\nprint(w.numpy())\n```",
       "related_ids": [
         "python-tensorflow-tf-gradienttape",
         "python-tensorflow-custom-training-step",
@@ -35,7 +35,7 @@
       "scope": "Python.TensorFlow",
       "category": "Tensor mechanics",
       "aliases": [],
-      "description": "Change tensor dimensions without changing its element count or logical element sequence.\n\n```python\nx = tf.range(12)\ny = tf.reshape(x,[3,-1])\n```"
+      "description": "If a layer expects 12 features rather than a 3-by-4 grid, reshape changes how the same elements are grouped, not their order. It cannot turn rows into columns; use transpose for that.\n\n```python\nx = tf.range(12)\ny = tf.reshape(x,[3,-1])\n```"
     },
     {
       "id": "python-tensorflow-tf-transpose",
@@ -44,7 +44,7 @@
       "scope": "Python.TensorFlow",
       "category": "Tensor mechanics",
       "aliases": [],
-      "description": "Reorder tensor axes, such as converting between channel-last and channel-first image layouts.\n\n```python\nx = tf.zeros([8,32,32,3])\ny = tf.transpose(x,[0,3,1,2])\n```"
+      "description": "Suppose one image library produces NHWC images but a kernel expects NCHW. Transpose moves the channel axis into the required position. Reshape alone would mix up which values belong to each channel.\n\n```python\nx = tf.zeros([8,32,32,3])\ny = tf.transpose(x,[0,3,1,2])\n```"
     },
     {
       "id": "python-tensorflow-tf-broadcast-to",
@@ -53,7 +53,7 @@
       "scope": "Python.TensorFlow",
       "category": "Tensor mechanics",
       "aliases": [],
-      "description": "Expand a tensor logically to a compatible larger shape; ordinary arithmetic often broadcasts implicitly without an explicit call.\n\n```python\nbias = tf.constant([1.,2.,3.])\ny = tf.zeros([4,3]) + bias\n```"
+      "description": "To add the same three RGB offsets to every pixel, you need not build a full image of repeated offsets. Arithmetic broadcasts compatible dimensions automatically; broadcast_to explicitly constructs the larger logical tensor.\n\n```python\nbias = tf.constant([1.,2.,3.])\ny = tf.zeros([4,3]) + bias\n```"
     },
     {
       "id": "python-tensorflow-tf-gradienttape",
@@ -64,7 +64,7 @@
       "aliases": [
         "GradientTape"
       ],
-      "description": "Records differentiable operations for reverse-mode differentiation; trainable variables are watched automatically.\n\n```python\nx = tf.Variable(3.)\nwith tf.GradientTape() as tape:\n    y = x*x + 2*x\nprint(tape.gradient(y,x)) # 8.0\n```",
+      "description": "Imagine a loss computed from thousands of weights through arbitrary mathematical operations. How do we determine which direction to move each weight without deriving thousands of derivatives by hand? GradientTape records the operations and works backward through them using the chain rule. The snippet does this with a single weight whose derivative we can check ourselves.\n\n```python\nx = tf.Variable(3.)\nwith tf.GradientTape() as tape:\n    y = x*x + 2*x\nprint(tape.gradient(y,x)) # 8.0\n```",
       "related_ids": [
         "python-tensorflow-tf-variable",
         "python-tensorflow-custom-training-step",
@@ -81,7 +81,7 @@
       "aliases": [
         "tf.function decorator"
       ],
-      "description": "Traces a graph from TensorFlow operations; Python side effects generally occur at trace time, not every graph execution.\n\n```python\n@tf.function\ndef step(x): return tf.nn.relu(x @ w + b)\ny = step(x) # traces TensorFlow operations\n```",
+      "description": "A training step may contain hundreds of numerical operations. Rather than asking Python to launch each operation every iteration, TensorFlow can trace them into a graph and execute that graph repeatedly. Ordinary Python side effects often happen during tracing, not on every subsequent execution.\n\n```python\n@tf.function\ndef step(x): return tf.nn.relu(x @ w + b)\ny = step(x) # traces TensorFlow operations\n```",
       "related_ids": [
         "python-tensorflow-tracing",
         "python-tensorflow-retracing",
@@ -97,7 +97,7 @@
       "scope": "Python.TensorFlow",
       "category": "Tensor mechanics",
       "aliases": [],
-      "description": "A None dimension permits varying batch sizes without requiring a new concrete signature.\n\n```python\n@tf.function(input_signature=[tf.TensorSpec([None,128],tf.float32)])\ndef norm(x): return tf.math.l2_normalize(x,axis=-1)\n```",
+      "description": "If the final training batch has fewer examples, we usually want the same compiled computation, not a fresh trace. A TensorSpec with a flexible batch dimension tells TensorFlow which shapes one graph can accept.\n\n```python\n@tf.function(input_signature=[tf.TensorSpec([None,128],tf.float32)])\ndef norm(x): return tf.math.l2_normalize(x,axis=-1)\n```",
       "related_ids": [
         "python-tensorflow-tf-function",
         "python-tensorflow-tracing",
@@ -115,7 +115,7 @@
       "aliases": [
         "tf.data.Dataset"
       ],
-      "description": "Build a composable input pipeline that streams, shuffles, batches and prefetches training examples.\n\n```python\nds = tf.data.Dataset.from_tensor_slices((X,y))\nds = ds.shuffle(1000).batch(32).prefetch(tf.data.AUTOTUNE)\n```",
+      "description": "The GPU can spend much of its time waiting for Python to load the next batch. A dataset pipeline lets us describe loading, shuffling and batching separately from training, and prefetch can prepare upcoming data while the current batch is being processed.\n\n```python\nds = tf.data.Dataset.from_tensor_slices((X,y))\nds = ds.shuffle(1000).batch(32).prefetch(tf.data.AUTOTUNE)\n```",
       "related_ids": [
         "python-tensorflow-tf-data-map",
         "python-tensorflow-prefetch",
@@ -130,7 +130,7 @@
       "scope": "Python.TensorFlow",
       "category": "Tensor mechanics",
       "aliases": [],
-      "description": "Apply preprocessing to dataset elements, optionally scheduling independent transformations in parallel.\n\n```python\nds = ds.map(lambda x,y:(tf.cast(x,tf.float32)/255.,y),num_parallel_calls=tf.data.AUTOTUNE)\n```",
+      "description": "Instead of normalizing every image inside the training loop, transform each dataset element before it reaches the model. Independent preprocessing can run in parallel; moving slow work here can keep an otherwise starved accelerator busy.\n\n```python\nds = ds.map(lambda x,y:(tf.cast(x,tf.float32)/255.,y),num_parallel_calls=tf.data.AUTOTUNE)\n```",
       "related_ids": [
         "python-tensorflow-tf-data",
         "python-tensorflow-prefetch",
@@ -147,7 +147,7 @@
       "aliases": [
         "keras.Sequential"
       ],
-      "description": "Build a network by stacking layers in a straight pipeline, appropriate when each layer has one input and output.\n\n```python\nfrom tensorflow import keras\nfrom tensorflow.keras import layers\nmodel = keras.Sequential([keras.Input((128,)),layers.Dense(64,activation='relu'),layers.Dense(10)])\n```",
+      "description": "If the network is simply input -> hidden layer -> output, a Sequential model expresses that composition directly. Each layer's output feeds the next. A residual connection or two-input network needs a more general graph.\n\n```python\nfrom tensorflow import keras\nfrom tensorflow.keras import layers\nmodel = keras.Sequential([keras.Input((128,)),layers.Dense(64,activation='relu'),layers.Dense(10)])\n```",
       "related_ids": [
         "python-tensorflow-functional-api",
         "python-tensorflow-custom-layer",
@@ -164,7 +164,7 @@
       "aliases": [
         "keras.Model"
       ],
-      "description": "Construct a model as a graph of connected layers, enabling branches, shared layers and multiple inputs or outputs.\n\n```python\ninputs = keras.Input(shape=(128,))\nx = layers.Dense(64,activation='relu')(inputs)\noutputs = layers.Dense(10)(x)\nmodel = keras.Model(inputs,outputs)\n```",
+      "description": "Imagine combining image features with a separate text input, or feeding an earlier layer into a later residual connection. The Functional API connects layers as a graph instead of restricting the network to a straight chain.\n\n```python\ninputs = keras.Input(shape=(128,))\nx = layers.Dense(64,activation='relu')(inputs)\noutputs = layers.Dense(10)(x)\nmodel = keras.Model(inputs,outputs)\n```",
       "related_ids": [
         "python-tensorflow-sequential-model",
         "python-tensorflow-custom-layer",
@@ -179,7 +179,7 @@
       "scope": "Python.TensorFlow",
       "category": "Keras and training",
       "aliases": [],
-      "description": "Configure the optimizer, loss and metrics that Keras will use in its managed training loop.\n\n```python\nmodel.compile(optimizer=keras.optimizers.Adam(3e-4),\n    loss=keras.losses.SparseCategoricalCrossentropy(from_logits=True),\n    metrics=['accuracy'])\n```",
+      "description": "Keras needs to know what counts as an error, how weights should change, and which measurements to report before it can manage training for us. compile binds those choices; it does not train the model yet. For raw class scores, specify from_logits=True.\n\n```python\nmodel.compile(optimizer=keras.optimizers.Adam(3e-4),\n    loss=keras.losses.SparseCategoricalCrossentropy(from_logits=True),\n    metrics=['accuracy'])\n```",
       "related_ids": [
         "python-tensorflow-sequential-model",
         "python-tensorflow-functional-api",
@@ -196,7 +196,7 @@
       "aliases": [
         "keras fit"
       ],
-      "description": "Run the managed training loop over batches and epochs, optionally evaluating validation data and collecting metrics.\n\n```python\nhistory = model.fit(train_ds, validation_data=val_ds, epochs=5)\n```",
+      "description": "Once the model and learning rules are established, fit handles the repeated batch/forward/loss/gradient/update cycle. Validation data measures behavior on examples the optimizer is not training on; the history lets you compare the two trajectories.\n\n```python\nhistory = model.fit(train_ds, validation_data=val_ds, epochs=5)\n```",
       "related_ids": [
         "python-tensorflow-sequential-model",
         "python-tensorflow-functional-api",
@@ -211,7 +211,7 @@
       "scope": "Python.TensorFlow",
       "category": "Keras and training",
       "aliases": [],
-      "description": "Separates explicit gradient calculation from optimizer application; training=True controls training-specific layers.\n\n```python\nwith tf.GradientTape() as tape:\n    logits = model(x,training=True)\n    loss = loss_fn(y,logits)\ngrads = tape.gradient(loss,model.trainable_variables)\noptimizer.apply_gradients(zip(grads,model.trainable_variables))\n```",
+      "description": "Sometimes a standard fit loop hides the very machinery you want to change, such as combining several losses or updating different parameter groups. A custom step exposes the forward pass, derivative calculation and weight update separately. training=True matters for layers such as Dropout.\n\n```python\nwith tf.GradientTape() as tape:\n    logits = model(x,training=True)\n    loss = loss_fn(y,logits)\ngrads = tape.gradient(loss,model.trainable_variables)\noptimizer.apply_gradients(zip(grads,model.trainable_variables))\n```",
       "related_ids": [
         "python-tensorflow-tf-gradienttape",
         "python-tensorflow-tf-variable",
@@ -226,7 +226,7 @@
       "scope": "Python.TensorFlow",
       "category": "Keras and training",
       "aliases": [],
-      "description": "Define reusable neural-network computation together with its trainable weights using the Keras Layer abstraction.\n\n```python\nclass Scale(layers.Layer):\n    def build(self,shape):\n        self.scale = self.add_weight(shape=(),initializer='ones',trainable=True)\n    def call(self,x): return x*self.scale\n```",
+      "description": "Suppose a network needs a learnable multiplier that no existing layer provides. Subclass Layer, allocate the parameter with add_weight and define how it transforms its input. Keras can then discover and optimize that parameter alongside ordinary Dense layers.\n\n```python\nclass Scale(layers.Layer):\n    def build(self,shape):\n        self.scale = self.add_weight(shape=(),initializer='ones',trainable=True)\n    def call(self,x): return x*self.scale\n```",
       "related_ids": [
         "python-tensorflow-sequential-model",
         "python-tensorflow-functional-api",
@@ -241,7 +241,7 @@
       "scope": "Python.TensorFlow",
       "category": "Keras and training",
       "aliases": [],
-      "description": "Attach behavior to training lifecycle events, such as stopping when validation performance no longer improves.\n\n```python\nstop = keras.callbacks.EarlyStopping(monitor='val_loss',patience=3,restore_best_weights=True)\nmodel.fit(train_ds,validation_data=val_ds,callbacks=[stop])\n```"
+      "description": "If validation loss stops improving, why continue spending GPU time? A callback observes the training lifecycle and can stop training or save useful checkpoints without changing the model's forward computation.\n\n```python\nstop = keras.callbacks.EarlyStopping(monitor='val_loss',patience=3,restore_best_weights=True)\nmodel.fit(train_ds,validation_data=val_ds,callbacks=[stop])\n```"
     },
     {
       "id": "python-tensorflow-model-saving",
@@ -250,7 +250,7 @@
       "scope": "Python.TensorFlow",
       "category": "Keras and training",
       "aliases": [],
-      "description": "Serialize a Keras model's architecture and weights for loading later in a compatible Keras environment.\n\n```python\nmodel.save('model.keras')\nrestored = keras.models.load_model('model.keras')\n```",
+      "description": "After training, you may want to reopen the model tomorrow without repeating hours of computation. The .keras format preserves architecture and weights (and supported training configuration/state); loading requires compatible code for custom components.\n\n```python\nmodel.save('model.keras')\nrestored = keras.models.load_model('model.keras')\n```",
       "related_ids": [
         "python-tensorflow-savedmodel-export",
         "python-tensorflow-tensorflow-serving",
@@ -266,7 +266,7 @@
       "aliases": [
         "model.export"
       ],
-      "description": "Keras 3 .keras is the native model format; export creates a SavedModel artifact for serving or inference.\n\n```python\n# Keras 3\nmodel.export('saved_model')\nrestored = tf.saved_model.load('saved_model')\n```",
+      "description": "A training project and a deployed prediction service need different artifacts. With Keras 3, save a .keras model to reopen it in Keras; export a SavedModel to expose executable inference endpoints for serving or integration.\n\n```python\n# Keras 3\nmodel.export('saved_model')\nrestored = tf.saved_model.load('saved_model')\n```",
       "related_ids": [
         "python-tensorflow-model-saving",
         "python-tensorflow-tensorflow-serving",
@@ -280,7 +280,7 @@
       "scope": "Python.TensorFlow",
       "category": "Keras and training",
       "aliases": [],
-      "description": "Choose lower-precision computation for appropriate layers while retaining suitable higher-precision state and numerically sensitive operations.\n\n```python\nkeras.mixed_precision.set_global_policy('mixed_float16')\n# Construct model after setting policy; use FP32 outputs for sensitive losses.\n```"
+      "description": "Why store and multiply every activation in 32 bits if many operations tolerate 16 bits? Mixed precision can reduce memory traffic and use faster accelerator arithmetic while keeping sensitive state in higher precision. FP16 training often also needs loss scaling to avoid tiny gradients becoming zero.\n\n```python\nkeras.mixed_precision.set_global_policy('mixed_float16')\n# Construct model after setting policy; use FP32 outputs for sensitive losses.\n```"
     },
     {
       "id": "python-tensorflow-mirroredstrategy",
@@ -291,7 +291,7 @@
       "aliases": [
         "tf.distribute.MirroredStrategy"
       ],
-      "description": "Replicate a model across devices on one machine and synchronize updates during distributed training.\n\n```python\nstrategy = tf.distribute.MirroredStrategy()\nwith strategy.scope():\n    model = build_model()\n    model.compile(optimizer='adam',loss=loss_fn)\nmodel.fit(train_ds,epochs=3)\n```"
+      "description": "If one GPU processes 32 examples per step, multiple GPUs can each process a different slice of a larger batch. Each holds the model's weights and their gradient contributions are combined before updating replicas. This increases data throughput but does not make a model too large for one GPU automatically fit.\n\n```python\nstrategy = tf.distribute.MirroredStrategy()\nwith strategy.scope():\n    model = build_model()\n    model.compile(optimizer='adam',loss=loss_fn)\nmodel.fit(train_ds,epochs=3)\n```"
     },
     {
       "id": "python-tensorflow-tensorflow",

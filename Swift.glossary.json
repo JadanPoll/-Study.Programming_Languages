@@ -11,7 +11,7 @@
       "aliases": [
         "if let"
       ],
-      "description": "Unwrap a possibly absent value safely and make the non-nil value available inside the conditional scope.\n\n```swift\nlet name: String? = \"Ada\"\nif let name { print(name) }\nprint(name ?? \"guest\")\n```",
+      "description": "A lookup may return a name or nothing. Instead of hoping the value exists and crashing on a forced unwrap, if let gives you a real nonoptional name only inside the successful branch.\n\n```swift\nlet name: String? = \"Ada\"\nif let name { print(name) }\nprint(name ?? \"guest\")\n```",
       "related_ids": [
         "swift-guard-let",
         "swift-optional",
@@ -26,7 +26,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "Exit early when a required optional is absent, leaving its unwrapped value available for the remainder of the scope.\n\n```swift\nfunc greet(_ name: String?) {\n    guard let name else { return }\n    print(name)\n}\n```",
+      "description": "If a function cannot proceed without a value, check it once at the beginning and return on failure. guard leaves the unwrapped value available afterward, avoiding a deeply nested success path.\n\n```swift\nfunc greet(_ name: String?) {\n    guard let name else { return }\n    print(name)\n}\n```",
       "related_ids": [
         "swift-optional-binding",
         "swift-optional",
@@ -41,7 +41,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "Define a value type with fields and behavior; methods that modify the value must be marked mutating.\n\n```swift\nstruct Point {\n    var x: Int\n    var y: Int\n    mutating func move() { x += 1 }\n}\nvar p = Point(x: 0, y: 0)\np.move()\n```",
+      "description": "If two parts of a program copy a Point, changing one should not unexpectedly move the other. A struct provides value semantics; a mutating method explicitly changes the value on which it is called.\n\n```swift\nstruct Point {\n    var x: Int\n    var y: Int\n    mutating func move() { x += 1 }\n}\nvar p = Point(x: 0, y: 0)\np.move()\n```",
       "related_ids": [
         "swift-value-semantics",
         "swift-copy-on-write",
@@ -56,7 +56,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "Assignment produces an independently observable value; copy-on-write may avoid an immediate physical copy.\n\n```swift\nvar a = [1, 2]\nvar b = a\nb.append(3)\nprint(a) // [1, 2]\n```",
+      "description": "Copy an array, then append to one copy: the other remains unchanged. Swift can delay physically copying the backing storage until mutation, so independent observable values need not imply immediate expensive copying.\n\n```swift\nvar a = [1, 2]\nvar b = a\nb.append(3)\nprint(a) // [1, 2]\n```",
       "related_ids": [
         "swift-struct",
         "swift-copy-on-write",
@@ -71,7 +71,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "Define a reference type whose instances can be shared and retain identity across assignments.\n\n```swift\nfinal class Counter {\n    var n = 0\n    func increment() { n += 1 }\n}\nlet c = Counter()\nc.increment()\n```",
+      "description": "Two views may need to refer to the same counter object and observe its changing value. A class provides shared identity rather than independent value copies; this is useful but requires reasoning about ownership and mutation.\n\n```swift\nfinal class Counter {\n    var n = 0\n    func increment() { n += 1 }\n}\nlet c = Counter()\nc.increment()\n```",
       "related_ids": [
         "swift-struct",
         "swift-value-semantics",
@@ -88,7 +88,7 @@
       "aliases": [
         "associated values"
       ],
-      "description": "Represent mutually exclusive states that each carry their own typed data, enabling exhaustive handling without unrelated nullable fields.\n\n```swift\nenum ResultState {\n    case loading\n    case success(String)\n    case failure(any Error)\n}\nfunc show(_ state: ResultState) {\n    switch state {\n    case .loading: print(\"Loading\")\n    case .success(let s): print(s)\n    case .failure(let e): print(e)\n    }\n}\n```"
+      "description": "A request is either loading, successful with data, or failed with an error. An enum stores exactly the data appropriate to the current state, and a switch forces us to handle the alternatives rather than coordinating several flags and nullable fields.\n\n```swift\nenum ResultState {\n    case loading\n    case success(String)\n    case failure(any Error)\n}\nfunc show(_ state: ResultState) {\n    switch state {\n    case .loading: print(\"Loading\")\n    case .success(let s): print(s)\n    case .failure(let e): print(e)\n    }\n}\n```"
     },
     {
       "id": "swift-protocol",
@@ -97,7 +97,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "Specify required behavior independently of the concrete type, allowing different implementations to satisfy the same contract.\n\n```swift\nprotocol Shape { var area: Double { get } }\nstruct Square: Shape {\n    let side: Double\n    var area: Double { side * side }\n}\n```",
+      "description": "A drawing routine should work with circles and squares without knowing their implementations. A protocol describes the operations each shape must provide; the caller can reason about that shared contract.\n\n```swift\nprotocol Shape { var area: Double { get } }\nstruct Square: Shape {\n    let side: Double\n    var area: Double { side * side }\n}\n```",
       "related_ids": [
         "swift-associatedtype",
         "swift-opaque-type",
@@ -112,7 +112,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "Add methods, computed properties or conformances to an existing type without editing its original declaration.\n\n```swift\nextension String {\n    var doubled: String { self + self }\n}\nprint(\"hi\".doubled)\n```"
+      "description": "Add a convenience operation to String or another existing type without changing its original source. Extensions can also organize protocol conformances, but cannot generally add new stored instance properties.\n\n```swift\nextension String {\n    var doubled: String { self + self }\n}\nprint(\"hi\".doubled)\n```"
     },
     {
       "id": "swift-generic-constraint",
@@ -121,7 +121,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "Write reusable code for types satisfying a required protocol while retaining their concrete type relationships.\n\n```swift\nfunc largest<T: Comparable>(_ a: T, _ b: T) -> T { max(a, b) }\n```"
+      "description": "A maximum function should work for integers, strings and other comparable values, while returning the same concrete type it received. A generic constraint gives it just the operations it needs without reducing everything to a universal object type.\n\n```swift\nfunc largest<T: Comparable>(_ a: T, _ b: T) -> T { max(a, b) }\n```"
     },
     {
       "id": "swift-opaque-type",
@@ -132,7 +132,7 @@
       "aliases": [
         "some Protocol"
       ],
-      "description": "The implementation chooses one concrete conforming return type, hidden from callers.\n\n```swift\nfunc makeShape() -> some Shape { Square(side: 2) }\n```",
+      "description": "A factory may promise to return some Shape while hiding whether it internally constructs a Square. The implementation still chooses one concrete type for that declaration, enabling abstraction without the flexibility of a heterogeneous existential container.\n\n```swift\nfunc makeShape() -> some Shape { Square(side: 2) }\n```",
       "related_ids": [
         "swift-protocol",
         "swift-associatedtype",
@@ -149,7 +149,7 @@
       "aliases": [
         "any Protocol"
       ],
-      "description": "An any Protocol value can contain different conforming concrete types at runtime.\n\n```swift\nlet shapes: [any Shape] = [Square(side: 2)]\n```",
+      "description": "If a collection needs to hold both squares and circles, any Shape can wrap different conforming concrete values. Contrast some Shape, which hides a particular underlying type rather than allowing arbitrary conformers in the same slot.\n\n```swift\nlet shapes: [any Shape] = [Square(side: 2)]\n```",
       "related_ids": [
         "swift-protocol",
         "swift-associatedtype",
@@ -164,7 +164,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "Let each protocol conformer choose a type used by its required methods or properties.\n\n```swift\nprotocol Source {\n    associatedtype Item\n    func get() -> Item\n}\n```",
+      "description": "A data source may produce integers, images or records. Its protocol can require a get method returning an associated Item type selected by each conformer, preserving the relationship between source and result.\n\n```swift\nprotocol Source {\n    associatedtype Item\n    func get() -> Item\n}\n```",
       "related_ids": [
         "swift-protocol",
         "swift-opaque-type",
@@ -179,7 +179,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "Package executable behavior as a value that may capture surrounding variables, useful for transformations and callbacks.\n\n```swift\nlet values = [1, 2, 3].map { $0 * 2 }\n```"
+      "description": "Pass the operation you want to apply to each element rather than writing another traversal. A closure can also remember surrounding values, making it useful for callbacks with configuration.\n\n```swift\nlet values = [1, 2, 3].map { $0 * 2 }\n```"
     },
     {
       "id": "swift-escaping-closure",
@@ -188,7 +188,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "Allow a closure to outlive the function receiving it, for example when storing a callback for later execution.\n\n```swift\nfinal class CallbackStore {\n    var handler: (() -> Void)?\n    func register(_ f: @escaping () -> Void) { handler = f }\n}\n```",
+      "description": "A button's callback must still exist long after the function registering it returns. Mark that closure escaping so Swift permits storing it; its captured objects may remain alive for as long as the callback does.\n\n```swift\nfinal class CallbackStore {\n    var handler: (() -> Void)?\n    func register(_ f: @escaping () -> Void) { handler = f }\n}\n```",
       "related_ids": [
         "swift-weak-reference",
         "swift-automatic-reference-counting",
@@ -202,7 +202,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "Declare that a function can fail and make callers explicitly handle or propagate the error.\n\n```swift\nenum ParseError: Error { case invalid }\nfunc parse(_ s: String) throws -> Int {\n    guard let n = Int(s) else { throw ParseError.invalid }\n    return n\n}\nlet n = try? parse(\"42\")\n```"
+      "description": "Parsing a number can fail for reasons the caller must handle. throws makes that possibility part of the function contract; try propagates or handles it, and try? deliberately converts failure into an absent value.\n\n```swift\nenum ParseError: Error { case invalid }\nfunc parse(_ s: String) throws -> Int {\n    guard let n = Int(s) else { throw ParseError.invalid }\n    return n\n}\nlet n = try? parse(\"42\")\n```"
     },
     {
       "id": "swift-defer",
@@ -211,7 +211,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "Register cleanup that executes when the current scope exits, including early returns and thrown errors.\n\n```swift\nfunc work() {\n    print(\"start\")\n    defer { print(\"cleanup\") }\n    print(\"work\")\n}\n```"
+      "description": "Open a resource and immediately register its cleanup, even if later code exits early or throws. defer ties cleanup to scope exit rather than requiring every return path to remember it.\n\n```swift\nfunc work() {\n    print(\"start\")\n    defer { print(\"cleanup\") }\n    print(\"work\")\n}\n```"
     },
     {
       "id": "swift-property-wrapper",
@@ -220,7 +220,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "Encapsulate reusable property storage or access behavior behind an annotation applied to a declaration.\n\n```swift\n@propertyWrapper struct NonNegative {\n    private var value = 0\n    var wrappedValue: Int {\n        get { value }\n        set { value = max(0, newValue) }\n    }\n}\nstruct Model { @NonNegative var count: Int }\n```"
+      "description": "If several properties need the same validation or storage behavior, put that behavior in a wrapper rather than repeating getter/setter logic. @State in SwiftUI is another example of how a declaration can acquire richer storage semantics.\n\n```swift\n@propertyWrapper struct NonNegative {\n    private var value = 0\n    var wrappedValue: Int {\n        get { value }\n        set { value = max(0, newValue) }\n    }\n}\nstruct Model { @NonNegative var count: Int }\n```"
     },
     {
       "id": "swift-weak-reference",
@@ -229,7 +229,7 @@
       "scope": "Swift",
       "category": "Memory and concurrency",
       "aliases": [],
-      "description": "Break strong reference cycles in stored closures and object relationships; weak references become nil after destruction.\n\n```swift\nfinal class Owner { var callback: (() -> Void)?\n    func setup() { callback = { [weak self] in self?.run() } }\n    func run() {}\n}\n```",
+      "description": "Imagine an object stores a callback and the callback strongly captures that object. Neither can be released because each owns the other. Capturing self weakly breaks the cycle; the callback must tolerate self having disappeared.\n\n```swift\nfinal class Owner { var callback: (() -> Void)?\n    func setup() { callback = { [weak self] in self?.run() } }\n    func run() {}\n}\n```",
       "related_ids": [
         "swift-automatic-reference-counting",
         "swift-retain-cycle",
@@ -243,7 +243,7 @@
       "scope": "Swift",
       "category": "Memory and concurrency",
       "aliases": [],
-      "description": "Suspend an asynchronous function while waiting for a result without blocking a thread for the entire wait.\n\n```swift\nfunc load(_ url: URL) async throws -> Data {\n    let (data, _) = try await URLSession.shared.data(from: url)\n    return data\n}\n```"
+      "description": "Downloading a file may take seconds, but the UI need not freeze while waiting. await suspends the current asynchronous function, allowing other work to proceed; it does not automatically move CPU-heavy calculations off the main actor.\n\n```swift\nfunc load(_ url: URL) async throws -> Data {\n    let (data, _) = try await URLSession.shared.data(from: url)\n    return data\n}\n```"
     },
     {
       "id": "swift-async-let",
@@ -252,7 +252,7 @@
       "scope": "Swift",
       "category": "Memory and concurrency",
       "aliases": [],
-      "description": "Start independent child tasks concurrently and await their results within the enclosing structured-concurrency scope.\n\n```swift\nasync let a = load(urlA)\nasync let b = load(urlB)\nlet pair = try await (a, b)\n```"
+      "description": "Two independent downloads need not finish sequentially. async let starts both child tasks and lets us await their results together, with their lifetimes tied to the enclosing scope.\n\n```swift\nasync let a = load(urlA)\nasync let b = load(urlB)\nlet pair = try await (a, b)\n```"
     },
     {
       "id": "swift-actor",
@@ -261,7 +261,7 @@
       "scope": "Swift",
       "category": "Memory and concurrency",
       "aliases": [],
-      "description": "Serializes access to isolated state, but suspension at await allows interleaving.\n\n```swift\nactor Counter {\n    private var n = 0\n    func increment() -> Int { n += 1; return n }\n}\nlet counter = Counter()\nlet value = await counter.increment()\n```",
+      "description": "Several asynchronous tasks may need to change the same bank balance. Rather than manually guarding every access with locks, isolate the state in an actor. If a method suspends at await, other actor work may run before it resumes, so assumptions about the balance can become stale.\n\n```swift\nactor Counter {\n    private var n = 0\n    func increment() -> Int { n += 1; return n }\n}\nlet counter = Counter()\nlet value = await counter.increment()\n```",
       "related_ids": [
         "swift-mainactor",
         "swift-sendable",
@@ -276,7 +276,7 @@
       "scope": "Swift",
       "category": "Memory and concurrency",
       "aliases": [],
-      "description": "Create a dynamic collection of child tasks and gather their results while keeping their lifetimes tied to the parent scope.\n\n```swift\nlet results = await withTaskGroup(of: Int.self) { group in\n    for n in 1...3 { group.addTask { n * n } }\n    var result = [Int]()\n    for await value in group { result.append(value) }\n    return result\n}\n```"
+      "description": "When the number of independent downloads is determined at runtime, async let declarations are too rigid. A task group creates child tasks dynamically and gathers their results, which can arrive in completion order rather than submission order.\n\n```swift\nlet results = await withTaskGroup(of: Int.self) { group in\n    for n in 1...3 { group.addTask { n * n } }\n    var result = [Int]()\n    for await value in group { result.append(value) }\n    return result\n}\n```"
     },
     {
       "id": "swift-mainactor",
@@ -287,7 +287,7 @@
       "aliases": [
         "@MainActor"
       ],
-      "description": "Isolate declarations to the main actor, commonly to ensure UI-related state is accessed through the appropriate execution context.\n\n```swift\n@MainActor final class ViewModel {\n    var status = \"idle\"\n    func update() { status = \"ready\" }\n}\n```",
+      "description": "A background operation may finish downloading data and need to update the interface. MainActor isolation makes the UI-related state accessible through the appropriate serialized context, rather than relying on every caller to remember a manual thread switch.\n\n```swift\n@MainActor final class ViewModel {\n    var status = \"idle\"\n    func update() { status = \"ready\" }\n}\n```",
       "related_ids": [
         "swift-actor",
         "swift-sendable",
@@ -302,7 +302,7 @@
       "scope": "Swift",
       "category": "Memory and concurrency",
       "aliases": [],
-      "description": "Express that values can cross concurrency isolation boundaries safely under Swift's concurrency rules.\n\n```swift\nstruct Job: Sendable { let id: Int; let input: String }\n```",
+      "description": "A task may hand a value to another actor or concurrent task. Sendable expresses that the value is safe to transfer under Swift's concurrency rules; arbitrary shared mutable objects do not acquire that property merely by crossing a task boundary.\n\n```swift\nstruct Job: Sendable { let id: Int; let input: String }\n```",
       "related_ids": [
         "swift-actor",
         "swift-mainactor",
@@ -317,7 +317,7 @@
       "scope": "Swift",
       "category": "Memory and concurrency",
       "aliases": [],
-      "description": "Cooperatively detect cancellation during work and stop or clean up rather than assuming cancellation forcibly terminates a task.\n\n```swift\nfunc process() async throws {\n    for _ in 0..<10 {\n        try Task.checkCancellation()\n        // Work on one chunk\n    }\n}\n```"
+      "description": "If a user abandons an expensive operation, Swift can mark the task canceled. The computation still needs to observe that cancellation and stop at sensible boundaries; checking between chunks avoids wasting work.\n\n```swift\nfunc process() async throws {\n    for _ in 0..<10 {\n        try Task.checkCancellation()\n        // Work on one chunk\n    }\n}\n```"
     },
     {
       "id": "swift-codable",
@@ -326,7 +326,7 @@
       "scope": "Swift",
       "category": "Platform patterns",
       "aliases": [],
-      "description": "Convert typed Swift values to and from external representations such as JSON with encoders and decoders.\n\n```swift\nstruct User: Codable { let id: Int; let name: String }\nlet data = try JSONEncoder().encode(User(id: 1, name: \"Ada\"))\nlet user = try JSONDecoder().decode(User.self, from: data)\n```"
+      "description": "An HTTP response contains text while your application wants typed User values. Codable lets encoders and decoders translate between those representations using the type's declared fields, without manually indexing every JSON key.\n\n```swift\nstruct User: Codable { let id: Int; let name: String }\nlet data = try JSONEncoder().encode(User(id: 1, name: \"Ada\"))\nlet user = try JSONDecoder().decode(User.self, from: data)\n```"
     },
     {
       "id": "swift-swiftui-state",
@@ -337,7 +337,7 @@
       "aliases": [
         "@State"
       ],
-      "description": "Store view-owned mutable state that persists across view recomputation and triggers UI updates when changed.\n\n```swift\nimport SwiftUI\nstruct CounterView: View {\n    @State private var count = 0\n    var body: some View { Button(\"\\\\(count)\") { count += 1 } }\n}\n```",
+      "description": "A SwiftUI View struct can be recreated repeatedly as the UI changes. @State stores the counter outside that transient value and tells SwiftUI when changing it should cause affected UI to be recomputed.\n\n```swift\nimport SwiftUI\nstruct CounterView: View {\n    @State private var count = 0\n    var body: some View { Button(\"\\\\(count)\") { count += 1 } }\n}\n```",
       "related_ids": [
         "swift-swiftui-binding",
         "swift-observation",
@@ -354,7 +354,7 @@
       "aliases": [
         "@Binding"
       ],
-      "description": "Give a child view read/write access to state owned elsewhere without making a separate independent copy.\n\n```swift\nstruct Editor: View {\n    @Binding var name: String\n    var body: some View { TextField(\"Name\", text: $name) }\n}\n```",
+      "description": "A child text editor should edit the parent's name rather than maintain a second value that can drift out of sync. A Binding gives it a read/write connection to the original state.\n\n```swift\nstruct Editor: View {\n    @Binding var name: String\n    var body: some View { TextField(\"Name\", text: $name) }\n}\n```",
       "related_ids": [
         "swift-swiftui-state",
         "swift-observation",
@@ -371,7 +371,7 @@
       "aliases": [
         "@Observable"
       ],
-      "description": "Track observable model property accesses so SwiftUI can update views that depend on changed properties.\n\n```swift\n// iOS 17+\nimport Observation\n@Observable final class Model { var count = 0 }\n```",
+      "description": "If one view reads a model's name and another reads its counter, changing the counter need not invalidate both. Observation tracks which properties views use so updates can follow those dependencies.\n\n```swift\n// iOS 17+\nimport Observation\n@Observable final class Model { var count = 0 }\n```",
       "related_ids": [
         "swift-swiftui-state",
         "swift-swiftui-binding",
@@ -386,7 +386,7 @@
       "scope": "Swift",
       "category": "Platform patterns",
       "aliases": [],
-      "description": "Declare package products, targets and dependencies so Swift Package Manager can build and distribute code.\n\n```swift\n// Package.swift\n// swift-tools-version: 5.9\nimport PackageDescription\nlet package = Package(name: \"Demo\", targets: [.executableTarget(name: \"Demo\")])\n```"
+      "description": "A package manifest tells SwiftPM which executable or library targets exist, how they depend on one another and which external packages are needed. This is the build's structural description, analogous to a small CMake project.\n\n```swift\n// Package.swift\n// swift-tools-version: 5.9\nimport PackageDescription\nlet package = Package(name: \"Demo\", targets: [.executableTarget(name: \"Demo\")])\n```"
     },
     {
       "id": "swift-swift",
