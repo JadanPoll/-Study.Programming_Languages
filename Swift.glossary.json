@@ -3,6 +3,17 @@
   "domain": "Software.Swift",
   "terms": [
     {
+      "id": "swift-swift",
+      "label": "Swift",
+      "grade": 1,
+      "scope": "Swift",
+      "category": "Recognition",
+      "aliases": [
+        "Swift language"
+      ],
+      "description": "## Swift — operational crash course\n\n### 1. Bindings, functions and optionals\n\nlet fixes a binding, var allows modification, and ? on a type means a value may be absent. guard lets the successful path proceed without nesting.\n\n```swift\nlet greeting = \"hello\"\nvar count = 0\nfunc greet(_ name: String?) {\n    guard let name else { return }\n    print(\"\\(greeting), \\(name)\")\n}\n```\n\n### 2. Values versus shared objects\n\nStructs have value semantics; classes have shared identity. mutating marks a method that changes a value. Arrays often share storage until a copy is mutated.\n\n```swift\nstruct Point {\n    var x: Int\n    mutating func move() { x += 1 }\n}\nvar a = Point(x: 0)\nvar b = a\nb.move()\nprint(a.x) // 0\n```\n\n### 3. Modeling alternatives\n\nAn enum can encode loading, success and failure without several flags that may contradict each other. Switch extracts the data for the current case.\n\n```swift\nenum LoadState {\n    case loading\n    case success(String)\n    case failure(any Error)\n}\nfunc show(_ state: LoadState) {\n    switch state {\n    case .loading: print(\"loading\")\n    case .success(let text): print(text)\n    case .failure(let error): print(error)\n    }\n}\n```\n\n### 4. Protocols and generic types\n\nProtocols specify behavior. some hides a single concrete implementation; any permits different conforming values at runtime. Generic constraints retain concrete type relationships.\n\n```swift\nprotocol Shape { var area: Double { get } }\nstruct Square: Shape {\n    let side: Double\n    var area: Double { side * side }\n}\nfunc makeShape() -> some Shape { Square(side: 2) }\nlet shapes: [any Shape] = [makeShape()]\n```\n\n### 5. Asynchrony and isolation\n\nawait suspends a task, not necessarily a thread. Actors serialize access to isolated state, but other actor work may interleave across suspension points.\n\n```swift\nactor Counter {\n    private var n = 0\n    func increment() -> Int { n += 1; return n }\n}\nlet c = Counter()\nlet n = await c.increment()\n```\n\n### 6. SwiftUI: state drives the interface\n\nA View describes the UI for current data. @State persists view-owned data across recomputation; @Binding connects child controls to a parent's state. This is analogous to controlled React components.\n\n```swift\nimport SwiftUI\nstruct CounterView: View {\n    @State private var count = 0\n    var body: some View {\n        Button(\"\\(count)\") { count += 1 }\n    }\n}\n```\n\n### 7. Data and tooling\n\nCodable maps external data to typed values. SwiftPM describes targets and dependencies; Xcode provides platform integration and debugging.\n\n```swift\nimport Foundation\nstruct User: Codable { let id: Int; let name: String }\nlet data = try JSONEncoder().encode(User(id: 1, name: \"Ada\"))\nlet user = try JSONDecoder().decode(User.self, from: data)\n```\n\nThe individual glossary entries provide more focused recall and deeper distinctions. Examples are illustrative fragments unless they form a complete program; imports and surrounding context may be required."
+    },
+    {
       "id": "swift-optional-binding",
       "label": "optional binding",
       "grade": 2,
@@ -387,16 +398,6 @@
       "category": "Platform patterns",
       "aliases": [],
       "description": "A package manifest tells SwiftPM which executable or library targets exist, how they depend on one another and which external packages are needed. This is the build's structural description, analogous to a small CMake project.\n\n```swift\n// Package.swift\n// swift-tools-version: 5.9\nimport PackageDescription\nlet package = Package(name: \"Demo\", targets: [.executableTarget(name: \"Demo\")])\n```"
-    },
-    {
-      "id": "swift-swift",
-      "label": "Swift",
-      "grade": 1,
-      "scope": "Swift",
-      "category": "Recognition",
-      "aliases": [
-        "Swift language"
-      ]
     },
     {
       "id": "swift-swift-compiler",

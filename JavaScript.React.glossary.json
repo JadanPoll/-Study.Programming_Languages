@@ -3,6 +3,15 @@
   "domain": "Software.JavaScript.React",
   "terms": [
     {
+      "id": "react-react",
+      "label": "React",
+      "grade": 1,
+      "scope": "React",
+      "category": "Recognition",
+      "aliases": [],
+      "description": "## React — operational crash course\n\n### 1. The rendering model\n\nInstead of editing DOM nodes after every event, return the UI corresponding to current data. Props are inputs; components compose into a tree.\n\n```jsx\nfunction Greeting({name}) {\n    return <h1>Hello {name}</h1>;\n}\nfunction App() {\n    return <Greeting name=\"Ada\" />;\n}\n```\n\n### 2. Persistent state and events\n\nReact calls component functions again when rendering. useState remembers a value across those calls; a setter requests a render. Use a functional update when deriving from previous state.\n\n```jsx\nfunction Counter() {\n    const [n,setN] = useState(0);\n    return <button onClick={()=>setN(x=>x+1)}>{n}</button>;\n}\n```\n\n### 3. Lists and identity\n\nKeys identify data across reordering, rather than identifying positions. Filtered results can be calculated during rendering rather than stored as a second state variable.\n\n```jsx\nfunction Results({items,query}) {\n    return <ul>{items.filter(x=>x.name.includes(query))\n        .map(x=><li key={x.id}>{x.name}</li>)}</ul>;\n}\n```\n\n### 4. Shared state\n\nWhen two views need the same search text, move the state to their common parent. Pass values and setters downward instead of letting independent copies drift.\n\n```jsx\nfunction Search({items}) {\n    const [q,setQ] = useState('');\n    return <><input value={q} onChange={e=>setQ(e.target.value)}/>\n        <Results items={items} query={q}/></>;\n}\n```\n\n### 5. External systems and effects\n\nUse effects for connections, timers and subscriptions, not simply to calculate derived display data. Cleanup reverses the previous setup when dependencies change.\n\n```jsx\nuseEffect(()=>{\n    const connection = connect(roomId);\n    return ()=>connection.disconnect();\n},[roomId]);\n```\n\n### 6. Identity and reusable behavior\n\nRefs hold nonvisual bookkeeping; custom hooks extract reusable stateful mechanisms. Memoization can save repeated work, but only when the dependencies and cost justify it.\n\n```jsx\nconst input = useRef(null);\nconst visible = useMemo(()=>items.filter(x=>x.active),[items]);\nreturn <><input ref={input}/><button onClick={()=>input.current.focus()}>Focus</button></>;\n```\n\n### 7. Mounting the application\n\nReact manages a DOM container through a root. Routing, server data, bundling and SSR are adjacent ecosystems, not requirements for understanding components.\n\n```jsx\nimport {createRoot} from 'react-dom/client';\ncreateRoot(document.getElementById('root')).render(<App/>);\n```\n\nThe individual glossary entries provide more focused recall and deeper distinctions. Examples are illustrative fragments unless they form a complete program; imports and surrounding context may be required."
+    },
+    {
       "id": "react-component",
       "label": "component",
       "grade": 1,
@@ -181,14 +190,6 @@
       "category": "Rendering and performance",
       "aliases": [],
       "description": "A plain HTML element is not yet a React application. createRoot establishes the rendering root; React then manages the UI inside that container from the component tree.\n\n```jsx\nimport { createRoot } from 'react-dom/client';\ncreateRoot(document.getElementById('root')).render(<App />);\n```"
-    },
-    {
-      "id": "react-react",
-      "label": "React",
-      "grade": 1,
-      "scope": "React",
-      "category": "Recognition",
-      "aliases": []
     },
     {
       "id": "react-reactdom",

@@ -3,6 +3,15 @@
   "domain": "Software.JavaScript.ElectronJS",
   "terms": [
     {
+      "id": "electronjs-electron",
+      "label": "Electron",
+      "grade": 1,
+      "scope": "ElectronJS",
+      "category": "Recognition",
+      "aliases": [],
+      "description": "## Electron — operational crash course\n\n### 1. Desktop versus web\n\nElectron combines a main process controlling native capabilities with renderer processes running web interfaces. A BrowserWindow is the native container, not the web page itself.\n\n```javascript\nconst {app,BrowserWindow} = require('electron');\napp.whenReady().then(()=>{\n    const win = new BrowserWindow({\n        webPreferences:{preload:require('node:path').join(__dirname,'preload.js'),\n            contextIsolation:true,nodeIntegration:false}\n    });\n    win.loadFile('index.html');\n});\n```\n\n### 2. The bridge\n\nThe renderer may need filesystem or application operations. Rather than exposing all of Node, preload exposes a small API whose functions forward requests to main.\n\n```javascript\n// preload.js\nconst {contextBridge,ipcRenderer} = require('electron');\ncontextBridge.exposeInMainWorld('desktop',{\n    version:()=>ipcRenderer.invoke('app:version')\n});\n```\n\n### 3. Request and response\n\nIPC crosses a process boundary; the renderer awaits a result while main performs the native operation. Validate inputs and sender for privileged operations.\n\n```javascript\n// main.js\nconst {ipcMain} = require('electron');\nipcMain.handle('app:version',()=>app.getVersion());\n// renderer.js\nconst version = await window.desktop.version();\n```\n\n### 4. Native integration\n\nMain can access native dialogs, menus, shortcuts and app-specific storage. Persist user settings outside the installed executable directory.\n\n```javascript\nconst {dialog} = require('electron');\nconst paths = await dialog.showOpenDialog(win,{properties:['openFile']});\nconst settings = require('node:path').join(app.getPath('userData'),'settings.json');\n```\n\n### 5. Lifetime and packaging\n\nClosing the last window may quit an app on Windows/Linux but not on macOS. Build tools such as Electron Forge package the main, preload and renderer pieces together; native modules must match the runtime ABI.\n\n```javascript\napp.on('window-all-closed',()=>{\n    if(process.platform!=='darwin') app.quit();\n});\napp.on('activate',()=>{\n    if(BrowserWindow.getAllWindows().length===0) createWindow();\n});\n```\n\nThe individual glossary entries provide more focused recall and deeper distinctions. Examples are illustrative fragments unless they form a complete program; imports and surrounding context may be required."
+    },
+    {
       "id": "electronjs-main-process",
       "label": "main process",
       "grade": 2,
@@ -127,14 +136,6 @@
       "category": "Native capabilities",
       "aliases": [],
       "description": "Two windows may need separate login cookies or share one persistent workspace. A Session defines their browser storage and networking context; a persist: partition survives application restarts.\n\n```javascript\nconst ses = session.fromPartition('persist:workspace');\nconst win = new BrowserWindow({ webPreferences: { session: ses } });\n```"
-    },
-    {
-      "id": "electronjs-electron",
-      "label": "Electron",
-      "grade": 1,
-      "scope": "ElectronJS",
-      "category": "Recognition",
-      "aliases": []
     },
     {
       "id": "electronjs-electron-js",

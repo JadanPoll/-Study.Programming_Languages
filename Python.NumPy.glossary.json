@@ -3,6 +3,15 @@
   "domain": "Software.Python.NumPy",
   "terms": [
     {
+      "id": "python-numpy-numpy",
+      "label": "NumPy",
+      "grade": 1,
+      "scope": "Python.NumPy",
+      "category": "Recognition",
+      "aliases": [],
+      "description": "## NumPy — operational crash course\n\n### 1. Arrays as typed memory\n\nThink of an ndarray as a contiguous or strided numerical buffer plus shape and dtype. A batch of images can be one array rather than thousands of Python objects.\n\n```python\nimport numpy as np\nx = np.arange(24,dtype=np.float32).reshape(2,3,4)\nprint(x.shape,x.dtype,x.strides)\n```\n\n### 2. Axes, views and indexing\n\nReshape changes grouping; transpose changes which axis an index addresses. Basic slices share storage, whereas advanced indexing produces copies.\n\n```python\ny = x.transpose(0,2,1)\nv = x[:,0,:]\nv[0,0] = 99\nprint(x[0,0,0]) # 99\n```\n\n### 3. Broadcast and reduce\n\nSubtract feature averages from every sample without building repeated copies. A reduction removes the selected axis unless keepdims retains it.\n\n```python\na = np.arange(12.).reshape(3,4)\nmu = a.mean(axis=0,keepdims=True)\ncentered = a-mu\nprint(centered.shape) # (3,4)\n```\n\n### 4. Linear transformations\n\nMatrix multiplication contracts shared feature axes. einsum makes the same idea explicit by naming dimensions; labels absent from the output are summed.\n\n```python\na = np.ones((8,4)); w = np.ones((4,3))\ny = a @ w\nq = np.ones((2,4,8)); k = np.ones((2,5,8))\nscores = np.einsum('bqd,bkd->bqk',q,k)\nprint(scores.shape) # (2,4,5)\n```\n\n### 5. Numerical reliability\n\nVectorization delegates repeated work to compiled kernels but can allocate temporary arrays. Stable softmax subtracts the maximum before exponentiating so even huge logits remain manageable.\n\n```python\nz = np.array([[1000.,1001.,1002.]])\ne = np.exp(z-z.max(axis=-1,keepdims=True))\np = e/e.sum(axis=-1,keepdims=True)\n```\n\n### 6. Solving and data scale\n\nUse linear solvers rather than explicit inverses for Ax=b. A memory-mapped array permits accessing batches of a dataset larger than RAM.\n\n```python\nA = np.array([[3.,1.],[1.,2.]])\nb = np.array([9.,8.])\nx = np.linalg.solve(A,b)\n# features = np.load('features.npy',mmap_mode='r')\n```\n\nThe individual glossary entries provide more focused recall and deeper distinctions. Examples are illustrative fragments unless they form a complete program; imports and surrounding context may be required."
+    },
+    {
       "id": "python-numpy-ndarray",
       "label": "ndarray",
       "grade": 2,
@@ -286,14 +295,6 @@
       "category": "Numerical operations",
       "aliases": [],
       "description": "A feature dataset can be larger than available RAM even though you only train on a few examples at once. Memory-map the file and slice it normally; the operating system brings required pages into memory on demand.\n\n```python\nx = np.load('features.npy', mmap_mode='r')\nbatch = x[:128]\n```"
-    },
-    {
-      "id": "python-numpy-numpy",
-      "label": "NumPy",
-      "grade": 1,
-      "scope": "Python.NumPy",
-      "category": "Recognition",
-      "aliases": []
     },
     {
       "id": "python-numpy-scipy",

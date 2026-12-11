@@ -3,6 +3,15 @@
   "domain": "Software.Python.TensorFlow",
   "terms": [
     {
+      "id": "python-tensorflow-tensorflow",
+      "label": "TensorFlow",
+      "grade": 1,
+      "scope": "Python.TensorFlow",
+      "category": "Recognition",
+      "aliases": [],
+      "description": "## TensorFlow — operational crash course\n\n### 1. Tensors and persistent weights\n\nA Tensor is an immutable computed array. A Variable holds mutable state that persists across training steps. Shapes reveal how examples and features flow through layers.\n\n```python\nimport tensorflow as tf\nfrom tensorflow import keras\nx = tf.random.normal([32,128])\ny = tf.random.uniform([32],maxval=10,dtype=tf.int32)\nw = tf.Variable(2.)\n```\n\n### 2. Composing a model\n\nSequential chains layers; the Functional API expresses branches or shared layers. Dense maps features to a new feature dimension, and activations introduce nonlinear behavior.\n\n```python\nmodel = keras.Sequential([\n    keras.Input((128,)),\n    keras.layers.Dense(64,activation='relu'),\n    keras.layers.Dense(10)\n])\nprint(model(x).shape)\n```\n\n### 3. What training does\n\nCompile specifies learning rules; fit repeats the forward/loss/gradient/update sequence. Raw class scores need a loss configured for logits.\n\n```python\nmodel.compile(optimizer=keras.optimizers.Adam(3e-4),\n    loss=keras.losses.SparseCategoricalCrossentropy(from_logits=True),\n    metrics=['accuracy'])\nmodel.fit(x,y,batch_size=8,epochs=2)\n```\n\n### 4. Expose the machinery\n\nGradientTape records differentiable operations, then applies the chain rule backwards. A custom step makes the gradients and parameter update explicit instead of hiding them in fit.\n\n```python\nwith tf.GradientTape() as tape:\n    logits = model(x,training=True)\n    loss = tf.reduce_mean(keras.losses.sparse_categorical_crossentropy(y,logits,from_logits=True))\ngrads = tape.gradient(loss,model.trainable_variables)\nmodel.optimizer.apply_gradients(zip(grads,model.trainable_variables))\n```\n\n### 5. Eager execution versus graphs\n\nOrdinary eager operations execute as requested. tf.function traces tensor operations into a graph reusable across calls; Python side effects may occur only during tracing.\n\n```python\n@tf.function(input_signature=[tf.TensorSpec([None,128],tf.float32)])\ndef predict(batch):\n    return model(batch,training=False)\npredict(x)\n```\n\n### 6. Feeding the accelerator\n\nDataset pipelines separate input preparation from learning. Batching and prefetching let data preparation overlap with computation; this matters when accelerators wait for input.\n\n```python\nds = tf.data.Dataset.from_tensor_slices((x,y))\nds = ds.shuffle(32).batch(8).prefetch(tf.data.AUTOTUNE)\nmodel.fit(ds,epochs=1)\n```\n\n### 7. Persistence and scale\n\nThe .keras format reopens a model in Keras; export creates a serving artifact in Keras 3. MirroredStrategy replicates model weights across devices and combines gradients rather than dividing one model into pieces.\n\n```python\nmodel.save('model.keras')\nrestored = keras.models.load_model('model.keras')\n# Keras 3: model.export('saved_model')\n```\n\nThe individual glossary entries provide more focused recall and deeper distinctions. Examples are illustrative fragments unless they form a complete program; imports and surrounding context may be required."
+    },
+    {
       "id": "python-tensorflow-tf-tensor",
       "label": "tf.Tensor",
       "grade": 2,
@@ -292,14 +301,6 @@
         "tf.distribute.MirroredStrategy"
       ],
       "description": "If one GPU processes 32 examples per step, multiple GPUs can each process a different slice of a larger batch. Each holds the model's weights and their gradient contributions are combined before updating replicas. This increases data throughput but does not make a model too large for one GPU automatically fit.\n\n```python\nstrategy = tf.distribute.MirroredStrategy()\nwith strategy.scope():\n    model = build_model()\n    model.compile(optimizer='adam',loss=loss_fn)\nmodel.fit(train_ds,epochs=3)\n```"
-    },
-    {
-      "id": "python-tensorflow-tensorflow",
-      "label": "TensorFlow",
-      "grade": 1,
-      "scope": "Python.TensorFlow",
-      "category": "Recognition",
-      "aliases": []
     },
     {
       "id": "python-tensorflow-keras",

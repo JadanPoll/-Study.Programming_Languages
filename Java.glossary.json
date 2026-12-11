@@ -3,6 +3,17 @@
   "domain": "Software.Java",
   "terms": [
     {
+      "id": "java-java",
+      "label": "Java",
+      "grade": 1,
+      "scope": "Java",
+      "category": "Recognition",
+      "aliases": [
+        "Java language"
+      ],
+      "description": "## Java — operational crash course\n\n### 1. Objects and entry point\n\nJava programs organize methods inside classes. static belongs to the class rather than an instance. The JVM executes compiled class files.\n\n```java\nclass Main {\n    public static void main(String[] args) {\n        System.out.println(\"hello\");\n    }\n}\n```\n\n### 2. Data and behavior\n\nA record is a concise data carrier; an interface specifies behavior. A class or record implements the interface and callers can work through that abstraction.\n\n```java\ninterface Shape { double area(); }\nrecord Circle(double r) implements Shape {\n    public double area() { return Math.PI*r*r; }\n}\n```\n\n### 3. Collections and generics\n\nList<T> retains the element type for compile-time checking; Map<K,V> associates keys with values. Generics are usually erased at runtime, unlike C++ template specialization.\n\n```java\nList<String> names = new ArrayList<>();\nnames.add(\"Ada\");\nMap<String,Integer> counts = new HashMap<>();\ncounts.merge(\"Ada\",1,Integer::sum);\n```\n\n### 4. Transforming data\n\nStreams express a sequence of transformations and execute when a terminal operation requests results. Method references name existing behavior.\n\n```java\nvar result = names.stream()\n    .filter(s -> s.length() > 2)\n    .map(String::toUpperCase)\n    .sorted().toList();\n```\n\n### 5. Failures and cleanup\n\nChecked exceptions require handling or declaration. Try-with-resources ensures a file closes even if reading fails.\n\n```java\ntry (var reader = Files.newBufferedReader(path)) {\n    System.out.println(reader.readLine());\n} catch (IOException e) {\n    throw new UncheckedIOException(e);\n}\n```\n\n### 6. Concurrency\n\nExecutors manage tasks; futures represent their eventual results. Virtual threads (Java 21+) are especially useful for many blocking operations, not for creating extra CPU capacity.\n\n```java\ntry (var pool = Executors.newVirtualThreadPerTaskExecutor()) {\n    var future = pool.submit(() -> Files.readString(path));\n    System.out.println(future.get());\n}\n```\n\n### 7. Runtime mental model\n\nSource compiles to bytecode, classes are loaded, and the JVM may compile frequently executed paths to native code. Garbage collection handles reachable heap objects, not arbitrary resource cleanup.\n\n```java\n// Terminal: javac Main.java\n// java Main\n// javap -c Main\n```\n\nThe individual glossary entries provide more focused recall and deeper distinctions. Examples are illustrative fragments unless they form a complete program; imports and surrounding context may be required."
+    },
+    {
       "id": "java-class-and-constructor",
       "label": "class and constructor",
       "grade": 1,
@@ -291,16 +302,6 @@
       "category": "Concurrency and runtime",
       "aliases": [],
       "description": "Metadata such as @Override gives the compiler a claim it can check: this method really overrides another method. Other annotations let tools or runtime frameworks discover behavior without hardcoding class names.\n\n```java\n@Override public String toString() { return \"Point\"; }\n```"
-    },
-    {
-      "id": "java-java",
-      "label": "Java",
-      "grade": 1,
-      "scope": "Java",
-      "category": "Recognition",
-      "aliases": [
-        "Java language"
-      ]
     },
     {
       "id": "java-jdk",

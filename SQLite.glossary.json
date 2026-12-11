@@ -3,6 +3,15 @@
   "domain": "Software.SQLite",
   "terms": [
     {
+      "id": "sqlite-sqlite",
+      "label": "SQLite",
+      "grade": 1,
+      "scope": "SQLite",
+      "category": "Recognition",
+      "aliases": [],
+      "description": "## SQLite — operational crash course\n\n### 1. Tables and invariants\n\nSQLite embeds a database engine into the application. A schema describes rows and constraints; the database enforces them even when several code paths write data.\n\n```sql\nPRAGMA foreign_keys=ON;\nCREATE TABLE users(id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE orders(id INTEGER PRIMARY KEY,\n    user_id INTEGER REFERENCES users(id), total REAL NOT NULL);\n```\n\n### 2. Retrieving and composing data\n\nSELECT describes the desired output rather than a specific traversal. JOIN reconstructs relationships without duplicating the underlying facts.\n\n```sql\nSELECT u.name,o.total\nFROM users u JOIN orders o ON o.user_id=u.id\nWHERE o.total>100 ORDER BY o.total DESC;\n```\n\n### 3. Aggregation\n\nGROUP BY collapses each group into an aggregate; window functions instead keep individual rows while computing information across related rows.\n\n```sql\nSELECT user_id,SUM(total) FROM orders GROUP BY user_id;\nSELECT user_id,total,RANK() OVER(PARTITION BY user_id ORDER BY total DESC)\nFROM orders;\n```\n\n### 4. Changes and atomicity\n\nA transaction groups operations into an all-or-nothing change. UPSERT resolves a uniqueness conflict without a separate existence check.\n\n```sql\nBEGIN IMMEDIATE;\nINSERT INTO users(id,name) VALUES(1,'Ada')\nON CONFLICT(id) DO UPDATE SET name=excluded.name;\nINSERT INTO orders(user_id,total) VALUES(1,25);\nCOMMIT;\n```\n\n### 5. Indexes and plans\n\nAn index trades write work and storage for faster retrieval. Inspect the query plan rather than assuming the database uses an index.\n\n```sql\nCREATE INDEX idx_orders_user ON orders(user_id);\nEXPLAIN QUERY PLAN SELECT * FROM orders WHERE user_id=1;\n```\n\n### 6. Concurrency and persistence\n\nWAL lets a reader retain a snapshot while a writer appends changes; SQLite still allows only one writer at a time. A busy timeout helps with transient contention. Bind user data through the host API, not SQL string interpolation.\n\n```sql\nPRAGMA journal_mode=WAL;\nPRAGMA busy_timeout=5000;\nSELECT * FROM users WHERE id=?;\n-- Bind the parameter using the application driver.\n```\n\nThe individual glossary entries provide more focused recall and deeper distinctions. Examples are illustrative fragments unless they form a complete program; imports and surrounding context may be required."
+    },
+    {
       "id": "sqlite-select",
       "label": "SELECT",
       "grade": 2,
@@ -190,14 +199,6 @@
       "category": "Persistence",
       "aliases": [],
       "description": "When a user types a search value, that text must remain data rather than become part of SQL syntax. Bind values to placeholders through the host API; the same statement structure can be reused with different inputs.\n\n```sql\nSELECT * FROM users WHERE id = ?;\n```"
-    },
-    {
-      "id": "sqlite-sqlite",
-      "label": "SQLite",
-      "grade": 1,
-      "scope": "SQLite",
-      "category": "Recognition",
-      "aliases": []
     },
     {
       "id": "sqlite-sql",

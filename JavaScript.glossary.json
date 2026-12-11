@@ -3,6 +3,18 @@
   "domain": "Software.JavaScript",
   "terms": [
     {
+      "id": "javascript-javascript",
+      "label": "JavaScript",
+      "grade": 1,
+      "scope": "JavaScript",
+      "category": "Recognition",
+      "aliases": [
+        "JS",
+        "javascript language"
+      ],
+      "description": "## JavaScript — operational crash course\n\n### 1. Values, objects and functions\n\nconst prevents rebinding, not mutation. Destructuring extracts fields; spread constructs a new outer container, not a deep copy. Functions are values.\n\n```javascript\nconst user = { name: 'Ada', score: 2 };\nconst { name } = user;\nconst next = { ...user, score: 3 };\nconst double = x => x * 2;\n```\n\n### 2. Transforming collections\n\nMap transforms, filter selects, reduce carries an accumulator. This is often clearer than manually maintaining a loop's intermediate state.\n\n```javascript\nconst scores = [1,2,3,4];\nconst total = scores.filter(x => x%2===0)\n    .map(x => x*x).reduce((a,b)=>a+b,0);\n```\n\n### 3. Closures and identity\n\nA returned function retains access to its surrounding variables. Ordinary this depends on how a function is called, while arrows capture it lexically.\n\n```javascript\nfunction counter() {\n    let n = 0;\n    return () => ++n;\n}\nconst nextCount = counter();\nconsole.log(nextCount(), nextCount());\n```\n\n### 4. Asynchronous execution\n\nA Promise represents eventual completion. await suspends the function, not the browser thread. Independent requests can be started together; stale results still require guarding.\n\n```javascript\nasync function load(url) {\n    const r = await fetch(url);\n    if (!r.ok) throw Error(String(r.status));\n    return r.json();\n}\nconst [a,b] = await Promise.all([load('/a'),load('/b')]);\n```\n\n### 5. Working with the page\n\nThe DOM is the live tree, not merely HTML source. Query it, create elements, and attach behavior. Delegation lets newly inserted controls work through an ancestor listener.\n\n```javascript\nconst list = document.querySelector('#list');\nlist.addEventListener('click', e => {\n    const b = e.target.closest('button[data-id]');\n    if (b && list.contains(b)) select(b.dataset.id);\n});\n```\n\n### 6. Reactive pages and persistence\n\nA userscript must deal with changing content and repeated visits. Observe mutations, schedule bounded processing, and persist small settings. CPU-heavy work needs a worker rather than another async function.\n\n```javascript\nconst observer = new MutationObserver(() => scheduleRefresh());\nobserver.observe(document.body, {childList:true,subtree:true});\nlocalStorage.setItem('prefs',JSON.stringify({theme:'light'}));\n// observer.disconnect() when finished\n```\n\n### 7. Modules\n\nImports and exports describe the dependency graph. Dynamic import delays expensive optional code; Node's CommonJS uses require instead.\n\n```javascript\n// math.js\nexport const add = (a,b) => a+b;\n// main.js\n// import { add } from './math.js';\n```\n\nThe individual glossary entries provide more focused recall and deeper distinctions. Examples are illustrative fragments unless they form a complete program; imports and surrounding context may be required."
+    },
+    {
       "id": "javascript-let-and-const",
       "label": "let and const",
       "grade": 1,
@@ -588,17 +600,6 @@
       "category": "Browser APIs",
       "aliases": [],
       "description": "If a long article contains expensive visualizations, you needn't initialize all of them immediately. Observe whether each element approaches the viewport and activate it when relevant, rather than measuring every element on every scroll.\n\n```javascript\nconst io = new IntersectionObserver(entries => {\n  for (const e of entries) if (e.isIntersecting) loadMore();\n});\nio.observe(sentinel);\n```"
-    },
-    {
-      "id": "javascript-javascript",
-      "label": "JavaScript",
-      "grade": 1,
-      "scope": "JavaScript",
-      "category": "Recognition",
-      "aliases": [
-        "JS",
-        "javascript language"
-      ]
     },
     {
       "id": "javascript-ecmascript",

@@ -3,6 +3,15 @@
   "domain": "Software.Python.PyTorch",
   "terms": [
     {
+      "id": "python-pytorch-pytorch",
+      "label": "PyTorch",
+      "grade": 1,
+      "scope": "Python.PyTorch",
+      "category": "Recognition",
+      "aliases": [],
+      "description": "## PyTorch — operational crash course\n\n### 1. Tensor mechanics\n\nInputs, weights and gradients are all tensors. Shape determines how operations compose, dtype controls precision, and device determines where computation happens.\n\n```python\nimport torch\nfrom torch import nn\ndevice = torch.device('cuda' if torch.cuda.is_available() else 'cpu')\nx = torch.randn(32,128,device=device)\ny = torch.randint(0,10,(32,),device=device)\n```\n\n### 2. A network is a composition of transformations\n\nA model maps an input to predictions using learnable weights. nn.Module registers child layers so PyTorch can find their parameters and move them to a device.\n\n```python\nmodel = nn.Sequential(nn.Linear(128,64),nn.ReLU(),nn.Linear(64,10)).to(device)\nlogits = model(x)\nprint(logits.shape) # (32,10)\n```\n\n### 3. How learning actually happens\n\nForward computes predictions. A loss quantifies error. Autograd records operations and works backward to calculate derivatives; an optimizer changes the parameters. The gradient is not itself the update.\n\n```python\noptimizer = torch.optim.AdamW(model.parameters(),lr=3e-4)\noptimizer.zero_grad(set_to_none=True)\nloss = nn.functional.cross_entropy(model(x),y)\nloss.backward()\noptimizer.step()\n```\n\n### 4. Batches and repeated updates\n\nDataLoader converts a dataset into batches. Each iteration repeats the learning mechanism; an epoch is a pass through the dataset, not one parameter update.\n\n```python\nfrom torch.utils.data import DataLoader,TensorDataset\nloader = DataLoader(TensorDataset(x.cpu(),y.cpu()),batch_size=8,shuffle=True)\nfor xb,yb in loader:\n    optimizer.zero_grad(set_to_none=True)\n    loss = nn.functional.cross_entropy(model(xb.to(device)),yb.to(device))\n    loss.backward()\n    optimizer.step()\n```\n\n### 5. Inference and saved weights\n\nTraining mode controls layers such as Dropout; inference_mode removes gradient bookkeeping. These are distinct switches. Save parameters rather than assuming a Python object is a portable model.\n\n```python\nmodel.eval()\nwith torch.inference_mode():\n    labels = model(x).argmax(dim=-1)\ntorch.save(model.state_dict(),'weights.pt')\n```\n\n### 6. Attention and tensor composition\n\nQueries compare against keys to produce weights for mixing values. The output can depend on other tokens rather than just the current token; a causal mask disallows future tokens.\n\n```python\nq,k,v = [torch.randn(2,4,32,64,device=device) for _ in range(3)]\nout = nn.functional.scaled_dot_product_attention(q,k,v,is_causal=True)\n```\n\n### 7. Performance and scale\n\nGPU launches are asynchronous, so synchronize when measuring execution. Mixed precision reduces memory traffic, compilation may fuse operations, and data parallelism replicates the model rather than dividing its storage.\n\n```python\nif device.type == 'cuda':\n    torch.cuda.synchronize()\n# compiled = torch.compile(model)\n# Profile the workload before choosing an optimization.\n```\n\nThe individual glossary entries provide more focused recall and deeper distinctions. Examples are illustrative fragments unless they form a complete program; imports and surrounding context may be required."
+    },
+    {
       "id": "python-pytorch-torch-tensor",
       "label": "torch.Tensor",
       "grade": 2,
@@ -366,14 +375,6 @@
         "python-pytorch-fsdp",
         "python-pytorch-distributedsampler"
       ]
-    },
-    {
-      "id": "python-pytorch-pytorch",
-      "label": "PyTorch",
-      "grade": 1,
-      "scope": "Python.PyTorch",
-      "category": "Recognition",
-      "aliases": []
     },
     {
       "id": "python-pytorch-torch",
