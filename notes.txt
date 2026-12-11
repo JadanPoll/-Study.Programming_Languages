@@ -1,0 +1,1 @@
+Need a critical code snippet glossary on SQLite, electron.js and react
