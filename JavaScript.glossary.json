@@ -9,7 +9,7 @@
       "scope": "JavaScript",
       "category": "Bindings and values",
       "aliases": [],
-      "description": "```javascript\nlet count = 0;\nconst config = { mode: 'dark' };\nconfig.mode = 'light'; // const fixes the binding, not the object\n```"
+      "description": "Declare block-scoped variables; const prevents rebinding, not mutation of the referenced object.\n\n```javascript\nlet count = 0;\nconst config = { mode: 'dark' };\nconfig.mode = 'light'; // const fixes the binding, not the object\n```"
     },
     {
       "id": "javascript-destructuring",
@@ -18,7 +18,7 @@
       "scope": "JavaScript",
       "category": "Bindings and values",
       "aliases": [],
-      "description": "```javascript\nconst { name, age = 20 } = user;\nconst [first, ...rest] = items;\n```"
+      "description": "Extract fields or elements into local bindings directly, including defaults and remaining elements.\n\n```javascript\nconst { name, age = 20 } = user;\nconst [first, ...rest] = items;\n```"
     },
     {
       "id": "javascript-spread-syntax",
@@ -27,7 +27,7 @@
       "scope": "JavaScript",
       "category": "Bindings and values",
       "aliases": [],
-      "description": "```javascript\nconst next = { ...user, active: true };\nconst merged = [...left, ...right];\n```"
+      "description": "Expand iterable elements or object properties into a new container; nested objects are not recursively copied.\n\n```javascript\nconst next = { ...user, active: true };\nconst merged = [...left, ...right];\n```"
     },
     {
       "id": "javascript-optional-chaining",
@@ -38,7 +38,7 @@
       "aliases": [
         "?. operator"
       ],
-      "description": "```javascript\nconst city = user.address?.city;\n```"
+      "description": "Access a property or call a method only when its receiver is not null or undefined, otherwise yielding undefined.\n\n```javascript\nconst city = user.address?.city;\n```"
     },
     {
       "id": "javascript-nullish-coalescing",
@@ -49,7 +49,7 @@
       "aliases": [
         "?? operator"
       ],
-      "description": "```javascript\nconst limit = options.limit ?? 10; // preserves 0\n```"
+      "description": "Provide a fallback only for null or undefined, preserving meaningful values such as zero and false.\n\n```javascript\nconst limit = options.limit ?? 10; // preserves 0\n```"
     },
     {
       "id": "javascript-strict-equality",
@@ -58,7 +58,7 @@
       "scope": "JavaScript",
       "category": "Bindings and values",
       "aliases": [],
-      "description": "```javascript\nconsole.log(0 === false); // false\nconsole.log(0 == false);  // true\n```"
+      "description": "Compare values without implicit type coercion, avoiding surprises from loose equality.\n\n```javascript\nconsole.log(0 === false); // false\nconsole.log(0 == false);  // true\n```"
     },
     {
       "id": "javascript-template-literal",
@@ -67,7 +67,7 @@
       "scope": "JavaScript",
       "category": "Bindings and values",
       "aliases": [],
-      "description": "```javascript\nconst message = `Hello ${user.name}`;\n```"
+      "description": "Build strings with embedded expressions and multiline text without manual concatenation.\n\n```javascript\nconst message = `Hello ${user.name}`;\n```"
     },
     {
       "id": "javascript-default-parameter",
@@ -76,7 +76,7 @@
       "scope": "JavaScript",
       "category": "Bindings and values",
       "aliases": [],
-      "description": "```javascript\nfunction greet(name = 'guest') { return `Hi ${name}`; }\n```"
+      "description": "Supply an argument value when the caller omits it or passes undefined.\n\n```javascript\nfunction greet(name = 'guest') { return `Hi ${name}`; }\n```"
     },
     {
       "id": "javascript-closure",
@@ -102,7 +102,7 @@
       "scope": "JavaScript",
       "category": "Functions and objects",
       "aliases": [],
-      "description": "```javascript\nconst double = x => x * 2;\nconst make = x => ({ value: x });\n```"
+      "description": "Write compact functions that capture this from their enclosing scope rather than receiving a call-dependent this.\n\n```javascript\nconst double = x => x * 2;\nconst make = x => ({ value: x });\n```"
     },
     {
       "id": "javascript-this-binding",
@@ -130,7 +130,7 @@
       "aliases": [
         "prototype inheritance"
       ],
-      "description": "```javascript\nconst parent = { greet() { return 'hi'; } };\nconst child = Object.create(parent);\nconsole.log(child.greet());\nconsole.log(Object.getPrototypeOf(child) === parent);\n```",
+      "description": "Resolve missing object properties by following links to prototype objects, enabling shared behavior without copying methods.\n\n```javascript\nconst parent = { greet() { return 'hi'; } };\nconst child = Object.create(parent);\nconsole.log(child.greet());\nconsole.log(Object.getPrototypeOf(child) === parent);\n```",
       "related_ids": [
         "javascript-class",
         "javascript-this-binding",
@@ -144,7 +144,7 @@
       "scope": "JavaScript",
       "category": "Functions and objects",
       "aliases": [],
-      "description": "```javascript\nclass Counter {\n  #n = 0;\n  increment() { return ++this.#n; }\n}\nconst c = new Counter();\n```",
+      "description": "Declare constructors, methods and fields using syntax built on JavaScript's prototype-based object model.\n\n```javascript\nclass Counter {\n  #n = 0;\n  increment() { return ++this.#n; }\n}\nconst c = new Counter();\n```",
       "related_ids": [
         "javascript-prototype-chain",
         "javascript-this-binding",
@@ -158,7 +158,7 @@
       "scope": "JavaScript",
       "category": "Functions and objects",
       "aliases": [],
-      "description": "```javascript\nconst box = { _n: 0, get value() { return this._n; }, set value(n) { this._n = n; } };\n```"
+      "description": "Expose computed or controlled property access through ordinary property syntax.\n\n```javascript\nconst box = { _n: 0, get value() { return this._n; }, set value(n) { this._n = n; } };\n```"
     },
     {
       "id": "javascript-rest-parameter",
@@ -167,7 +167,7 @@
       "scope": "JavaScript",
       "category": "Functions and objects",
       "aliases": [],
-      "description": "```javascript\nfunction sum(...xs) { return xs.reduce((a, b) => a + b, 0); }\n```"
+      "description": "Collect an arbitrary number of trailing arguments into a real array.\n\n```javascript\nfunction sum(...xs) { return xs.reduce((a, b) => a + b, 0); }\n```"
     },
     {
       "id": "javascript-object-property-descriptor",
@@ -176,7 +176,7 @@
       "scope": "JavaScript",
       "category": "Functions and objects",
       "aliases": [],
-      "description": "```javascript\nObject.defineProperty(obj, 'id', { value: 1, writable: false, enumerable: true });\n```"
+      "description": "Control how an object property behaves, including whether it can be written, enumerated or reconfigured.\n\n```javascript\nObject.defineProperty(obj, 'id', { value: 1, writable: false, enumerable: true });\n```"
     },
     {
       "id": "javascript-array-map",
@@ -187,7 +187,7 @@
       "aliases": [
         "map method"
       ],
-      "description": "```javascript\nconst names = users.map(u => u.name);\n```"
+      "description": "Transform each array element into a corresponding output element without changing the array length for dense arrays.\n\n```javascript\nconst names = users.map(u => u.name);\n```"
     },
     {
       "id": "javascript-array-filter",
@@ -198,7 +198,7 @@
       "aliases": [
         "filter method"
       ],
-      "description": "```javascript\nconst active = users.filter(u => u.active);\n```"
+      "description": "Keep only elements satisfying a predicate, producing a new array.\n\n```javascript\nconst active = users.filter(u => u.active);\n```"
     },
     {
       "id": "javascript-array-reduce",
@@ -209,7 +209,7 @@
       "aliases": [
         "reduce method"
       ],
-      "description": "```javascript\nconst counts = words.reduce((m, w) => m.set(w, (m.get(w) ?? 0) + 1), new Map());\n```"
+      "description": "Fold a sequence into one accumulated result, such as a sum, grouping or frequency map.\n\n```javascript\nconst counts = words.reduce((m, w) => m.set(w, (m.get(w) ?? 0) + 1), new Map());\n```"
     },
     {
       "id": "javascript-array-find",
@@ -218,7 +218,7 @@
       "scope": "JavaScript",
       "category": "Collections and transformations",
       "aliases": [],
-      "description": "```javascript\nconst user = users.find(u => u.id === id);\n```"
+      "description": "Return the first element satisfying a predicate, or undefined when none matches.\n\n```javascript\nconst user = users.find(u => u.id === id);\n```"
     },
     {
       "id": "javascript-array-sort",
@@ -227,7 +227,7 @@
       "scope": "JavaScript",
       "category": "Collections and transformations",
       "aliases": [],
-      "description": "```javascript\nconst sorted = [...scores].sort((a, b) => b - a);\n```"
+      "description": "Reorder an array using a comparator; copy first when the original order must be preserved.\n\n```javascript\nconst sorted = [...scores].sort((a, b) => b - a);\n```"
     },
     {
       "id": "javascript-object-entries",
@@ -236,7 +236,7 @@
       "scope": "JavaScript",
       "category": "Collections and transformations",
       "aliases": [],
-      "description": "```javascript\nconst active = Object.fromEntries(Object.entries(settings).filter(([k, v]) => v != null));\n```"
+      "description": "Convert an object's own enumerable string-keyed properties into key/value pairs for transformation.\n\n```javascript\nconst active = Object.fromEntries(Object.entries(settings).filter(([k, v]) => v != null));\n```"
     },
     {
       "id": "javascript-map",
@@ -245,7 +245,7 @@
       "scope": "JavaScript",
       "category": "Collections and transformations",
       "aliases": [],
-      "description": "```javascript\nconst cache = new Map();\ncache.set('key', 42);\nconsole.log(cache.get('key'));\n```"
+      "description": "Store arbitrary keys and associated values without coercing keys into object property names.\n\n```javascript\nconst cache = new Map();\ncache.set('key', 42);\nconsole.log(cache.get('key'));\n```"
     },
     {
       "id": "javascript-set",
@@ -254,7 +254,7 @@
       "scope": "JavaScript",
       "category": "Collections and transformations",
       "aliases": [],
-      "description": "```javascript\nconst unique = [...new Set(items)];\n```"
+      "description": "Maintain a collection of unique values and use it for membership checks or deduplication.\n\n```javascript\nconst unique = [...new Set(items)];\n```"
     },
     {
       "id": "javascript-generator",
@@ -266,7 +266,7 @@
         "function*",
         "yield"
       ],
-      "description": "```javascript\nfunction* range(n) { for (let i = 0; i < n; i++) yield i; }\nconsole.log([...range(3)]);\n```"
+      "description": "Produce values lazily by suspending and resuming a function at yield points.\n\n```javascript\nfunction* range(n) { for (let i = 0; i < n; i++) yield i; }\nconsole.log([...range(3)]);\n```"
     },
     {
       "id": "javascript-typed-array",
@@ -278,7 +278,7 @@
         "Uint8Array",
         "Float32Array"
       ],
-      "description": "```javascript\nconst bytes = new Uint8Array(4);\nbytes[0] = 255;\nconst view = new DataView(bytes.buffer);\nview.setUint16(1, 0x1234, true);\n```",
+      "description": "Interpret binary memory as fixed-width numeric elements; DataView permits explicit byte order for multi-byte fields.\n\n```javascript\nconst bytes = new Uint8Array(4);\nbytes[0] = 255;\nconst view = new DataView(bytes.buffer);\nview.setUint16(1, 0x1234, true);\n```",
       "related_ids": [
         "javascript-arraybuffer",
         "javascript-dataview",
@@ -293,7 +293,7 @@
       "scope": "JavaScript",
       "category": "Asynchronous execution",
       "aliases": [],
-      "description": "```javascript\nconst delay = ms => new Promise(resolve => setTimeout(resolve, ms));\ndelay(100).then(() => console.log('done'));\n```",
+      "description": "Represent the eventual completion or failure of an asynchronous operation and attach dependent work.\n\n```javascript\nconst delay = ms => new Promise(resolve => setTimeout(resolve, ms));\ndelay(100).then(() => console.log('done'));\n```",
       "related_ids": [
         "javascript-async-await",
         "javascript-promise-all",
@@ -341,7 +341,7 @@
       "scope": "JavaScript",
       "category": "Asynchronous execution",
       "aliases": [],
-      "description": "```javascript\nconst results = await Promise.allSettled(tasks);\n```",
+      "description": "Wait until every supplied promise succeeds or fails and inspect each outcome separately.\n\n```javascript\nconst results = await Promise.allSettled(tasks);\n```",
       "related_ids": [
         "javascript-promise",
         "javascript-async-await",
@@ -356,7 +356,7 @@
       "scope": "JavaScript",
       "category": "Asynchronous execution",
       "aliases": [],
-      "description": "```javascript\ntry { await save(); } catch (err) { console.error(err); } finally { setBusy(false); }\n```"
+      "description": "Handle exceptions and guarantee cleanup after normal completion or failure, including rejected awaited promises.\n\n```javascript\ntry { await save(); } catch (err) { console.error(err); } finally { setBusy(false); }\n```"
     },
     {
       "id": "javascript-microtask",
@@ -397,7 +397,7 @@
       "scope": "JavaScript",
       "category": "Asynchronous execution",
       "aliases": [],
-      "description": "```javascript\nasync function* pages() {\n  yield await load('/page/1');\n  yield await load('/page/2');\n}\nfor await (const page of pages()) console.log(page);\n```"
+      "description": "Consume values that become available asynchronously one at a time, useful for paginated or streaming data.\n\n```javascript\nasync function* pages() {\n  yield await load('/page/1');\n  yield await load('/page/2');\n}\nfor await (const page of pages()) console.log(page);\n```"
     },
     {
       "id": "javascript-es-module",
@@ -409,7 +409,7 @@
         "ESM",
         "import export"
       ],
-      "description": "```javascript\n// math.js\nexport const add = (a, b) => a + b;\n// main.js\nimport { add } from './math.js';\n```",
+      "description": "Declare explicit imports and exports so files have separate scopes and dependencies can be analyzed.\n\n```javascript\n// math.js\nexport const add = (a, b) => a + b;\n// main.js\nimport { add } from './math.js';\n```",
       "related_ids": [
         "javascript-dynamic-import",
         "javascript-commonjs",
@@ -423,7 +423,7 @@
       "scope": "JavaScript",
       "category": "Modules and runtime",
       "aliases": [],
-      "description": "```javascript\nconst { add } = await import('./math.js');\n```",
+      "description": "Load a module asynchronously at runtime, useful when code is needed only conditionally.\n\n```javascript\nconst { add } = await import('./math.js');\n```",
       "related_ids": [
         "javascript-es-module",
         "javascript-commonjs",
@@ -437,7 +437,7 @@
       "scope": "JavaScript",
       "category": "Modules and runtime",
       "aliases": [],
-      "description": "```javascript\n// math.cjs\nmodule.exports = { add: (a, b) => a + b };\n// main.cjs\nconst { add } = require('./math.cjs');\n```",
+      "description": "Expose and load modules through module.exports and require, a convention widely used by older Node.js code.\n\n```javascript\n// math.cjs\nmodule.exports = { add: (a, b) => a + b };\n// main.cjs\nconst { add } = require('./math.cjs');\n```",
       "related_ids": [
         "javascript-es-module",
         "javascript-dynamic-import",
@@ -454,7 +454,7 @@
         "JSON.stringify",
         "JSON.parse"
       ],
-      "description": "```javascript\nconst text = JSON.stringify({ id: 1 });\nconst data = JSON.parse(text);\n```"
+      "description": "Encode compatible data as text for storage or transport and reconstruct it later; not all JavaScript values survive.\n\n```javascript\nconst text = JSON.stringify({ id: 1 });\nconst data = JSON.parse(text);\n```"
     },
     {
       "id": "javascript-structuredclone",
@@ -475,7 +475,7 @@
         "querySelector",
         "querySelectorAll"
       ],
-      "description": "```javascript\nconst panel = document.querySelector('#panel');\nconst rows = panel.querySelectorAll('.row');\n```",
+      "description": "Find elements in the current document or subtree using CSS selectors.\n\n```javascript\nconst panel = document.querySelector('#panel');\nconst rows = panel.querySelectorAll('.row');\n```",
       "related_ids": [
         "javascript-dom-creation",
         "javascript-event-delegation",
@@ -493,7 +493,7 @@
         "createElement",
         "textContent"
       ],
-      "description": "```javascript\nconst p = document.createElement('p');\np.textContent = userInput;\ndocument.body.append(p);\n```",
+      "description": "Build document elements programmatically and insert text without interpreting it as HTML.\n\n```javascript\nconst p = document.createElement('p');\np.textContent = userInput;\ndocument.body.append(p);\n```",
       "related_ids": [
         "javascript-dom-query",
         "javascript-event-delegation",
@@ -510,7 +510,7 @@
       "aliases": [
         "closest method"
       ],
-      "description": "```javascript\nlist.addEventListener('click', e => {\n  const button = e.target.closest('button[data-id]');\n  if (button && list.contains(button)) select(button.dataset.id);\n});\n```",
+      "description": "Handle events from many descendants through one ancestor listener, including dynamically inserted children.\n\n```javascript\nlist.addEventListener('click', e => {\n  const button = e.target.closest('button[data-id]');\n  if (button && list.contains(button)) select(button.dataset.id);\n});\n```",
       "related_ids": [
         "javascript-dom-query",
         "javascript-dom-creation",
@@ -525,7 +525,7 @@
       "scope": "JavaScript",
       "category": "Browser APIs",
       "aliases": [],
-      "description": "```javascript\nconst observer = new MutationObserver(records => scheduleRefresh());\nobserver.observe(document.body, { childList: true, subtree: true });\n// Cleanup: observer.disconnect();\n```",
+      "description": "React to DOM mutations without repeatedly polling the whole document; disconnect when observation is no longer needed.\n\n```javascript\nconst observer = new MutationObserver(records => scheduleRefresh());\nobserver.observe(document.body, { childList: true, subtree: true });\n// Cleanup: observer.disconnect();\n```",
       "related_ids": [
         "javascript-dom-query",
         "javascript-dom-creation",
@@ -540,7 +540,7 @@
       "scope": "JavaScript",
       "category": "Browser APIs",
       "aliases": [],
-      "description": "```javascript\nlocalStorage.setItem('prefs', JSON.stringify(prefs));\nconst saved = JSON.parse(localStorage.getItem('prefs') ?? '{}');\n```"
+      "description": "Persist small string-valued settings for the current origin across page reloads.\n\n```javascript\nlocalStorage.setItem('prefs', JSON.stringify(prefs));\nconst saved = JSON.parse(localStorage.getItem('prefs') ?? '{}');\n```"
     },
     {
       "id": "javascript-fetch",
@@ -549,7 +549,7 @@
       "scope": "JavaScript",
       "category": "Browser APIs",
       "aliases": [],
-      "description": "```javascript\nconst res = await fetch('/api/items', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(item) });\nif (!res.ok) throw new Error(String(res.status));\n```"
+      "description": "Send HTTP requests asynchronously and explicitly check HTTP status before treating a response as successful.\n\n```javascript\nconst res = await fetch('/api/items', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(item) });\nif (!res.ok) throw new Error(String(res.status));\n```"
     },
     {
       "id": "javascript-urlsearchparams",
@@ -558,7 +558,7 @@
       "scope": "JavaScript",
       "category": "Browser APIs",
       "aliases": [],
-      "description": "```javascript\nconst url = new URL('/search', location.origin);\nurl.searchParams.set('q', query);\n```"
+      "description": "Construct and encode query parameters without manually concatenating URL strings.\n\n```javascript\nconst url = new URL('/search', location.origin);\nurl.searchParams.set('q', query);\n```"
     },
     {
       "id": "javascript-web-worker",
@@ -569,7 +569,7 @@
       "aliases": [
         "Worker"
       ],
-      "description": "```javascript\n// main.js\nconst worker = new Worker('./worker.js', { type: 'module' });\nworker.onmessage = e => console.log(e.data);\nworker.postMessage(42);\n// worker.js\nself.onmessage = e => self.postMessage(e.data * 2);\n```"
+      "description": "Run JavaScript in a separate worker context and exchange messages, keeping heavy computation off the UI thread.\n\n```javascript\n// main.js\nconst worker = new Worker('./worker.js', { type: 'module' });\nworker.onmessage = e => console.log(e.data);\nworker.postMessage(42);\n// worker.js\nself.onmessage = e => self.postMessage(e.data * 2);\n```"
     },
     {
       "id": "javascript-requestanimationframe",
@@ -578,7 +578,7 @@
       "scope": "JavaScript",
       "category": "Browser APIs",
       "aliases": [],
-      "description": "```javascript\nlet frame;\nfunction tick(t) { draw(t); frame = requestAnimationFrame(tick); }\nframe = requestAnimationFrame(tick);\n// Cleanup: cancelAnimationFrame(frame);\n```"
+      "description": "Schedule visual updates around the browser's rendering cycle rather than using an arbitrary timer.\n\n```javascript\nlet frame;\nfunction tick(t) { draw(t); frame = requestAnimationFrame(tick); }\nframe = requestAnimationFrame(tick);\n// Cleanup: cancelAnimationFrame(frame);\n```"
     },
     {
       "id": "javascript-intersectionobserver",
@@ -587,7 +587,7 @@
       "scope": "JavaScript",
       "category": "Browser APIs",
       "aliases": [],
-      "description": "```javascript\nconst io = new IntersectionObserver(entries => {\n  for (const e of entries) if (e.isIntersecting) loadMore();\n});\nio.observe(sentinel);\n```"
+      "description": "Observe when an element intersects a viewport or container, useful for lazy loading and visibility-triggered work.\n\n```javascript\nconst io = new IntersectionObserver(entries => {\n  for (const e of entries) if (e.isIntersecting) loadMore();\n});\nio.observe(sentinel);\n```"
     },
     {
       "id": "javascript-javascript",

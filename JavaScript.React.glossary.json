@@ -9,7 +9,7 @@
       "scope": "React",
       "category": "Components",
       "aliases": [],
-      "description": "```jsx\nfunction Greeting({ name }) {\n  return <h1>Hello {name}</h1>;\n}\n```"
+      "description": "Define a reusable UI unit as a function that returns a description of what should appear for its current inputs.\n\n```jsx\nfunction Greeting({ name }) {\n  return <h1>Hello {name}</h1>;\n}\n```"
     },
     {
       "id": "react-props",
@@ -18,7 +18,7 @@
       "scope": "React",
       "category": "Components",
       "aliases": [],
-      "description": "```jsx\nfunction Card({ title, children }) {\n  return <section><h2>{title}</h2>{children}</section>;\n}\n```"
+      "description": "Pass data and nested UI from a parent into a child component; the child should not mutate those inputs.\n\n```jsx\nfunction Card({ title, children }) {\n  return <section><h2>{title}</h2>{children}</section>;\n}\n```"
     },
     {
       "id": "react-list-rendering",
@@ -27,7 +27,7 @@
       "scope": "React",
       "category": "Components",
       "aliases": [],
-      "description": "```jsx\nfunction List({ items }) {\n  return <ul>{items.map(item => <li key={item.id}>{item.name}</li>)}</ul>;\n}\n```"
+      "description": "Transform data into UI elements and give each item a stable identity so React can track it across insertions and reordering.\n\n```jsx\nfunction List({ items }) {\n  return <ul>{items.map(item => <li key={item.id}>{item.name}</li>)}</ul>;\n}\n```"
     },
     {
       "id": "react-conditional-rendering",
@@ -36,7 +36,7 @@
       "scope": "React",
       "category": "Components",
       "aliases": [],
-      "description": "```jsx\nreturn isLoading ? <Spinner /> : <Results />;\n```"
+      "description": "Choose which UI subtree appears based on application state, such as loading versus completed results.\n\n```jsx\nreturn isLoading ? <Spinner /> : <Results />;\n```"
     },
     {
       "id": "react-controlled-input",
@@ -45,7 +45,7 @@
       "scope": "React",
       "category": "Components",
       "aliases": [],
-      "description": "```jsx\nconst [name, setName] = useState('');\nreturn <input value={name} onChange={e => setName(e.target.value)} />;\n```"
+      "description": "Make React state the source of truth for a form field, updating it whenever the user edits the input.\n\n```jsx\nconst [name, setName] = useState('');\nreturn <input value={name} onChange={e => setName(e.target.value)} />;\n```"
     },
     {
       "id": "react-lifting-state",
@@ -54,7 +54,7 @@
       "scope": "React",
       "category": "Components",
       "aliases": [],
-      "description": "```jsx\nfunction Parent() {\n  const [value, setValue] = useState('');\n  return <Editor value={value} onChange={setValue} />;\n}\n```"
+      "description": "Move shared state into a common ancestor so multiple components can coordinate through one authoritative value.\n\n```jsx\nfunction Parent() {\n  const [value, setValue] = useState('');\n  return <Editor value={value} onChange={setValue} />;\n}\n```"
     },
     {
       "id": "react-usestate",
@@ -63,7 +63,7 @@
       "scope": "React",
       "category": "State and effects",
       "aliases": [],
-      "description": "```jsx\nconst [count, setCount] = useState(0);\nreturn <button onClick={() => setCount(c => c + 1)}>{count}</button>;\n```"
+      "description": "Store a value across renders; updating it requests a new render, and functional updates derive from the previous queued value.\n\n```jsx\nconst [count, setCount] = useState(0);\nreturn <button onClick={() => setCount(c => c + 1)}>{count}</button>;\n```"
     },
     {
       "id": "react-immutable-update",
@@ -72,7 +72,7 @@
       "scope": "React",
       "category": "State and effects",
       "aliases": [],
-      "description": "```jsx\nsetItems(items => items.map(x => x.id === id ? { ...x, done: true } : x));\n```"
+      "description": "Replace changed objects and arrays rather than mutating existing state so React can detect changes reliably.\n\n```jsx\nsetItems(items => items.map(x => x.id === id ? { ...x, done: true } : x));\n```"
     },
     {
       "id": "react-useeffect",
@@ -90,7 +90,7 @@
       "scope": "React",
       "category": "State and effects",
       "aliases": [],
-      "description": "```jsx\nconst input = useRef(null);\nreturn <><input ref={input} /><button onClick={() => input.current.focus()}>Focus</button></>;\n```"
+      "description": "Keep a mutable reference across renders without requesting a new render; useful for DOM handles and nonvisual bookkeeping.\n\n```jsx\nconst input = useRef(null);\nreturn <><input ref={input} /><button onClick={() => input.current.focus()}>Focus</button></>;\n```"
     },
     {
       "id": "react-usereducer",
@@ -99,7 +99,7 @@
       "scope": "React",
       "category": "State and effects",
       "aliases": [],
-      "description": "```jsx\nfunction reducer(state, action) {\n  return action.type === 'increment' ? state + 1 : state;\n}\nconst [count, dispatch] = useReducer(reducer, 0);\n```"
+      "description": "Centralize related state transitions in a reducer that computes the next state from the current state and an action.\n\n```jsx\nfunction reducer(state, action) {\n  return action.type === 'increment' ? state + 1 : state;\n}\nconst [count, dispatch] = useReducer(reducer, 0);\n```"
     },
     {
       "id": "react-usecontext",
@@ -108,7 +108,7 @@
       "scope": "React",
       "category": "State and effects",
       "aliases": [],
-      "description": "```jsx\nconst Theme = createContext('light');\nfunction Child() { return <p>{useContext(Theme)}</p>; }\n// Parent: <Theme.Provider value=\"dark\"><Child /></Theme.Provider>\n```"
+      "description": "Read a value supplied by an ancestor without manually passing it through every intervening component.\n\n```jsx\nconst Theme = createContext('light');\nfunction Child() { return <p>{useContext(Theme)}</p>; }\n// Parent: <Theme.Provider value=\"dark\"><Child /></Theme.Provider>\n```"
     },
     {
       "id": "react-custom-hook",
@@ -117,7 +117,7 @@
       "scope": "React",
       "category": "State and effects",
       "aliases": [],
-      "description": "```jsx\nfunction useOnline() {\n  const [online, setOnline] = useState(navigator.onLine);\n  useEffect(() => {\n    const update = () => setOnline(navigator.onLine);\n    window.addEventListener('online', update);\n    window.addEventListener('offline', update);\n    return () => { window.removeEventListener('online', update); window.removeEventListener('offline', update); };\n  }, []);\n  return online;\n}\n```"
+      "description": "Package reusable stateful behavior and effect lifecycle logic into a function that components can call.\n\n```jsx\nfunction useOnline() {\n  const [online, setOnline] = useState(navigator.onLine);\n  useEffect(() => {\n    const update = () => setOnline(navigator.onLine);\n    window.addEventListener('online', update);\n    window.addEventListener('offline', update);\n    return () => { window.removeEventListener('online', update); window.removeEventListener('offline', update); };\n  }, []);\n  return online;\n}\n```"
     },
     {
       "id": "react-usememo",
@@ -144,7 +144,7 @@
       "scope": "React",
       "category": "Rendering and performance",
       "aliases": [],
-      "description": "```jsx\nconst Row = memo(function Row({ name }) { return <li>{name}</li>; });\n```"
+      "description": "Allow React to skip rendering a component when its props are unchanged; this is an optimization, not a guarantee.\n\n```jsx\nconst Row = memo(function Row({ name }) { return <li>{name}</li>; });\n```"
     },
     {
       "id": "react-suspense",
@@ -153,7 +153,7 @@
       "scope": "React",
       "category": "Rendering and performance",
       "aliases": [],
-      "description": "```jsx\nconst Panel = lazy(() => import('./Panel.jsx'));\nreturn <Suspense fallback={<p>Loading...</p>}><Panel /></Suspense>;\n```"
+      "description": "Show fallback UI while a compatible child is suspended, such as a lazily loaded component.\n\n```jsx\nconst Panel = lazy(() => import('./Panel.jsx'));\nreturn <Suspense fallback={<p>Loading...</p>}><Panel /></Suspense>;\n```"
     },
     {
       "id": "react-usetransition",
@@ -171,7 +171,7 @@
       "scope": "React",
       "category": "Rendering and performance",
       "aliases": [],
-      "description": "```jsx\nreturn createPortal(<Dialog />, document.body);\n```"
+      "description": "Render a subtree into a different DOM container while preserving its position in the React component tree; useful for dialogs.\n\n```jsx\nreturn createPortal(<Dialog />, document.body);\n```"
     },
     {
       "id": "react-createroot",
@@ -180,7 +180,7 @@
       "scope": "React",
       "category": "Rendering and performance",
       "aliases": [],
-      "description": "```jsx\nimport { createRoot } from 'react-dom/client';\ncreateRoot(document.getElementById('root')).render(<App />);\n```"
+      "description": "Attach React to a DOM container and start rendering the application's component tree.\n\n```jsx\nimport { createRoot } from 'react-dom/client';\ncreateRoot(document.getElementById('root')).render(<App />);\n```"
     },
     {
       "id": "react-react",

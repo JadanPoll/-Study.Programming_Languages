@@ -9,7 +9,7 @@
       "scope": "SQLite",
       "category": "Queries",
       "aliases": [],
-      "description": "```sql\nSELECT name, score FROM users WHERE score > 10 ORDER BY score DESC LIMIT 5;\n```"
+      "description": "Retrieve selected columns and rows, optionally sorting and limiting the result without modifying stored data.\n\n```sql\nSELECT name, score FROM users WHERE score > 10 ORDER BY score DESC LIMIT 5;\n```"
     },
     {
       "id": "sqlite-join",
@@ -18,7 +18,7 @@
       "scope": "SQLite",
       "category": "Queries",
       "aliases": [],
-      "description": "```sql\nSELECT u.name, o.total FROM users u JOIN orders o ON o.user_id = u.id;\n```"
+      "description": "Combine rows from two tables when their keys or another join condition match.\n\n```sql\nSELECT u.name, o.total FROM users u JOIN orders o ON o.user_id = u.id;\n```"
     },
     {
       "id": "sqlite-left-join",
@@ -27,7 +27,7 @@
       "scope": "SQLite",
       "category": "Queries",
       "aliases": [],
-      "description": "```sql\nSELECT u.name, o.id FROM users u LEFT JOIN orders o ON o.user_id = u.id;\n```"
+      "description": "Preserve every row from the left table even when no matching right-hand row exists; missing right values become NULL.\n\n```sql\nSELECT u.name, o.id FROM users u LEFT JOIN orders o ON o.user_id = u.id;\n```"
     },
     {
       "id": "sqlite-group-by",
@@ -36,7 +36,7 @@
       "scope": "SQLite",
       "category": "Queries",
       "aliases": [],
-      "description": "```sql\nSELECT user_id, SUM(total) FROM orders GROUP BY user_id HAVING SUM(total) > 100;\n```"
+      "description": "Combine rows into groups and calculate aggregate statistics; HAVING filters groups after aggregation.\n\n```sql\nSELECT user_id, SUM(total) FROM orders GROUP BY user_id HAVING SUM(total) > 100;\n```"
     },
     {
       "id": "sqlite-cte",
@@ -45,7 +45,7 @@
       "scope": "SQLite",
       "category": "Queries",
       "aliases": [],
-      "description": "```sql\nWITH totals AS (SELECT user_id, SUM(total) AS total FROM orders GROUP BY user_id) SELECT * FROM totals WHERE total > 100;\n```"
+      "description": "Name an intermediate query with WITH so complex queries can be composed and read in stages.\n\n```sql\nWITH totals AS (SELECT user_id, SUM(total) AS total FROM orders GROUP BY user_id) SELECT * FROM totals WHERE total > 100;\n```"
     },
     {
       "id": "sqlite-window-function",
@@ -54,7 +54,7 @@
       "scope": "SQLite",
       "category": "Queries",
       "aliases": [],
-      "description": "```sql\nSELECT name, score, RANK() OVER (ORDER BY score DESC) AS rank FROM users;\n```"
+      "description": "Calculate rankings or other statistics across related rows without collapsing them into one aggregate row per group.\n\n```sql\nSELECT name, score, RANK() OVER (ORDER BY score DESC) AS rank FROM users;\n```"
     },
     {
       "id": "sqlite-subquery",
@@ -63,7 +63,7 @@
       "scope": "SQLite",
       "category": "Queries",
       "aliases": [],
-      "description": "```sql\nSELECT * FROM users WHERE id IN (SELECT user_id FROM orders);\n```"
+      "description": "Use the result of one query as an input or condition for another query.\n\n```sql\nSELECT * FROM users WHERE id IN (SELECT user_id FROM orders);\n```"
     },
     {
       "id": "sqlite-create-table",
@@ -72,7 +72,7 @@
       "scope": "SQLite",
       "category": "Schema",
       "aliases": [],
-      "description": "```sql\nCREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE);\n```"
+      "description": "Define a persistent table's columns, types and constraints, including how rows are identified.\n\n```sql\nCREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE);\n```"
     },
     {
       "id": "sqlite-foreign-key",
@@ -81,7 +81,7 @@
       "scope": "SQLite",
       "category": "Schema",
       "aliases": [],
-      "description": "```sql\nPRAGMA foreign_keys = ON;\nCREATE TABLE orders (id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(id));\n```"
+      "description": "Require relationships to reference valid parent rows when foreign-key enforcement is enabled on the connection.\n\n```sql\nPRAGMA foreign_keys = ON;\nCREATE TABLE orders (id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(id));\n```"
     },
     {
       "id": "sqlite-upsert",
@@ -90,7 +90,7 @@
       "scope": "SQLite",
       "category": "Schema",
       "aliases": [],
-      "description": "```sql\nINSERT INTO users(id,name) VALUES(1,'Ada') ON CONFLICT(id) DO UPDATE SET name=excluded.name;\n```"
+      "description": "Insert a row or update an existing row when a specified uniqueness conflict occurs, avoiding a separate existence check.\n\n```sql\nINSERT INTO users(id,name) VALUES(1,'Ada') ON CONFLICT(id) DO UPDATE SET name=excluded.name;\n```"
     },
     {
       "id": "sqlite-alter-table",
@@ -99,7 +99,7 @@
       "scope": "SQLite",
       "category": "Schema",
       "aliases": [],
-      "description": "```sql\nALTER TABLE users ADD COLUMN score INTEGER DEFAULT 0;\n```"
+      "description": "Change an existing table's schema, for example by adding a column without rebuilding all application data manually.\n\n```sql\nALTER TABLE users ADD COLUMN score INTEGER DEFAULT 0;\n```"
     },
     {
       "id": "sqlite-check-constraint",
@@ -108,7 +108,7 @@
       "scope": "SQLite",
       "category": "Schema",
       "aliases": [],
-      "description": "```sql\nCREATE TABLE stock (qty INTEGER CHECK(qty >= 0));\n```"
+      "description": "Reject stored values that violate a declared condition, subject to SQLite's NULL constraint semantics.\n\n```sql\nCREATE TABLE stock (qty INTEGER CHECK(qty >= 0));\n```"
     },
     {
       "id": "sqlite-strict-table",
@@ -117,7 +117,7 @@
       "scope": "SQLite",
       "category": "Schema",
       "aliases": [],
-      "description": "```sql\nCREATE TABLE readings (value REAL NOT NULL) STRICT;\n```"
+      "description": "Require values to conform to declared SQLite storage types where lossless conversion is possible, rather than allowing arbitrary storage classes.\n\n```sql\nCREATE TABLE readings (value REAL NOT NULL) STRICT;\n```"
     },
     {
       "id": "sqlite-transaction",
@@ -135,7 +135,7 @@
       "scope": "SQLite",
       "category": "Persistence",
       "aliases": [],
-      "description": "```sql\nSAVEPOINT step;\nUPDATE users SET score=0;\nROLLBACK TO step;\nRELEASE step;\n```"
+      "description": "Mark an intermediate point in a transaction so part of the work can be rolled back without discarding everything.\n\n```sql\nSAVEPOINT step;\nUPDATE users SET score=0;\nROLLBACK TO step;\nRELEASE step;\n```"
     },
     {
       "id": "sqlite-wal",
@@ -153,7 +153,7 @@
       "scope": "SQLite",
       "category": "Persistence",
       "aliases": [],
-      "description": "```sql\nCREATE INDEX idx_orders_user ON orders(user_id);\n```"
+      "description": "Maintain an auxiliary search structure that speeds selected queries at the cost of storage and additional write work.\n\n```sql\nCREATE INDEX idx_orders_user ON orders(user_id);\n```"
     },
     {
       "id": "sqlite-query-plan",
@@ -162,7 +162,7 @@
       "scope": "SQLite",
       "category": "Persistence",
       "aliases": [],
-      "description": "```sql\nEXPLAIN QUERY PLAN SELECT * FROM orders WHERE user_id=42;\n```"
+      "description": "Inspect how SQLite intends to access tables and indexes, helping diagnose unnecessary full scans.\n\n```sql\nEXPLAIN QUERY PLAN SELECT * FROM orders WHERE user_id=42;\n```"
     },
     {
       "id": "sqlite-partial-index",
@@ -171,7 +171,7 @@
       "scope": "SQLite",
       "category": "Persistence",
       "aliases": [],
-      "description": "```sql\nCREATE INDEX idx_pending ON orders(user_id) WHERE status='pending';\n```"
+      "description": "Index only rows satisfying a predicate, reducing index size and maintenance when queries target that subset.\n\n```sql\nCREATE INDEX idx_pending ON orders(user_id) WHERE status='pending';\n```"
     },
     {
       "id": "sqlite-backup",
@@ -180,7 +180,7 @@
       "scope": "SQLite",
       "category": "Persistence",
       "aliases": [],
-      "description": "```sql\nVACUUM INTO 'backup.db';\n```"
+      "description": "Create a compact standalone database copy using VACUUM INTO; the destination must be new or empty.\n\n```sql\nVACUUM INTO 'backup.db';\n```"
     },
     {
       "id": "sqlite-prepared-statement",

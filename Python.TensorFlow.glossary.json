@@ -11,7 +11,7 @@
       "aliases": [
         "tf.constant"
       ],
-      "description": "```python\nimport tensorflow as tf\nx = tf.constant([[1.,2.],[3.,4.]])\nprint(x.shape, x.dtype)\n```"
+      "description": "Represent multidimensional numerical values with shape and data type; ordinary tensors are immutable.\n\n```python\nimport tensorflow as tf\nx = tf.constant([[1.,2.],[3.,4.]])\nprint(x.shape, x.dtype)\n```"
     },
     {
       "id": "python-tensorflow-tf-variable",
@@ -20,7 +20,7 @@
       "scope": "Python.TensorFlow",
       "category": "Tensor mechanics",
       "aliases": [],
-      "description": "```python\nw = tf.Variable(2.0)\nw.assign_add(1.0)\nprint(w.numpy())\n```",
+      "description": "Hold mutable numerical state, typically learnable parameters, that can be updated by assignment or an optimizer.\n\n```python\nw = tf.Variable(2.0)\nw.assign_add(1.0)\nprint(w.numpy())\n```",
       "related_ids": [
         "python-tensorflow-tf-gradienttape",
         "python-tensorflow-custom-training-step",
@@ -35,7 +35,7 @@
       "scope": "Python.TensorFlow",
       "category": "Tensor mechanics",
       "aliases": [],
-      "description": "```python\nx = tf.range(12)\ny = tf.reshape(x,[3,-1])\n```"
+      "description": "Change tensor dimensions without changing its element count or logical element sequence.\n\n```python\nx = tf.range(12)\ny = tf.reshape(x,[3,-1])\n```"
     },
     {
       "id": "python-tensorflow-tf-transpose",
@@ -44,7 +44,7 @@
       "scope": "Python.TensorFlow",
       "category": "Tensor mechanics",
       "aliases": [],
-      "description": "```python\nx = tf.zeros([8,32,32,3])\ny = tf.transpose(x,[0,3,1,2])\n```"
+      "description": "Reorder tensor axes, such as converting between channel-last and channel-first image layouts.\n\n```python\nx = tf.zeros([8,32,32,3])\ny = tf.transpose(x,[0,3,1,2])\n```"
     },
     {
       "id": "python-tensorflow-tf-broadcast-to",
@@ -53,7 +53,7 @@
       "scope": "Python.TensorFlow",
       "category": "Tensor mechanics",
       "aliases": [],
-      "description": "```python\nbias = tf.constant([1.,2.,3.])\ny = tf.zeros([4,3]) + bias\n```"
+      "description": "Expand a tensor logically to a compatible larger shape; ordinary arithmetic often broadcasts implicitly without an explicit call.\n\n```python\nbias = tf.constant([1.,2.,3.])\ny = tf.zeros([4,3]) + bias\n```"
     },
     {
       "id": "python-tensorflow-tf-gradienttape",
@@ -115,7 +115,7 @@
       "aliases": [
         "tf.data.Dataset"
       ],
-      "description": "```python\nds = tf.data.Dataset.from_tensor_slices((X,y))\nds = ds.shuffle(1000).batch(32).prefetch(tf.data.AUTOTUNE)\n```",
+      "description": "Build a composable input pipeline that streams, shuffles, batches and prefetches training examples.\n\n```python\nds = tf.data.Dataset.from_tensor_slices((X,y))\nds = ds.shuffle(1000).batch(32).prefetch(tf.data.AUTOTUNE)\n```",
       "related_ids": [
         "python-tensorflow-tf-data-map",
         "python-tensorflow-prefetch",
@@ -130,7 +130,7 @@
       "scope": "Python.TensorFlow",
       "category": "Tensor mechanics",
       "aliases": [],
-      "description": "```python\nds = ds.map(lambda x,y:(tf.cast(x,tf.float32)/255.,y),num_parallel_calls=tf.data.AUTOTUNE)\n```",
+      "description": "Apply preprocessing to dataset elements, optionally scheduling independent transformations in parallel.\n\n```python\nds = ds.map(lambda x,y:(tf.cast(x,tf.float32)/255.,y),num_parallel_calls=tf.data.AUTOTUNE)\n```",
       "related_ids": [
         "python-tensorflow-tf-data",
         "python-tensorflow-prefetch",
@@ -147,7 +147,7 @@
       "aliases": [
         "keras.Sequential"
       ],
-      "description": "```python\nfrom tensorflow import keras\nfrom tensorflow.keras import layers\nmodel = keras.Sequential([keras.Input((128,)),layers.Dense(64,activation='relu'),layers.Dense(10)])\n```",
+      "description": "Build a network by stacking layers in a straight pipeline, appropriate when each layer has one input and output.\n\n```python\nfrom tensorflow import keras\nfrom tensorflow.keras import layers\nmodel = keras.Sequential([keras.Input((128,)),layers.Dense(64,activation='relu'),layers.Dense(10)])\n```",
       "related_ids": [
         "python-tensorflow-functional-api",
         "python-tensorflow-custom-layer",
@@ -164,7 +164,7 @@
       "aliases": [
         "keras.Model"
       ],
-      "description": "```python\ninputs = keras.Input(shape=(128,))\nx = layers.Dense(64,activation='relu')(inputs)\noutputs = layers.Dense(10)(x)\nmodel = keras.Model(inputs,outputs)\n```",
+      "description": "Construct a model as a graph of connected layers, enabling branches, shared layers and multiple inputs or outputs.\n\n```python\ninputs = keras.Input(shape=(128,))\nx = layers.Dense(64,activation='relu')(inputs)\noutputs = layers.Dense(10)(x)\nmodel = keras.Model(inputs,outputs)\n```",
       "related_ids": [
         "python-tensorflow-sequential-model",
         "python-tensorflow-custom-layer",
@@ -179,7 +179,7 @@
       "scope": "Python.TensorFlow",
       "category": "Keras and training",
       "aliases": [],
-      "description": "```python\nmodel.compile(optimizer=keras.optimizers.Adam(3e-4),\n    loss=keras.losses.SparseCategoricalCrossentropy(from_logits=True),\n    metrics=['accuracy'])\n```",
+      "description": "Configure the optimizer, loss and metrics that Keras will use in its managed training loop.\n\n```python\nmodel.compile(optimizer=keras.optimizers.Adam(3e-4),\n    loss=keras.losses.SparseCategoricalCrossentropy(from_logits=True),\n    metrics=['accuracy'])\n```",
       "related_ids": [
         "python-tensorflow-sequential-model",
         "python-tensorflow-functional-api",
@@ -196,7 +196,7 @@
       "aliases": [
         "keras fit"
       ],
-      "description": "```python\nhistory = model.fit(train_ds, validation_data=val_ds, epochs=5)\n```",
+      "description": "Run the managed training loop over batches and epochs, optionally evaluating validation data and collecting metrics.\n\n```python\nhistory = model.fit(train_ds, validation_data=val_ds, epochs=5)\n```",
       "related_ids": [
         "python-tensorflow-sequential-model",
         "python-tensorflow-functional-api",
@@ -226,7 +226,7 @@
       "scope": "Python.TensorFlow",
       "category": "Keras and training",
       "aliases": [],
-      "description": "```python\nclass Scale(layers.Layer):\n    def build(self,shape):\n        self.scale = self.add_weight(shape=(),initializer='ones',trainable=True)\n    def call(self,x): return x*self.scale\n```",
+      "description": "Define reusable neural-network computation together with its trainable weights using the Keras Layer abstraction.\n\n```python\nclass Scale(layers.Layer):\n    def build(self,shape):\n        self.scale = self.add_weight(shape=(),initializer='ones',trainable=True)\n    def call(self,x): return x*self.scale\n```",
       "related_ids": [
         "python-tensorflow-sequential-model",
         "python-tensorflow-functional-api",
@@ -241,7 +241,7 @@
       "scope": "Python.TensorFlow",
       "category": "Keras and training",
       "aliases": [],
-      "description": "```python\nstop = keras.callbacks.EarlyStopping(monitor='val_loss',patience=3,restore_best_weights=True)\nmodel.fit(train_ds,validation_data=val_ds,callbacks=[stop])\n```"
+      "description": "Attach behavior to training lifecycle events, such as stopping when validation performance no longer improves.\n\n```python\nstop = keras.callbacks.EarlyStopping(monitor='val_loss',patience=3,restore_best_weights=True)\nmodel.fit(train_ds,validation_data=val_ds,callbacks=[stop])\n```"
     },
     {
       "id": "python-tensorflow-model-saving",
@@ -250,7 +250,7 @@
       "scope": "Python.TensorFlow",
       "category": "Keras and training",
       "aliases": [],
-      "description": "```python\nmodel.save('model.keras')\nrestored = keras.models.load_model('model.keras')\n```",
+      "description": "Serialize a Keras model's architecture and weights for loading later in a compatible Keras environment.\n\n```python\nmodel.save('model.keras')\nrestored = keras.models.load_model('model.keras')\n```",
       "related_ids": [
         "python-tensorflow-savedmodel-export",
         "python-tensorflow-tensorflow-serving",
@@ -280,7 +280,7 @@
       "scope": "Python.TensorFlow",
       "category": "Keras and training",
       "aliases": [],
-      "description": "```python\nkeras.mixed_precision.set_global_policy('mixed_float16')\n# Construct model after setting policy; use FP32 outputs for sensitive losses.\n```"
+      "description": "Choose lower-precision computation for appropriate layers while retaining suitable higher-precision state and numerically sensitive operations.\n\n```python\nkeras.mixed_precision.set_global_policy('mixed_float16')\n# Construct model after setting policy; use FP32 outputs for sensitive losses.\n```"
     },
     {
       "id": "python-tensorflow-mirroredstrategy",
@@ -291,7 +291,7 @@
       "aliases": [
         "tf.distribute.MirroredStrategy"
       ],
-      "description": "```python\nstrategy = tf.distribute.MirroredStrategy()\nwith strategy.scope():\n    model = build_model()\n    model.compile(optimizer='adam',loss=loss_fn)\nmodel.fit(train_ds,epochs=3)\n```"
+      "description": "Replicate a model across devices on one machine and synchronize updates during distributed training.\n\n```python\nstrategy = tf.distribute.MirroredStrategy()\nwith strategy.scope():\n    model = build_model()\n    model.compile(optimizer='adam',loss=loss_fn)\nmodel.fit(train_ds,epochs=3)\n```"
     },
     {
       "id": "python-tensorflow-tensorflow",

@@ -72,7 +72,7 @@
       "scope": "C.Algorithmic_Patterns",
       "category": "Representation and lookup",
       "aliases": [],
-      "description": "```c\n// Free bit=0; operate on a non-full 64-bit word.\nuint64_t free_bits=~used;\nif(free_bits){\n    unsigned i=__builtin_ctzll(free_bits);\n    used|=UINT64_C(1)<<i;\n}\n```"
+      "description": "Represent allocation status as bits; find a clear bit to locate a free slot without scanning every object.\n\n```c\n// Free bit=0; operate on a non-full 64-bit word.\nuint64_t free_bits=~used;\nif(free_bits){\n    unsigned i=__builtin_ctzll(free_bits);\n    used|=UINT64_C(1)<<i;\n}\n```"
     },
     {
       "id": "c-algorithmic_patterns-union-find",
@@ -81,7 +81,7 @@
       "scope": "C.Algorithmic_Patterns",
       "category": "Representation and lookup",
       "aliases": [],
-      "description": "```c\nint root(int x){\n    while(parent[x]!=x){parent[x]=parent[parent[x]];x=parent[x];}\n    return x;\n}\n// Union by rank/size complements path compression.\n```"
+      "description": "Maintain disjoint groups and answer whether two elements belong to the same group; path compression shortens future searches.\n\n```c\nint root(int x){\n    while(parent[x]!=x){parent[x]=parent[parent[x]];x=parent[x];}\n    return x;\n}\n// Union by rank/size complements path compression.\n```"
     },
     {
       "id": "c-algorithmic_patterns-prefix-sum",
@@ -90,7 +90,7 @@
       "scope": "C.Algorithmic_Patterns",
       "category": "Representation and lookup",
       "aliases": [],
-      "description": "```c\nprefix[0]=0;\nfor(size_t i=0;i<n;i++)prefix[i+1]=prefix[i]+a[i];\n// Sum over [l,r): prefix[r]-prefix[l].\n```"
+      "description": "Precompute cumulative totals so any contiguous range sum becomes two lookups and a subtraction.\n\n```c\nprefix[0]=0;\nfor(size_t i=0;i<n;i++)prefix[i+1]=prefix[i]+a[i];\n// Sum over [l,r): prefix[r]-prefix[l].\n```"
     },
     {
       "id": "c-algorithmic_patterns-sliding-window",
@@ -99,7 +99,7 @@
       "scope": "C.Algorithmic_Patterns",
       "category": "Representation and lookup",
       "aliases": [],
-      "description": "```c\n// Fixed-width sum; 0<k<=n; accumulator wide enough.\nfor(size_t i=0;i<k;i++)sum+=a[i];\nfor(size_t i=k;i<n;i++){sum+=a[i];sum-=a[i-k];}\n```"
+      "description": "Maintain a statistic over a moving range by removing outgoing data and adding incoming data instead of recomputing it.\n\n```c\n// Fixed-width sum; 0<k<=n; accumulator wide enough.\nfor(size_t i=0;i<k;i++)sum+=a[i];\nfor(size_t i=k;i<n;i++){sum+=a[i];sum-=a[i-k];}\n```"
     },
     {
       "id": "c-algorithmic_patterns-two-pointers",
@@ -108,7 +108,7 @@
       "scope": "C.Algorithmic_Patterns",
       "category": "Representation and lookup",
       "aliases": [],
-      "description": "```c\n// Sorted array; sum computed in a wide type.\nsize_t l=0,r=n;\nwhile(l<r && r-l>1){\n    long long s=(long long)a[l]+a[r-1];\n    if(s==target)break;\n    if(s<target)l++;else r--;\n}\n```"
+      "description": "Exploit sorted order to eliminate candidate pairs from either end without checking every pair.\n\n```c\n// Sorted array; sum computed in a wide type.\nsize_t l=0,r=n;\nwhile(l<r && r-l>1){\n    long long s=(long long)a[l]+a[r-1];\n    if(s==target)break;\n    if(s<target)l++;else r--;\n}\n```"
     },
     {
       "id": "c-algorithmic_patterns-binary-search-lower-bound",
@@ -117,7 +117,7 @@
       "scope": "C.Algorithmic_Patterns",
       "category": "Representation and lookup",
       "aliases": [],
-      "description": "```c\nsize_t lo=0,hi=n;\nwhile(lo<hi){\n    size_t mid=lo+(hi-lo)/2;\n    if(a[mid]<key)lo=mid+1;else hi=mid;\n}\n// lo is first index with a[lo]>=key, or n.\n```"
+      "description": "Find the first position where a sorted sequence reaches a target, including the insertion position when the target is absent.\n\n```c\nsize_t lo=0,hi=n;\nwhile(lo<hi){\n    size_t mid=lo+(hi-lo)/2;\n    if(a[mid]<key)lo=mid+1;else hi=mid;\n}\n// lo is first index with a[lo]>=key, or n.\n```"
     },
     {
       "id": "c-algorithmic_patterns-bump-allocator",
@@ -158,7 +158,7 @@
       "scope": "C.Algorithmic_Patterns",
       "category": "Memory and ownership",
       "aliases": [],
-      "description": "```c\n// Single-threaded ownership protocol; counts must not overflow.\nvoid release(struct object *o){\n    if(--o->refs==0){destroy_payload(o);free(o);}\n}\n```"
+      "description": "Track how many owners retain an object and destroy it when the final owner releases it; cycles require another strategy.\n\n```c\n// Single-threaded ownership protocol; counts must not overflow.\nvoid release(struct object *o){\n    if(--o->refs==0){destroy_payload(o);free(o);}\n}\n```"
     },
     {
       "id": "c-algorithmic_patterns-cleanup-ladder",
@@ -178,7 +178,7 @@
       "scope": "C.Algorithmic_Patterns",
       "category": "Memory and ownership",
       "aliases": [],
-      "description": "```c\nstruct particles {\n    float *x,*y,*vx,*vy;\n    size_t n;\n};\nfor(size_t i=0;i<p->n;i++)p->x[i]+=p->vx[i]*dt;\n```",
+      "description": "Store each field in a separate contiguous array to improve locality and vectorization when processing one field across many objects.\n\n```c\nstruct particles {\n    float *x,*y,*vx,*vy;\n    size_t n;\n};\nfor(size_t i=0;i<p->n;i++)p->x[i]+=p->vx[i]*dt;\n```",
       "related_ids": [
         "c-algorithmic_patterns-tiled-loop",
         "c-algorithmic_patterns-cache-line",
@@ -193,7 +193,7 @@
       "scope": "C.Algorithmic_Patterns",
       "category": "Memory and ownership",
       "aliases": [],
-      "description": "```c\nstruct packet { size_t len; unsigned char data[]; };\nif(n>SIZE_MAX-sizeof(struct packet))return NULL;\nstruct packet *p=malloc(sizeof *p+n);\nif(p)p->len=n;\n```"
+      "description": "Allocate a fixed header and variable-length payload together in one block, avoiding a separate payload allocation.\n\n```c\nstruct packet { size_t len; unsigned char data[]; };\nif(n>SIZE_MAX-sizeof(struct packet))return NULL;\nstruct packet *p=malloc(sizeof *p+n);\nif(p)p->len=n;\n```"
     },
     {
       "id": "c-algorithmic_patterns-state-machine",
@@ -202,7 +202,7 @@
       "scope": "C.Algorithmic_Patterns",
       "category": "Control and concurrency",
       "aliases": [],
-      "description": "```c\nswitch(state){\ncase IDLE: if(event==START)state=RUNNING; break;\ncase RUNNING: if(event==STOP)state=IDLE; break;\ncase ERROR: if(event==RESET)state=IDLE; break;\n}\n```"
+      "description": "Represent behavior as explicit states and event-driven transitions rather than scattered condition flags.\n\n```c\nswitch(state){\ncase IDLE: if(event==START)state=RUNNING; break;\ncase RUNNING: if(event==STOP)state=IDLE; break;\ncase ERROR: if(event==RESET)state=IDLE; break;\n}\n```"
     },
     {
       "id": "c-algorithmic_patterns-dispatch-table",
@@ -211,7 +211,7 @@
       "scope": "C.Algorithmic_Patterns",
       "category": "Control and concurrency",
       "aliases": [],
-      "description": "```c\ntypedef int (*handler)(struct request *);\nstatic handler ops[]={read_op,write_op,close_op};\nif(op>=sizeof ops/sizeof ops[0])return -1;\nreturn ops[op](req);\n```"
+      "description": "Use an operation index to select a function pointer, separating operation selection from implementation.\n\n```c\ntypedef int (*handler)(struct request *);\nstatic handler ops[]={read_op,write_op,close_op};\nif(op>=sizeof ops/sizeof ops[0])return -1;\nreturn ops[op](req);\n```"
     },
     {
       "id": "c-algorithmic_patterns-callback-with-context",
@@ -220,7 +220,7 @@
       "scope": "C.Algorithmic_Patterns",
       "category": "Control and concurrency",
       "aliases": [],
-      "description": "```c\ntypedef void (*visit_fn)(void *ctx,int value);\nvoid visit(const int *a,size_t n,visit_fn f,void *ctx){\n    for(size_t i=0;i<n;i++)f(ctx,a[i]);\n}\n```"
+      "description": "Pass a function together with opaque caller-owned state so generic traversal can invoke specialized behavior without globals.\n\n```c\ntypedef void (*visit_fn)(void *ctx,int value);\nvoid visit(const int *a,size_t n,visit_fn f,void *ctx){\n    for(size_t i=0;i<n;i++)f(ctx,a[i]);\n}\n```"
     },
     {
       "id": "c-algorithmic_patterns-producer-consumer",
@@ -229,7 +229,7 @@
       "scope": "C.Algorithmic_Patterns",
       "category": "Control and concurrency",
       "aliases": [],
-      "description": "```c\n// All queue access protected by the same mutex.\npthread_mutex_lock(&m);\nwhile(queue_empty())pthread_cond_wait(&ready,&m);\nitem=pop();\npthread_mutex_unlock(&m);\n```"
+      "description": "Coordinate a shared work queue using a mutex and condition variable; wait until work exists rather than busy-spinning.\n\n```c\n// All queue access protected by the same mutex.\npthread_mutex_lock(&m);\nwhile(queue_empty())pthread_cond_wait(&ready,&m);\nitem=pop();\npthread_mutex_unlock(&m);\n```"
     },
     {
       "id": "c-algorithmic_patterns-spsc-atomic-ring",
@@ -281,7 +281,7 @@
       "scope": "C.Algorithmic_Patterns",
       "category": "Control and concurrency",
       "aliases": [],
-      "description": "```c\n// Platform-specific MMIO address and ordering requirements.\nvolatile uint32_t *reg=(volatile uint32_t *)REG_ADDR;\nuint32_t v=*reg;\n*reg=v|MASK;\n// volatile alone is not an atomic or memory barrier.\n```"
+      "description": "Access device registers through addresses mapped into memory; hardware-specific ordering and register semantics still apply.\n\n```c\n// Platform-specific MMIO address and ordering requirements.\nvolatile uint32_t *reg=(volatile uint32_t *)REG_ADDR;\nuint32_t v=*reg;\n*reg=v|MASK;\n// volatile alone is not an atomic or memory barrier.\n```"
     },
     {
       "id": "c-algorithmic_patterns-worklist-traversal",
@@ -322,7 +322,7 @@
       "scope": "C.Algorithmic_Patterns",
       "category": "Traversal and parsing",
       "aliases": [],
-      "description": "```c\n// State transition table indexed by state and token class.\nwhile((token=next_token())!=END){\n    action=table[state][classify(token)];\n    if(action==INVALID)return ERROR;\n    state=transition(state,action);\n}\n```"
+      "description": "Represent parsing decisions as a state/token lookup table, separating grammar transitions from the execution loop.\n\n```c\n// State transition table indexed by state and token class.\nwhile((token=next_token())!=END){\n    action=table[state][classify(token)];\n    if(action==INVALID)return ERROR;\n    state=transition(state,action);\n}\n```"
     },
     {
       "id": "c-algorithmic_patterns-tlv-parser",
@@ -342,7 +342,7 @@
       "scope": "C.Algorithmic_Patterns",
       "category": "Traversal and parsing",
       "aliases": [],
-      "description": "```c\n// Integer avalanche mixer; not a cryptographic hash.\nuint32_t mix(uint32_t x){\n    x^=x>>16;x*=UINT32_C(0x7feb352d);\n    x^=x>>15;x*=UINT32_C(0x846ca68b);\n    return x^(x>>16);\n}\n```"
+      "description": "Scramble input bits so nearby values spread across hash buckets; this mixer is not cryptographically secure.\n\n```c\n// Integer avalanche mixer; not a cryptographic hash.\nuint32_t mix(uint32_t x){\n    x^=x>>16;x*=UINT32_C(0x7feb352d);\n    x^=x>>15;x*=UINT32_C(0x846ca68b);\n    return x^(x>>16);\n}\n```"
     },
     {
       "id": "c-algorithmic_patterns-tiled-loop",

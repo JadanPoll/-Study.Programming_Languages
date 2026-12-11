@@ -9,7 +9,7 @@
       "scope": "Java",
       "category": "Language",
       "aliases": [],
-      "description": "```java\nclass Point {\n    final int x, y;\n    Point(int x, int y) { this.x = x; this.y = y; }\n}\n```"
+      "description": "Define an object type with fields and initialize each instance when it is created.\n\n```java\nclass Point {\n    final int x, y;\n    Point(int x, int y) { this.x = x; this.y = y; }\n}\n```"
     },
     {
       "id": "java-interface",
@@ -18,7 +18,7 @@
       "scope": "Java",
       "category": "Language",
       "aliases": [],
-      "description": "```java\ninterface Shape { double area(); }\nrecord Circle(double r) implements Shape {\n    public double area() { return Math.PI * r * r; }\n}\n```"
+      "description": "Specify a behavioral contract independently of implementation, allowing different object types to be used through the same abstraction.\n\n```java\ninterface Shape { double area(); }\nrecord Circle(double r) implements Shape {\n    public double area() { return Math.PI * r * r; }\n}\n```"
     },
     {
       "id": "java-record",
@@ -29,7 +29,7 @@
       "aliases": [
         "Java record"
       ],
-      "description": "```java\nrecord User(long id, String name) {}\nvar u = new User(1, \"Ada\");\nSystem.out.println(u.name());\n```"
+      "description": "Declare a compact data carrier with generated constructor, accessors and value equality; its fields are final but referenced objects may still be mutable.\n\n```java\nrecord User(long id, String name) {}\nvar u = new User(1, \"Ada\");\nSystem.out.println(u.name());\n```"
     },
     {
       "id": "java-sealed-class",
@@ -38,7 +38,7 @@
       "scope": "Java",
       "category": "Language",
       "aliases": [],
-      "description": "```java\nsealed interface Expr permits Lit, Add {}\nrecord Lit(int n) implements Expr {}\nrecord Add(Expr a, Expr b) implements Expr {}\n```"
+      "description": "Restrict which types can implement or extend an abstraction, making its permitted alternatives explicit.\n\n```java\nsealed interface Expr permits Lit, Add {}\nrecord Lit(int n) implements Expr {}\nrecord Add(Expr a, Expr b) implements Expr {}\n```"
     },
     {
       "id": "java-pattern-matching-switch",
@@ -47,7 +47,7 @@
       "scope": "Java",
       "category": "Language",
       "aliases": [],
-      "description": "```java\n// Java 21+; using Expr, Lit, Add above\nstatic int eval(Expr e) {\n    return switch (e) {\n        case Lit l -> l.n();\n        case Add a -> eval(a.a()) + eval(a.b());\n    };\n}\n```"
+      "description": "Select behavior by the concrete variant of a value and bind that variant directly, avoiding manual type tests and casts.\n\n```java\n// Java 21+; using Expr, Lit, Add above\nstatic int eval(Expr e) {\n    return switch (e) {\n        case Lit l -> l.n();\n        case Add a -> eval(a.a()) + eval(a.b());\n    };\n}\n```"
     },
     {
       "id": "java-generic-method",
@@ -56,7 +56,7 @@
       "scope": "Java",
       "category": "Language",
       "aliases": [],
-      "description": "```java\nstatic <T> T first(List<T> xs) { return xs.get(0); }\n```",
+      "description": "Write a method that works for different types while retaining compile-time relationships between its input and output.\n\n```java\nstatic <T> T first(List<T> xs) { return xs.get(0); }\n```",
       "related_ids": [
         "java-wildcard-bounds",
         "java-type-erasure",
@@ -90,7 +90,7 @@
       "scope": "Java",
       "category": "Language",
       "aliases": [],
-      "description": "```java\nComparator<User> cmp = Comparator.comparing(User::name);\nusers.sort(cmp);\n```",
+      "description": "Express a small behavior as a value implementing a functional interface, such as a sorting comparator.\n\n```java\nComparator<User> cmp = Comparator.comparing(User::name);\nusers.sort(cmp);\n```",
       "related_ids": [
         "java-stream-pipeline",
         "java-collectors-groupingby",
@@ -105,7 +105,7 @@
       "scope": "Java",
       "category": "Language",
       "aliases": [],
-      "description": "```java\ntry { return Files.readString(path); }\ncatch (IOException e) { throw new UncheckedIOException(e); }\n```"
+      "description": "Separate ordinary execution from failure handling; propagate or translate errors when the current layer cannot recover.\n\n```java\ntry { return Files.readString(path); }\ncatch (IOException e) { throw new UncheckedIOException(e); }\n```"
     },
     {
       "id": "java-try-with-resources",
@@ -116,7 +116,7 @@
       "aliases": [
         "try with resources"
       ],
-      "description": "```java\ntry (var in = Files.newBufferedReader(path)) {\n    System.out.println(in.readLine());\n}\n```"
+      "description": "Automatically close resources when leaving a block, including when an exception interrupts execution.\n\n```java\ntry (var in = Files.newBufferedReader(path)) {\n    System.out.println(in.readLine());\n}\n```"
     },
     {
       "id": "java-arraylist",
@@ -125,7 +125,7 @@
       "scope": "Java",
       "category": "Collections and streams",
       "aliases": [],
-      "description": "```java\nList<String> names = new ArrayList<>();\nnames.add(\"Ada\");\nSystem.out.println(names.get(0));\n```"
+      "description": "Use a growable indexed sequence backed by an array; it supports efficient positional access and appending.\n\n```java\nList<String> names = new ArrayList<>();\nnames.add(\"Ada\");\nSystem.out.println(names.get(0));\n```"
     },
     {
       "id": "java-hashmap",
@@ -134,7 +134,7 @@
       "scope": "Java",
       "category": "Collections and streams",
       "aliases": [],
-      "description": "```java\nMap<String, Integer> counts = new HashMap<>();\nfor (String word : words) counts.merge(word, 1, Integer::sum);\n```"
+      "description": "Associate keys with values for efficient lookup and aggregation; merge can combine an incoming value with an existing one.\n\n```java\nMap<String, Integer> counts = new HashMap<>();\nfor (String word : words) counts.merge(word, 1, Integer::sum);\n```"
     },
     {
       "id": "java-stream-pipeline",
@@ -146,7 +146,7 @@
         "Stream API",
         "stream"
       ],
-      "description": "```java\nvar names = users.stream().filter(u -> u.id() > 0)\n    .map(User::name).sorted().toList();\n```",
+      "description": "Compose filtering, mapping and other data transformations, then execute them through a terminal operation.\n\n```java\nvar names = users.stream().filter(u -> u.id() > 0)\n    .map(User::name).sorted().toList();\n```",
       "related_ids": [
         "java-lambda-expression",
         "java-collectors-groupingby",
@@ -161,7 +161,7 @@
       "scope": "Java",
       "category": "Collections and streams",
       "aliases": [],
-      "description": "```java\nvar grouped = users.stream().collect(Collectors.groupingBy(User::name));\n```",
+      "description": "Partition stream elements into groups according to a computed key, producing a map of grouped results.\n\n```java\nvar grouped = users.stream().collect(Collectors.groupingBy(User::name));\n```",
       "related_ids": [
         "java-stream-pipeline",
         "java-lambda-expression",
@@ -176,7 +176,7 @@
       "scope": "Java",
       "category": "Collections and streams",
       "aliases": [],
-      "description": "```java\nString name = users.stream().findFirst().map(User::name).orElse(\"unknown\");\n```"
+      "description": "Represent a possibly absent result explicitly and transform it or supply a fallback without scattered null checks.\n\n```java\nString name = users.stream().findFirst().map(User::name).orElse(\"unknown\");\n```"
     },
     {
       "id": "java-immutable-collection",
@@ -185,7 +185,7 @@
       "scope": "Java",
       "category": "Collections and streams",
       "aliases": [],
-      "description": "```java\nvar xs = List.of(1, 2, 3);\nvar ys = new ArrayList<>(xs); // mutable copy\n```"
+      "description": "Create a collection that rejects structural mutation; make a mutable copy when subsequent edits are required.\n\n```java\nvar xs = List.of(1, 2, 3);\nvar ys = new ArrayList<>(xs); // mutable copy\n```"
     },
     {
       "id": "java-equals-and-hashcode",
@@ -203,7 +203,7 @@
       "scope": "Java",
       "category": "Concurrency and runtime",
       "aliases": [],
-      "description": "```java\ntry (var pool = Executors.newFixedThreadPool(4)) { // Java 19+\n    var future = pool.submit(() -> 42);\n    System.out.println(future.get());\n}\n```",
+      "description": "Submit tasks to a managed execution pool rather than creating and coordinating every thread manually.\n\n```java\ntry (var pool = Executors.newFixedThreadPool(4)) { // Java 19+\n    var future = pool.submit(() -> 42);\n    System.out.println(future.get());\n}\n```",
       "related_ids": [
         "java-virtual-thread",
         "java-platform-thread",
@@ -236,7 +236,7 @@
       "scope": "Java",
       "category": "Concurrency and runtime",
       "aliases": [],
-      "description": "```java\nvar result = CompletableFuture.supplyAsync(() -> load())\n    .thenApply(data -> transform(data));\nSystem.out.println(result.join());\n```",
+      "description": "Represent an eventual result and compose dependent stages without blocking at each intermediate step.\n\n```java\nvar result = CompletableFuture.supplyAsync(() -> load())\n    .thenApply(data -> transform(data));\nSystem.out.println(result.join());\n```",
       "related_ids": [
         "java-virtual-thread",
         "java-executorservice",
@@ -251,7 +251,7 @@
       "scope": "Java",
       "category": "Concurrency and runtime",
       "aliases": [],
-      "description": "```java\nclass Counter {\n    private int n;\n    synchronized int increment() { return ++n; }\n}\n```",
+      "description": "Protect a critical section with an object's monitor so threads coordinate access to shared mutable state.\n\n```java\nclass Counter {\n    private int n;\n    synchronized int increment() { return ++n; }\n}\n```",
       "related_ids": [
         "java-volatile",
         "java-atomicinteger",
@@ -266,7 +266,7 @@
       "scope": "Java",
       "category": "Concurrency and runtime",
       "aliases": [],
-      "description": "```java\nvar n = new AtomicInteger();\nn.incrementAndGet();\n```",
+      "description": "Perform indivisible integer updates without an explicit lock around each individual operation.\n\n```java\nvar n = new AtomicInteger();\nn.incrementAndGet();\n```",
       "related_ids": [
         "java-volatile",
         "java-synchronized",
@@ -281,7 +281,7 @@
       "scope": "Java",
       "category": "Concurrency and runtime",
       "aliases": [],
-      "description": "```java\nClass<?> type = Class.forName(\"java.lang.String\");\nSystem.out.println(Arrays.toString(type.getDeclaredMethods()));\n```"
+      "description": "Inspect classes, methods and fields at runtime when their concrete types are not known at compile time.\n\n```java\nClass<?> type = Class.forName(\"java.lang.String\");\nSystem.out.println(Arrays.toString(type.getDeclaredMethods()));\n```"
     },
     {
       "id": "java-annotation",
@@ -290,7 +290,7 @@
       "scope": "Java",
       "category": "Concurrency and runtime",
       "aliases": [],
-      "description": "```java\n@Override public String toString() { return \"Point\"; }\n```"
+      "description": "Attach metadata to declarations for compiler checks, tools or runtime frameworks; Override requests verification of an overridden method.\n\n```java\n@Override public String toString() { return \"Point\"; }\n```"
     },
     {
       "id": "java-java",

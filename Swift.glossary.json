@@ -11,7 +11,7 @@
       "aliases": [
         "if let"
       ],
-      "description": "```swift\nlet name: String? = \"Ada\"\nif let name { print(name) }\nprint(name ?? \"guest\")\n```",
+      "description": "Unwrap a possibly absent value safely and make the non-nil value available inside the conditional scope.\n\n```swift\nlet name: String? = \"Ada\"\nif let name { print(name) }\nprint(name ?? \"guest\")\n```",
       "related_ids": [
         "swift-guard-let",
         "swift-optional",
@@ -26,7 +26,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "```swift\nfunc greet(_ name: String?) {\n    guard let name else { return }\n    print(name)\n}\n```",
+      "description": "Exit early when a required optional is absent, leaving its unwrapped value available for the remainder of the scope.\n\n```swift\nfunc greet(_ name: String?) {\n    guard let name else { return }\n    print(name)\n}\n```",
       "related_ids": [
         "swift-optional-binding",
         "swift-optional",
@@ -41,7 +41,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "```swift\nstruct Point {\n    var x: Int\n    var y: Int\n    mutating func move() { x += 1 }\n}\nvar p = Point(x: 0, y: 0)\np.move()\n```",
+      "description": "Define a value type with fields and behavior; methods that modify the value must be marked mutating.\n\n```swift\nstruct Point {\n    var x: Int\n    var y: Int\n    mutating func move() { x += 1 }\n}\nvar p = Point(x: 0, y: 0)\np.move()\n```",
       "related_ids": [
         "swift-value-semantics",
         "swift-copy-on-write",
@@ -71,7 +71,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "```swift\nfinal class Counter {\n    var n = 0\n    func increment() { n += 1 }\n}\nlet c = Counter()\nc.increment()\n```",
+      "description": "Define a reference type whose instances can be shared and retain identity across assignments.\n\n```swift\nfinal class Counter {\n    var n = 0\n    func increment() { n += 1 }\n}\nlet c = Counter()\nc.increment()\n```",
       "related_ids": [
         "swift-struct",
         "swift-value-semantics",
@@ -88,7 +88,7 @@
       "aliases": [
         "associated values"
       ],
-      "description": "```swift\nenum ResultState {\n    case loading\n    case success(String)\n    case failure(any Error)\n}\nfunc show(_ state: ResultState) {\n    switch state {\n    case .loading: print(\"Loading\")\n    case .success(let s): print(s)\n    case .failure(let e): print(e)\n    }\n}\n```"
+      "description": "Represent mutually exclusive states that each carry their own typed data, enabling exhaustive handling without unrelated nullable fields.\n\n```swift\nenum ResultState {\n    case loading\n    case success(String)\n    case failure(any Error)\n}\nfunc show(_ state: ResultState) {\n    switch state {\n    case .loading: print(\"Loading\")\n    case .success(let s): print(s)\n    case .failure(let e): print(e)\n    }\n}\n```"
     },
     {
       "id": "swift-protocol",
@@ -97,7 +97,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "```swift\nprotocol Shape { var area: Double { get } }\nstruct Square: Shape {\n    let side: Double\n    var area: Double { side * side }\n}\n```",
+      "description": "Specify required behavior independently of the concrete type, allowing different implementations to satisfy the same contract.\n\n```swift\nprotocol Shape { var area: Double { get } }\nstruct Square: Shape {\n    let side: Double\n    var area: Double { side * side }\n}\n```",
       "related_ids": [
         "swift-associatedtype",
         "swift-opaque-type",
@@ -112,7 +112,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "```swift\nextension String {\n    var doubled: String { self + self }\n}\nprint(\"hi\".doubled)\n```"
+      "description": "Add methods, computed properties or conformances to an existing type without editing its original declaration.\n\n```swift\nextension String {\n    var doubled: String { self + self }\n}\nprint(\"hi\".doubled)\n```"
     },
     {
       "id": "swift-generic-constraint",
@@ -121,7 +121,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "```swift\nfunc largest<T: Comparable>(_ a: T, _ b: T) -> T { max(a, b) }\n```"
+      "description": "Write reusable code for types satisfying a required protocol while retaining their concrete type relationships.\n\n```swift\nfunc largest<T: Comparable>(_ a: T, _ b: T) -> T { max(a, b) }\n```"
     },
     {
       "id": "swift-opaque-type",
@@ -164,7 +164,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "```swift\nprotocol Source {\n    associatedtype Item\n    func get() -> Item\n}\n```",
+      "description": "Let each protocol conformer choose a type used by its required methods or properties.\n\n```swift\nprotocol Source {\n    associatedtype Item\n    func get() -> Item\n}\n```",
       "related_ids": [
         "swift-protocol",
         "swift-opaque-type",
@@ -179,7 +179,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "```swift\nlet values = [1, 2, 3].map { $0 * 2 }\n```"
+      "description": "Package executable behavior as a value that may capture surrounding variables, useful for transformations and callbacks.\n\n```swift\nlet values = [1, 2, 3].map { $0 * 2 }\n```"
     },
     {
       "id": "swift-escaping-closure",
@@ -188,7 +188,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "```swift\nfinal class CallbackStore {\n    var handler: (() -> Void)?\n    func register(_ f: @escaping () -> Void) { handler = f }\n}\n```",
+      "description": "Allow a closure to outlive the function receiving it, for example when storing a callback for later execution.\n\n```swift\nfinal class CallbackStore {\n    var handler: (() -> Void)?\n    func register(_ f: @escaping () -> Void) { handler = f }\n}\n```",
       "related_ids": [
         "swift-weak-reference",
         "swift-automatic-reference-counting",
@@ -202,7 +202,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "```swift\nenum ParseError: Error { case invalid }\nfunc parse(_ s: String) throws -> Int {\n    guard let n = Int(s) else { throw ParseError.invalid }\n    return n\n}\nlet n = try? parse(\"42\")\n```"
+      "description": "Declare that a function can fail and make callers explicitly handle or propagate the error.\n\n```swift\nenum ParseError: Error { case invalid }\nfunc parse(_ s: String) throws -> Int {\n    guard let n = Int(s) else { throw ParseError.invalid }\n    return n\n}\nlet n = try? parse(\"42\")\n```"
     },
     {
       "id": "swift-defer",
@@ -211,7 +211,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "```swift\nfunc work() {\n    print(\"start\")\n    defer { print(\"cleanup\") }\n    print(\"work\")\n}\n```"
+      "description": "Register cleanup that executes when the current scope exits, including early returns and thrown errors.\n\n```swift\nfunc work() {\n    print(\"start\")\n    defer { print(\"cleanup\") }\n    print(\"work\")\n}\n```"
     },
     {
       "id": "swift-property-wrapper",
@@ -220,7 +220,7 @@
       "scope": "Swift",
       "category": "Language",
       "aliases": [],
-      "description": "```swift\n@propertyWrapper struct NonNegative {\n    private var value = 0\n    var wrappedValue: Int {\n        get { value }\n        set { value = max(0, newValue) }\n    }\n}\nstruct Model { @NonNegative var count: Int }\n```"
+      "description": "Encapsulate reusable property storage or access behavior behind an annotation applied to a declaration.\n\n```swift\n@propertyWrapper struct NonNegative {\n    private var value = 0\n    var wrappedValue: Int {\n        get { value }\n        set { value = max(0, newValue) }\n    }\n}\nstruct Model { @NonNegative var count: Int }\n```"
     },
     {
       "id": "swift-weak-reference",
@@ -243,7 +243,7 @@
       "scope": "Swift",
       "category": "Memory and concurrency",
       "aliases": [],
-      "description": "```swift\nfunc load(_ url: URL) async throws -> Data {\n    let (data, _) = try await URLSession.shared.data(from: url)\n    return data\n}\n```"
+      "description": "Suspend an asynchronous function while waiting for a result without blocking a thread for the entire wait.\n\n```swift\nfunc load(_ url: URL) async throws -> Data {\n    let (data, _) = try await URLSession.shared.data(from: url)\n    return data\n}\n```"
     },
     {
       "id": "swift-async-let",
@@ -252,7 +252,7 @@
       "scope": "Swift",
       "category": "Memory and concurrency",
       "aliases": [],
-      "description": "```swift\nasync let a = load(urlA)\nasync let b = load(urlB)\nlet pair = try await (a, b)\n```"
+      "description": "Start independent child tasks concurrently and await their results within the enclosing structured-concurrency scope.\n\n```swift\nasync let a = load(urlA)\nasync let b = load(urlB)\nlet pair = try await (a, b)\n```"
     },
     {
       "id": "swift-actor",
@@ -276,7 +276,7 @@
       "scope": "Swift",
       "category": "Memory and concurrency",
       "aliases": [],
-      "description": "```swift\nlet results = await withTaskGroup(of: Int.self) { group in\n    for n in 1...3 { group.addTask { n * n } }\n    var result = [Int]()\n    for await value in group { result.append(value) }\n    return result\n}\n```"
+      "description": "Create a dynamic collection of child tasks and gather their results while keeping their lifetimes tied to the parent scope.\n\n```swift\nlet results = await withTaskGroup(of: Int.self) { group in\n    for n in 1...3 { group.addTask { n * n } }\n    var result = [Int]()\n    for await value in group { result.append(value) }\n    return result\n}\n```"
     },
     {
       "id": "swift-mainactor",
@@ -287,7 +287,7 @@
       "aliases": [
         "@MainActor"
       ],
-      "description": "```swift\n@MainActor final class ViewModel {\n    var status = \"idle\"\n    func update() { status = \"ready\" }\n}\n```",
+      "description": "Isolate declarations to the main actor, commonly to ensure UI-related state is accessed through the appropriate execution context.\n\n```swift\n@MainActor final class ViewModel {\n    var status = \"idle\"\n    func update() { status = \"ready\" }\n}\n```",
       "related_ids": [
         "swift-actor",
         "swift-sendable",
@@ -302,7 +302,7 @@
       "scope": "Swift",
       "category": "Memory and concurrency",
       "aliases": [],
-      "description": "```swift\nstruct Job: Sendable { let id: Int; let input: String }\n```",
+      "description": "Express that values can cross concurrency isolation boundaries safely under Swift's concurrency rules.\n\n```swift\nstruct Job: Sendable { let id: Int; let input: String }\n```",
       "related_ids": [
         "swift-actor",
         "swift-mainactor",
@@ -317,7 +317,7 @@
       "scope": "Swift",
       "category": "Memory and concurrency",
       "aliases": [],
-      "description": "```swift\nfunc process() async throws {\n    for _ in 0..<10 {\n        try Task.checkCancellation()\n        // Work on one chunk\n    }\n}\n```"
+      "description": "Cooperatively detect cancellation during work and stop or clean up rather than assuming cancellation forcibly terminates a task.\n\n```swift\nfunc process() async throws {\n    for _ in 0..<10 {\n        try Task.checkCancellation()\n        // Work on one chunk\n    }\n}\n```"
     },
     {
       "id": "swift-codable",
@@ -326,7 +326,7 @@
       "scope": "Swift",
       "category": "Platform patterns",
       "aliases": [],
-      "description": "```swift\nstruct User: Codable { let id: Int; let name: String }\nlet data = try JSONEncoder().encode(User(id: 1, name: \"Ada\"))\nlet user = try JSONDecoder().decode(User.self, from: data)\n```"
+      "description": "Convert typed Swift values to and from external representations such as JSON with encoders and decoders.\n\n```swift\nstruct User: Codable { let id: Int; let name: String }\nlet data = try JSONEncoder().encode(User(id: 1, name: \"Ada\"))\nlet user = try JSONDecoder().decode(User.self, from: data)\n```"
     },
     {
       "id": "swift-swiftui-state",
@@ -337,7 +337,7 @@
       "aliases": [
         "@State"
       ],
-      "description": "```swift\nimport SwiftUI\nstruct CounterView: View {\n    @State private var count = 0\n    var body: some View { Button(\"\\\\(count)\") { count += 1 } }\n}\n```",
+      "description": "Store view-owned mutable state that persists across view recomputation and triggers UI updates when changed.\n\n```swift\nimport SwiftUI\nstruct CounterView: View {\n    @State private var count = 0\n    var body: some View { Button(\"\\\\(count)\") { count += 1 } }\n}\n```",
       "related_ids": [
         "swift-swiftui-binding",
         "swift-observation",
@@ -354,7 +354,7 @@
       "aliases": [
         "@Binding"
       ],
-      "description": "```swift\nstruct Editor: View {\n    @Binding var name: String\n    var body: some View { TextField(\"Name\", text: $name) }\n}\n```",
+      "description": "Give a child view read/write access to state owned elsewhere without making a separate independent copy.\n\n```swift\nstruct Editor: View {\n    @Binding var name: String\n    var body: some View { TextField(\"Name\", text: $name) }\n}\n```",
       "related_ids": [
         "swift-swiftui-state",
         "swift-observation",
@@ -371,7 +371,7 @@
       "aliases": [
         "@Observable"
       ],
-      "description": "```swift\n// iOS 17+\nimport Observation\n@Observable final class Model { var count = 0 }\n```",
+      "description": "Track observable model property accesses so SwiftUI can update views that depend on changed properties.\n\n```swift\n// iOS 17+\nimport Observation\n@Observable final class Model { var count = 0 }\n```",
       "related_ids": [
         "swift-swiftui-state",
         "swift-swiftui-binding",
@@ -386,7 +386,7 @@
       "scope": "Swift",
       "category": "Platform patterns",
       "aliases": [],
-      "description": "```swift\n// Package.swift\n// swift-tools-version: 5.9\nimport PackageDescription\nlet package = Package(name: \"Demo\", targets: [.executableTarget(name: \"Demo\")])\n```"
+      "description": "Declare package products, targets and dependencies so Swift Package Manager can build and distribute code.\n\n```swift\n// Package.swift\n// swift-tools-version: 5.9\nimport PackageDescription\nlet package = Package(name: \"Demo\", targets: [.executableTarget(name: \"Demo\")])\n```"
     },
     {
       "id": "swift-swift",

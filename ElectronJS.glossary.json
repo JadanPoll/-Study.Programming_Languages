@@ -9,7 +9,7 @@
       "scope": "ElectronJS",
       "category": "Architecture",
       "aliases": [],
-      "description": "```javascript\nconst { app, BrowserWindow } = require('electron');\napp.whenReady().then(() => {\n  const win = new BrowserWindow({ width: 800, height: 600 });\n  win.loadFile('index.html');\n});\n```"
+      "description": "The desktop application's privileged coordinator owns windows and native APIs; it starts independently of the web page UI.\n\n```javascript\nconst { app, BrowserWindow } = require('electron');\napp.whenReady().then(() => {\n  const win = new BrowserWindow({ width: 800, height: 600 });\n  win.loadFile('index.html');\n});\n```"
     },
     {
       "id": "electronjs-preload-script",
@@ -27,7 +27,7 @@
       "scope": "ElectronJS",
       "category": "Architecture",
       "aliases": [],
-      "description": "```javascript\nconst win = new BrowserWindow({\n  webPreferences: { preload: require('node:path').join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }\n});\nwin.loadFile('index.html');\n```"
+      "description": "Create a native desktop window hosting a web renderer, with explicit settings for how that renderer can reach native capabilities.\n\n```javascript\nconst win = new BrowserWindow({\n  webPreferences: { preload: require('node:path').join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }\n});\nwin.loadFile('index.html');\n```"
     },
     {
       "id": "electronjs-ipc-invoke",
@@ -54,7 +54,7 @@
       "scope": "ElectronJS",
       "category": "Architecture",
       "aliases": [],
-      "description": "```javascript\napp.on('window-all-closed', () => {\n  if (process.platform !== 'darwin') app.quit();\n});\napp.on('activate', () => {\n  if (BrowserWindow.getAllWindows().length === 0) createWindow();\n});\n```"
+      "description": "Handle closing and reopening windows according to platform conventions, especially macOS where an app can remain open without windows.\n\n```javascript\napp.on('window-all-closed', () => {\n  if (process.platform !== 'darwin') app.quit();\n});\napp.on('activate', () => {\n  if (BrowserWindow.getAllWindows().length === 0) createWindow();\n});\n```"
     },
     {
       "id": "electronjs-dialog",
@@ -63,7 +63,7 @@
       "scope": "ElectronJS",
       "category": "Native capabilities",
       "aliases": [],
-      "description": "```javascript\nconst { canceled, filePaths } = await dialog.showOpenDialog(win, { properties: ['openFile'] });\nif (!canceled) console.log(filePaths[0]);\n```"
+      "description": "Use the operating system's file chooser instead of implementing one in HTML; handle cancellation before using the selected paths.\n\n```javascript\nconst { canceled, filePaths } = await dialog.showOpenDialog(win, { properties: ['openFile'] });\nif (!canceled) console.log(filePaths[0]);\n```"
     },
     {
       "id": "electronjs-app-data-path",
@@ -72,7 +72,7 @@
       "scope": "ElectronJS",
       "category": "Native capabilities",
       "aliases": [],
-      "description": "```javascript\nconst file = require('node:path').join(app.getPath('userData'), 'settings.json');\n```"
+      "description": "Locate the per-user directory intended for persistent application settings rather than writing beside the executable.\n\n```javascript\nconst file = require('node:path').join(app.getPath('userData'), 'settings.json');\n```"
     },
     {
       "id": "electronjs-menu",
@@ -81,7 +81,7 @@
       "scope": "ElectronJS",
       "category": "Native capabilities",
       "aliases": [],
-      "description": "```javascript\nMenu.setApplicationMenu(Menu.buildFromTemplate([{ label: 'File', submenu: [{ role: 'quit' }] }]));\n```"
+      "description": "Build the native application menu using declarative items and operating-system-aware roles.\n\n```javascript\nMenu.setApplicationMenu(Menu.buildFromTemplate([{ label: 'File', submenu: [{ role: 'quit' }] }]));\n```"
     },
     {
       "id": "electronjs-globalshortcut",
@@ -90,7 +90,7 @@
       "scope": "ElectronJS",
       "category": "Native capabilities",
       "aliases": [],
-      "description": "```javascript\napp.whenReady().then(() => globalShortcut.register('CommandOrControl+Shift+K', () => console.log('pressed')));\napp.on('will-quit', () => globalShortcut.unregisterAll());\n```"
+      "description": "Register an operating-system-wide keyboard shortcut that can work while the app lacks focus; unregister it when quitting.\n\n```javascript\napp.whenReady().then(() => globalShortcut.register('CommandOrControl+Shift+K', () => console.log('pressed')));\napp.on('will-quit', () => globalShortcut.unregisterAll());\n```"
     },
     {
       "id": "electronjs-shell",
@@ -99,7 +99,7 @@
       "scope": "ElectronJS",
       "category": "Native capabilities",
       "aliases": [],
-      "description": "```javascript\nawait shell.openExternal('https://example.com');\n```"
+      "description": "Delegate opening a trusted external URL to the operating system's default handler.\n\n```javascript\nawait shell.openExternal('https://example.com');\n```"
     },
     {
       "id": "electronjs-clipboard",
@@ -108,7 +108,7 @@
       "scope": "ElectronJS",
       "category": "Native capabilities",
       "aliases": [],
-      "description": "```javascript\nclipboard.writeText('hello');\nconsole.log(clipboard.readText());\n```"
+      "description": "Read or write the operating system clipboard through Electron's native API.\n\n```javascript\nclipboard.writeText('hello');\nconsole.log(clipboard.readText());\n```"
     },
     {
       "id": "electronjs-webcontents",
@@ -117,7 +117,7 @@
       "scope": "ElectronJS",
       "category": "Native capabilities",
       "aliases": [],
-      "description": "```javascript\nwin.webContents.on('did-finish-load', () => console.log('ready'));\n```"
+      "description": "Control and observe the web page inside a window, including navigation and load completion.\n\n```javascript\nwin.webContents.on('did-finish-load', () => console.log('ready'));\n```"
     },
     {
       "id": "electronjs-session",
@@ -126,7 +126,7 @@
       "scope": "ElectronJS",
       "category": "Native capabilities",
       "aliases": [],
-      "description": "```javascript\nconst ses = session.fromPartition('persist:workspace');\nconst win = new BrowserWindow({ webPreferences: { session: ses } });\n```"
+      "description": "Choose a browser storage and network context; a persistent partition keeps its cookies and storage across restarts.\n\n```javascript\nconst ses = session.fromPartition('persist:workspace');\nconst win = new BrowserWindow({ webPreferences: { session: ses } });\n```"
     },
     {
       "id": "electronjs-electron",
