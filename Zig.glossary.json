@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "domain": "Software.Zig",
+  "terms": [
+    {
+      "id": "zig-namesake",
+      "label": "Zig",
+      "grade": 1,
+      "scope": "Zig",
+      "category": "Crash course",
+      "aliases": [
+        "ziglang",
+        "Zig programming language"
+      ],
+      "description": "## Zig through a packet decoder\n\nRead the signature first. Where do the bytes live? What can fail? Who owns the result? Paste the blocks in order into packet.zig and run `zig test packet.zig` with Zig 0.15.2.\n\n### 1. Decode a length\n\n```zig\nconst std = @import(\"std\");\n\nfn length(bytes: []const u8) error{Short}!u16 {\n    if (bytes.len < 2) return error.Short;\n    return @as(u16, bytes[0]) | (@as(u16, bytes[1]) << 8);\n}\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| const std | Bind the standard library to a name |\n| []const u8 | Borrow a pointer and length with read-only access to bytes |\n| error{Short}!u16 | Produce an unsigned 16-bit value or report Short |\n| @as(u16, ...) | Widen before shifting so the high byte fits |\n\nBytes 02 01 mean 258 here. Swap them and the answer becomes 513. The protocol chooses byte order independently of the CPU.\n\n### 2. Borrow a payload\n\n```zig\nconst Frame = struct {\n    data: []const u8,\n\n    fn first(self: Frame) ?u8 {\n        return if (self.data.len == 0) null else self.data[0];\n    }\n};\n\nfn parse(bytes: []const u8) !Frame {\n    const n: usize = try length(bytes);\n    if (n > bytes.len - 2) return error.Truncated;\n    return .{ .data = bytes[2..][0..n] };\n}\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| !Frame | Infer the possible errors from the body |\n| try | Unwrap success or return the error to the caller |\n| .{ .data = ... } | Build the expected struct by field name |\n| bytes[2..][0..n] | Skip the header and take exactly n bytes without copying |\n| ?u8 | A byte or null. An empty frame is valid |\n\nWhy is subtracting two safe? Reaching that line proves length already accepted the header. A direct call to first uses method syntax like `frame.first() orelse 0`, which merges empty and zero.\n\n### 3. Change ownership\n\n```zig\ntest \"borrowed versus copied\" {\n    var wire = [_]u8{ 2, 0, 65, 66 };\n    const frame = try parse(&wire);\n    const a = std.testing.allocator;\n    const saved = try a.dupe(u8, frame.data);\n    defer a.free(saved);\n\n    wire[2] = 90;\n    try std.testing.expect(frame.first().? == 90);\n    try std.testing.expect(saved[0] == 65);\n    try std.testing.expectError(error.Short, parse(wire[0..1]));\n    try std.testing.expectError(error.Truncated, parse(wire[0..3]));\n    try std.testing.expect((try parse(&[_]u8{ 0, 0 })).first() == null);\n}\n```\n\n`[_]u8` infers array length. The var array can change through its owner even though the const frame reads through a read-only slice. The copy survives reuse of the receive buffer. `.?` asserts presence here because the test supplied two payload bytes.\n\n`defer` runs on scope exit, including early errors. Use `errdefer` for cleanup only on error when success transfers ownership to the caller.\n\n### 4. Specialize a loop at compile time\n\n```zig\nfn sum(comptime T: type, data: []const u8) T {\n    var total: T = 0;\n    for (data) |byte| total +%= byte;\n    return total;\n}\n\ntest \"width changes the result\" {\n    const pair = [_]u8{ 255, 1 };\n    try std.testing.expect(sum(u8, &pair) == 0);\n    try std.testing.expect(sum(u16, &pair) == 256);\n}\n```\n\nThe caller supplies the accumulator type at compile time. The bytes can still arrive at runtime. The loop captures one byte per iteration. `+%=` explicitly wraps at the chosen width. Ordinary addition assumes overflow will never happen and can trap in safety-checked builds.\n\n### 5. Orient yourself in a repository\n\nStart at build.zig for build steps and build.zig.zon for package metadata. Follow `@import` to modules, `pub fn` to public functions, and `test` blocks to working call sites. At a C boundary, look for `@cImport` for headers, `extern struct` for ABI layout and `export fn` for an exported symbol. A C-compatible struct can contain padding, so decoding a wire format still requires checking offsets and byte order.\n"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Zig Language Reference 0.15.2",
+      "url": "https://ziglang.org/documentation/0.15.2/",
+      "coverage": "Slices, errors, optionals, defer, comptime, tests and C interop"
+    }
+  ]
+}
