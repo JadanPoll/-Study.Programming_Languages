@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "domain": "Software.Make",
+  "terms": [
+    {
+      "id": "make-namesake",
+      "label": "Make",
+      "grade": 1,
+      "scope": "Make",
+      "category": "Crash course",
+      "aliases": [],
+      "description": "## Make through ordinary engineering English\n\nA Makefile describes what must be brought up to date, not a script that blindly runs every command. Assume GNU Make and a C project.\n\n### 1. Start with a rule\n\n```makefile\napp: main.c\n\tcc main.c -o app\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| app: | The file to create or update |\n| main.c | Its prerequisite |\n| tab + cc ... | Recipe executed when necessary |\n\nRun make twice. The first builds app; the second usually does nothing. Touch main.c and predict the next invocation. Recipe indentation is a real tab.\n\n### 2. Separate compilation from linking\n\n```makefile\napp: main.o math.o\n\tcc main.o math.o -o app\nmain.o: main.c math.h\n\tcc -c main.c -o main.o\nmath.o: math.c math.h\n\tcc -c math.c -o math.o\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| app: main.o math.o | Link only after both objects are current |\n| main.o: main.c math.h | Rebuild when source or header changes |\n| -c | Compile without linking |\n\nChanging math.c rebuilds math.o then app, not main.o. Changing math.h rebuilds both. Think of rules as edges in a dependency graph.\n\n### 3. Variables and override\n\n```makefile\nCC = cc\nCFLAGS := -O2 -Wall\nOBJS = main.o math.o\napp: $(OBJS)\n\t$(CC) $(CFLAGS) $(OBJS) -o app\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| CC = cc | Deferred string expansion |\n| := | Expand now |\n| $(OBJS) | Substitute list of object names |\n| make CC=clang | Override ordinary assignment from command line |\n\nVariables contain text, not C-style typed values. ?= assigns only if undefined; += appends. A recursive variable can refer to another variable set later.\n\n### 4. Automatic variables and patterns\n\n```makefile\napp: main.o math.o\n\t$(CC) $^ -o $@\n%.o: %.c\n\t$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| %.o: %.c | Any matching stem maps source to object |\n| $@ | Current target |\n| $< | First prerequisite |\n| $^ | All normal prerequisites without duplicates |\n\nFor math.o, $< is math.c and $@ is math.o. The same recipe describes every source file. Pattern rules do not by themselves discover header dependencies.\n\n### 5. Generate dependency information\n\n```makefile\nSRCS := $(wildcard *.c)\nOBJS := $(SRCS:.c=.o)\nDEPS := $(OBJS:.o=.d)\napp: $(OBJS)\n\t$(CC) $(OBJS) -o $@\n%.o: %.c\n\t$(CC) $(CPPFLAGS) $(CFLAGS) -MMD -MP -c $< -o $@\n-include $(DEPS)\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| wildcard | Discover matching source files |\n| :.c=.o | Replace suffixes |\n| -MMD -MP | Ask GCC or Clang to emit header dependency files |\n| -include | Load generated rules if present |\n\nAssume each source is part of this executable. A changed header now triggers the appropriate rebuilds. Missing .d files are normal on the first build.\n\n### 6. Phony targets and build directories\n\n```makefile\n .PHONY: all clean\nall: app\nclean:\n\trm -f app $(OBJS) $(DEPS)\nbuild:\n\tmkdir -p $@\nbuild/%.o: %.c | build\n\t$(CC) -c $< -o $@\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| .PHONY | Treat names as actions rather than timestamped files |\n| all: app | Aggregate default goal if placed first |\n| clean | Explicitly remove generated artifacts |\n| vertical-bar prerequisite | Require directory existence without rebuilding for its timestamp |\n\nRemove the leading space before .PHONY if copying. Directory timestamps change when files are created; order-only prerequisites avoid unnecessary rebuilds. The build/ rule is an alternative layout, not used by the previous app rule.\n\n### 7. Make expansion versus shell expansion\n\n```makefile\nshow:\n\t@for f in *.c; do echo \"$$f\"; done\nwhere:\n\tcd src && pwd\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| @ | Suppress recipe echo |\n| $$f | Pass $f to the shell |\n| $(NAME) | Make expands before executing |\n| && | Run second shell command only if first succeeds |\n\nSeparate recipe lines normally execute in separate shells, so cd on its own line does not persist. Make conditionals such as ifeq are parsed before recipes run.\n\n### 8. Read a real build\n\n```makefile\nmake -n app\nmake -j4 app\nmake --trace app\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| -n | Preview ordinary recipes |\n| -j4 | Allow four concurrent jobs |\n| --trace | Explain decisions in GNU Make |\n\nParallel execution exposes missing dependencies. Read the target graph before optimizing commands. Inspect a cross-compiled project for CC, CFLAGS, LDFLAGS, generated headers and the final link command.\n\n### Reading and regeneration\n\nRead the English column with the code hidden, reconstruct the expression, then predict the behavior of a meaningful variation. Examples are instructional; not all fragments are standalone programs.\n\n### Study references\n\n- [GNU Make introduction](https://www.chiark.greenend.org.uk/doc/make-doc/make.html/Introduction.html)\n- [GNU Make variable assignment](https://www.gnu.org/software/make/manual/html_node/Setting.html)\n- [GNU Make implicit rules](https://www.chiark.greenend.org.uk/doc/make-doc/make.html/Implicit-Rules.html)"
+    }
+  ],
+  "sources": [
+    {
+      "name": "GNU Make introduction",
+      "url": "https://www.chiark.greenend.org.uk/doc/make-doc/make.html/Introduction.html",
+      "coverage": "Consulted for introductory topic ordering and semantic calibration; original instructional examples."
+    },
+    {
+      "name": "GNU Make variable assignment",
+      "url": "https://www.gnu.org/software/make/manual/html_node/Setting.html",
+      "coverage": "Consulted for introductory topic ordering and semantic calibration; original instructional examples."
+    },
+    {
+      "name": "GNU Make implicit rules",
+      "url": "https://www.chiark.greenend.org.uk/doc/make-doc/make.html/Implicit-Rules.html",
+      "coverage": "Consulted for introductory topic ordering and semantic calibration; original instructional examples."
+    }
+  ]
+}
