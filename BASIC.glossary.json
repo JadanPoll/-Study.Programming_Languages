@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "domain": "Software.BASIC",
+  "terms": [
+    {
+      "id": "basic-namesake",
+      "label": "BASIC",
+      "grade": 1,
+      "scope": "BASIC",
+      "category": "Crash course",
+      "aliases": [
+        "QBasic",
+        "QuickBASIC",
+        "QB64"
+      ],
+      "description": "## BASIC through ordinary engineering English\n\nBASIC has many dialects. Use QBasic syntax for the main example. Join the first three blocks to read three scores and report their average.\n\n### 1. Read a name and reserve storage\n\n```basic\nDIM player AS STRING\nDIM score(1 TO 3) AS INTEGER\nDIM i AS INTEGER\nDIM total AS LONG\nINPUT \"Player\"; player\ntotal = 0\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `DIM` | Declare a variable or array |\n| `1 TO 3` | Use exactly the indices 1, 2 and 3 |\n| `INPUT` | Prompt and store the entered answer |\n\nOlder listings often use name$ for text and i% for integers. A semicolon inside INPUT lets the interpreter append a question mark to the prompt.\n\n### 2. Repeat and decide\n\n```basic\nFOR i = 1 TO 3\n  INPUT \"Score\"; score(i)\n  total = total + score(i)\n  IF score(i) >= 10 THEN PRINT \"Bonus!\"\nNEXT i\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `FOR ... NEXT` | Repeat with both endpoints included |\n| `score(i)` | Select the current slot |\n| `IF ... THEN` | Execute the rest of this line when true |\n\nEnter 8, 10 and 12. Bonus appears twice. The message does not alter the sum.\n\n### 3. Call a reusable routine\n\n```basic\nCALL Report(player, total, 3)\nEND\n\nSUB Report (who AS STRING, points AS LONG, n AS INTEGER)\n  PRINT who; \" averaged \"; points / n\nEND SUB\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `CALL` | Pass values to a named subroutine |\n| `END` | Stop the main program |\n| `PRINT ... ;` | Place output pieces together |\n\nThe average is 10. The QBasic editor can generate DECLARE SUB when saving. A FUNCTION returns a value usable in an expression.\n\n### 4. Decode a line-numbered listing\n\n```basic\n10 LET S = 0\n20 FOR I = 1 TO 3\n30 INPUT X\n40 LET S = S + X\n50 NEXT I\n60 GOSUB 100\n70 END\n100 PRINT S / 3\n110 RETURN\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `GOSUB 100` | Remember the return point and jump to line 100 |\n| `RETURN` | Resume at line 70 |\n\nThis separate classic listing stores only the running sum. GOTO jumps without saving a return point. Start by tracing the line after every GOSUB."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Community QBasic · INPUT",
+      "url": "https://qbasic.com/documentation/INPUT.html",
+      "coverage": "Introductory progression and syntax"
+    },
+    {
+      "name": "Community QBasic · PRINT",
+      "url": "https://qbasic.com/documentation/PRINT.html",
+      "coverage": "Output and spacing"
+    }
+  ]
+}

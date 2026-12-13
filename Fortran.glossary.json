@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "domain": "Software.Fortran",
+  "terms": [
+    {
+      "id": "fortran-namesake",
+      "label": "Fortran",
+      "grade": 1,
+      "scope": "Fortran",
+      "category": "Crash course",
+      "aliases": [
+        "GFortran",
+        "Fortran 90"
+      ],
+      "description": "## Fortran through ordinary engineering English\n\nRead a scientific kernel from its declarations inward. Join the blocks in order in readings.f90 and run `gfortran -std=f2008 -Wall -fcheck=all readings.f90 -o readings && ./readings`.\n\n### 1. Declare the data\n\n```fortran\nprogram readings\n  use iso_fortran_env, only: real64\n  implicit none\n  real(real64) :: x(4), centered(4)\n  integer :: i\n  x = [2.0_real64, 4.0_real64, 6.0_real64, 8.0_real64]\n  print *, x(1), x(2:4:2)\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `implicit none` | Require explicit declarations |\n| `real(real64)` | Choose a 64-bit real kind |\n| `x(2:4:2)` | Visit positions 2 through 4 inclusive in steps of 2 |\n\nExpect 2 followed by 4 and 8. Arrays default to a lower bound of 1. A declaration such as x(0:3) changes that.\n\n### 2. Read a whole array as one expression\n\n```fortran\n  centered = x - mean_of(x)\n  do i = 1, size(x)\n    if (centered(i) > 0) then\n      print *, i, centered(i)\n    end if\n  end do\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `x - mean_of(x)` | Subtract one scalar from every element |\n| `do i = 1, size(x)` | Include the final element |\n| `centered(i)` | Select one result |\n\nThe mean is 5. The loop prints positions 3 and 4 with deviations 1 and 3. Try `count(centered > 0)` when only the number matters.\n\n### 3. Read the procedure contract\n\n```fortran\ncontains\n  pure function mean_of(a) result(m)\n    real(real64), intent(in) :: a(:)\n    real(real64) :: m\n    m = sum(a) / size(a)\n  end function mean_of\nend program readings\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `contains` | Begin internal procedures |\n| `a(:)` | Accept a rank-one array whose extent comes from the caller |\n| `intent(in)` | Treat this argument as input |\n| `result(m)` | Assign the return value to m |\n\nThe caller must supply a nonempty array. For a matrix A(i,j), adjacent i values are consecutive in ordinary contiguous Fortran storage. Look for i in the inner loop.\n\n### 4. Recognize older numerical code\n\n```fortran\n      DO 100 I=1,N\n      Y(I)=A*X(I)+Y(I)\n  100 CONTINUE\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `DO 100` | Loop through the statement labeled 100 |\n| `CONTINUE` | Do nothing at the loop endpoint |\n\nSeparate fixed-form excerpt. Columns 1–5 hold labels and column 6 marks continuation. For independent arrays the operation reads as `Y(1:N) = A*X(1:N) + Y(1:N)`."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Fortran-lang · Quickstart",
+      "url": "https://fortran-lang.org/learn/quickstart/",
+      "coverage": "Introductory progression and syntax"
+    }
+  ]
+}

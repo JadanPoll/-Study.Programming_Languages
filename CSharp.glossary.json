@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "domain": "Software.CSharp",
+  "terms": [
+    {
+      "id": "csharp-namesake",
+      "label": "C#",
+      "grade": 1,
+      "scope": "CSharp",
+      "category": "Crash course",
+      "aliases": [
+        "CSharp",
+        "C Sharp"
+      ],
+      "description": "## C# through ordinary engineering English\n\nCreate a console project with `dotnet new console -n Meter`. Replace Meter/Program.cs with the blocks in order and run `dotnet run --project Meter`. The .csproj describes the build. Top-level statements form the entry point.\n\n### 1. Convert text at the boundary\n\n```csharp\nusing System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing System.Threading.Tasks;\n\nvar readings = new List<int>();\nforeach (var text in new[] { \"8\", \"bad\", \"12\" })\n{\n    if (int.TryParse(text, out var n))\n        readings.Add(n);\n}\nConsole.WriteLine($\"Accepted {readings.Count}\");\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `var` | Infer a static type from the initializer |\n| `List<int>` | Grow a collection of integers |\n| `out var n` | Receive the parsed integer alongside a success flag |\n\nOnly 8 and 12 enter the list. The dollar sign lets braces insert computed values into a string.\n\n### 2. Follow a LINQ pipeline\n\n```csharp\nvar high = readings.Where(x => x >= 10);\nvar snapshot = high.ToList();\nreadings.Add(15);\nConsole.WriteLine(string.Join(\",\", high));\nConsole.WriteLine(string.Join(\",\", snapshot));\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `x => x >= 10` | Keep each value meeting the threshold |\n| `ToList()` | Enumerate now into a separate list |\n\nThe query prints 12,15 and the snapshot prints 12. Find where enumeration happens before deciding which data a query sees.\n\n### 3. Read a nullable result\n\n```csharp\nSensor? found = Find(\"CPU\");\nConsole.WriteLine(found?.Name ?? \"unknown\");\nConsole.WriteLine(Find(\"GPU\")?.Name ?? \"unknown\");\n\nstatic Sensor? Find(string key) =>\n    key == \"CPU\" ? new Sensor(key, 10) : null;\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `Sensor?` | The reference may be null |\n| `?.Name` | Read the property only when present |\n| `??` | Supply a fallback for null |\n\nThe expression-bodied method returns CPU or null. The conditional operator chooses between two branches. The record declaration comes last.\n\n### 4. Follow asynchronous control flow\n\n```csharp\nif (found is Sensor sensor)\n    Console.WriteLine(await ReadAsync(sensor));\n\nstatic async Task<int> ReadAsync(Sensor sensor)\n{\n    await Task.Delay(10);\n    return sensor.Limit + 1;\n}\n\nrecord Sensor(string Name, int Limit);\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `is Sensor sensor` | Bind a non-null match in this branch |\n| `Task<int>` | An operation that can complete with an integer |\n| `await` | Suspend here if needed and retrieve the result when ready |\n| `record` | Define a data type with value-based equality |\n\nThe final line of output is 11. Delay simulates waiting. Async alone promises no additional CPU thread. In larger repositories trace the Task back to the caller that awaits it."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Microsoft Learn · C# interactive tutorials",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/tutorials/",
+      "coverage": "Introductory progression and syntax"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "domain": "Software.OpenGL",
+  "terms": [
+    {
+      "id": "opengl-namesake",
+      "label": "OpenGL",
+      "grade": 1,
+      "scope": "OpenGL",
+      "category": "Crash course",
+      "aliases": [
+        "OpenGL 3.3",
+        "OpenGL core"
+      ],
+      "description": "## OpenGL through ordinary engineering English\n\nTrace one triangle through desktop OpenGL 3.3 core. These are reading excerpts. Assume GLFW created a current context, a loader such as GLAD resolved the functions, and the framebuffer has a viewport. C++ submits work. GLSL describes the GPU stages.\n\n### 1. Put three positions in a buffer\n\n```cpp\nfloat xy[] = {-0.5f,-0.5f, 0.5f,-0.5f, 0.0f,0.5f};\nGLuint vao, vbo;\nglGenVertexArrays(1, &vao);\nglBindVertexArray(vao);\nglGenBuffers(1, &vbo);\nglBindBuffer(GL_ARRAY_BUFFER, vbo);\nglBufferData(GL_ARRAY_BUFFER, sizeof xy, xy, GL_STATIC_DRAW);\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `vao` | Name the object that remembers vertex input configuration |\n| `vbo` | Name the buffer holding raw bytes |\n| `glBufferData` | Allocate storage and copy all six floats |\n\nThe GPU still has no instruction that two consecutive floats form one position. STATIC_DRAW hints at expected reuse.\n\n### 2. Explain the byte layout\n\n```cpp\nglVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE,\n                      2 * sizeof(float), nullptr);\nglEnableVertexAttribArray(0);\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `0, 2` | Attribute slot zero receives two components |\n| `2 * sizeof(float)` | Advance eight bytes per vertex for four-byte floats |\n| `nullptr` | Start at byte offset zero in the bound buffer |\n\nThe VAO remembers the buffer associated with slot zero at pointer setup. If RGB follows each XY pair, the stride becomes five floats and color starts two floats in.\n\n### 3. Read the vertex shader\n\n```glsl\n#version 330 core\nlayout(location = 0) in vec2 xy;\nuniform float shift;\nvoid main() {\n    gl_Position = vec4(xy.x + shift, xy.y, 0.0, 1.0);\n}\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `location = 0` | Connect to the slot configured above |\n| `uniform` | Supply the same value across this draw |\n| `gl_Position` | Emit a homogeneous clip-space position |\n\nWith w equal to one, dividing xyz by w leaves them unchanged. Increasing shift moves all three corners right.\n\n### 4. Read the fragment shader\n\n```glsl\n#version 330 core\nout vec4 color;\nvoid main() {\n    color = vec4(1.0, 0.5, 0.0, 1.0);\n}\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `out vec4` | Send four components to a color output |\n\nRasterization generates fragments inside the triangle. The shader supplies orange. Depth testing and blending can still change what reaches the framebuffer.\n\n### 5. Connect the program to the frame loop\n\n```cpp\nglUseProgram(program);\nGLint loc = glGetUniformLocation(program, \"shift\");\nwhile (!glfwWindowShouldClose(window)) {\n    glClear(GL_COLOR_BUFFER_BIT);\n    glUniform1f(loc, 0.25f);\n    glBindVertexArray(vao);\n    glDrawArrays(GL_TRIANGLES, 0, 3);\n    glfwSwapBuffers(window);\n    glfwPollEvents();\n}\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `program` | Previously compiled and linked shader pair |\n| `glUniform1f` | Set one float in the current program |\n| `0, 3` | Start at vertex zero and consume three vertices |\n| `glfwSwapBuffers` | Present the completed back buffer |\n\nBefore this loop compile each shader with glShaderSource and glCompileShader, attach both with glAttachShader and link with glLinkProgram. Check compile and link status and read their info logs. If the clear color appears but the triangle does not, check slot, stride, program and clip coordinates. glDrawElements instead reads indices to reuse vertices."
+    }
+  ],
+  "sources": [
+    {
+      "name": "LearnOpenGL · Hello Triangle",
+      "url": "https://learnopengl.com/Getting-started/Hello-Triangle",
+      "coverage": "Introductory progression and syntax"
+    }
+  ]
+}

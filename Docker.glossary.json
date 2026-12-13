@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "domain": "Software.Docker",
+  "terms": [
+    {
+      "id": "docker-namesake",
+      "label": "Docker",
+      "grade": 1,
+      "scope": "Docker",
+      "category": "Crash course",
+      "aliases": [
+        "Dockerfile",
+        "Docker Compose"
+      ],
+      "description": "## Docker through ordinary engineering English\n\nRun a site from an image, replace its content, then describe the same service in a repository. Use an empty directory and a running Docker engine.\n\n### 1. Launch and observe\n\n```bash\ndocker run -d --name demo -p 127.0.0.1:8080:80 nginx:alpine\ndocker ps\ncurl http://127.0.0.1:8080\ndocker logs demo\ndocker exec demo ls /usr/share/nginx/html\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `nginx:alpine` | Image name and tag |\n| `-d` | Leave the container running in the background |\n| `8080:80` | Forward host port 8080 to container port 80 |\n| `exec` | Run another process inside the live container |\n\nThe browser uses 8080. Nginx still listens on 80. If startup fails inspect `docker ps -a` and the logs before trying another run.\n\n### 2. Separate files from the container\n\n```bash\ndocker stop demo\ndocker rm demo\necho hello > index.html\ndocker run --rm -p 127.0.0.1:8080:80 -v \"$PWD:/usr/share/nginx/html:ro\" nginx:alpine\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `stop` | End the main process while retaining the container |\n| `rm` | Remove the stopped container and its writable layer |\n| `:ro` | Expose the host directory read-only |\n\nEdit index.html in another terminal and refresh. The bind mount hides the directory originally in the image. Ctrl-C ends this foreground run and --rm cleans up. Named volumes such as `dbdata:/data` let Docker manage persistent storage.\n\n### 3. Package the site\n\n```bash\ncat > Dockerfile <<'END'\nFROM nginx:alpine\nCOPY index.html /usr/share/nginx/html/\nEND\ndocker build -t site:dev .\ndocker run --rm -p 127.0.0.1:8080:80 site:dev\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `FROM` | Start with the web server image |\n| `COPY` | Bake a snapshot of the file into the image |\n| `.` | Send this directory as the build context |\n\nEdit index.html again. This time the running site stays unchanged. Rebuild and recreate to see the update. Stop the foreground run before reusing port 8080.\n\n### 4. Read a Compose project\n\n```bash\ncat > compose.yaml <<'END'\nservices:\n  web:\n    build: .\n    ports: [\"127.0.0.1:8080:80\"]\nEND\ndocker compose up -d --build\ndocker compose logs web\ndocker compose down\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `web` | Service name and hostname on the Compose network |\n| `up --build` | Build and start the declared services |\n| `down` | Remove the project containers and default network |\n\nA second service reaches this one at http://web:80. Its own localhost points back to itself. Named volumes normally survive down."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Docker Learn · Get started with containers",
+      "url": "https://docs.docker.com/get-started/workshop/",
+      "coverage": "Introductory progression and syntax"
+    }
+  ]
+}

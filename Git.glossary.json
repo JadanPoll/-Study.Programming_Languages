@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "domain": "Software.Git",
+  "terms": [
+    {
+      "id": "git-namesake",
+      "label": "Git",
+      "grade": 1,
+      "scope": "Git",
+      "category": "Crash course",
+      "aliases": [],
+      "description": "## Git through ordinary engineering English\n\nFollow a single fix from a shared repository to review. Assume origin is your remote and main is the shared branch. Start in a clean clone.\n\n### 1. Start from a known revision\n\n```bash\ngit status -sb\ngit switch main\ngit pull --ff-only\ngit switch -c fix/units\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `status -sb` | Show the branch and a compact change list |\n| `pull --ff-only` | Fetch and advance only if histories have not diverged |\n| `switch -c` | Create a branch here and switch to it |\n\nIf status shows edits you want to keep, commit them on their own branch or stash them before switching. A branch names a commit. Creating one does not duplicate the project.\n\n### 2. Choose what goes into the snapshot\n\n```bash\ngit diff\ngit add -p -- sensor.py\ngit diff --staged\ngit commit -m \"Convert sample intervals to milliseconds\"\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `diff` | Compare working files with the staging area |\n| `add -p` | Accept or skip individual changes in a tracked file |\n| `diff --staged` | Compare the proposed snapshot with HEAD |\n| `commit` | Record that snapshot locally |\n\nEdit sensor.py first. Stage a fix, then edit the same line again. The two diffs now show different changes. A plain commit includes only the staged version. For a new file use `git add path`.\n\n### 3. Publish and follow review\n\n```bash\ngit push -u origin fix/units\ngit fetch origin\ngit log --oneline origin/main..HEAD\ngit diff origin/main...HEAD\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `-u` | Remember where future pushes go |\n| `fetch` | Refresh remote-tracking branches without editing working files |\n| `A..B` | In log, show commits reachable from B but absent from A |\n| `A...B` | In diff, compare B with the common ancestor |\n\nOpen a pull request on GitHub. Review feedback usually needs another edit, stage, commit and plain `git push`. The existing pull request follows the branch.\n\n### 4. Resolve a competing edit\n\n```bash\ngit fetch origin\ngit merge origin/main\ngit status\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `merge` | Bring shared work into the current feature branch |\n| `status` | Identify files still awaiting resolution |\n\nStart clean. If a conflict occurs, inspect both versions, edit out the markers, run tests, then `git add sensor.py`, `git merge --continue` and push. To abandon an in-progress merge use `git merge --abort`. A successful automatic merge needs no continue step.\n\n### 5. Undo at the right layer\n\n```bash\ngit restore --staged sensor.py\ngit log -p -- sensor.py\ngit reflog\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `restore --staged` | Unstage while keeping local edits |\n| `log -p` | Read patches affecting this file |\n| `reflog` | Find recently visited local commit IDs |\n\nThese are independent tools. To rescue a lost commit use `git branch rescue <sha>`. For a published ordinary commit, `git revert <sha>` records an inverse change. Plain `git restore sensor.py` discards unstaged edits, which the reflog may never have recorded."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Pro Git · Recording changes",
+      "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository",
+      "coverage": "Introductory progression and syntax"
+    },
+    {
+      "name": "Everyday Git",
+      "url": "https://git-scm.com/docs/giteveryday",
+      "coverage": "Working with branches and remotes"
+    }
+  ]
+}

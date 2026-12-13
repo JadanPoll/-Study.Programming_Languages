@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "domain": "Software.PostgreSQL",
+  "terms": [
+    {
+      "id": "postgresql-namesake",
+      "label": "PostgreSQL",
+      "grade": 1,
+      "scope": "PostgreSQL",
+      "category": "Crash course",
+      "aliases": [
+        "Postgres",
+        "psql"
+      ],
+      "description": "## PostgreSQL through ordinary engineering English\n\nOpen an existing sandbox database with `psql -d lab`. Check `\\conninfo` and list tables with `\\dt`. Backslash commands belong to psql. SQL statements end with a semicolon. Keep the same session for these temporary tables.\n\n### 1. Model two kinds of fact\n\n```sql\nCREATE TEMP TABLE sensor(id int PRIMARY KEY, name text NOT NULL);\nCREATE TEMP TABLE sample(\n  sensor_id int REFERENCES sensor(id) NOT NULL,\n  tick int NOT NULL, value int NOT NULL,\n  PRIMARY KEY(sensor_id, tick)\n);\nINSERT INTO sensor VALUES (1,'CPU'), (2,'GPU'), (3,'case');\nINSERT INTO sample VALUES (1,1,60),(1,2,80),(2,1,65);\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `PRIMARY KEY` | Uniquely identify a row |\n| `REFERENCES` | Require an existing sensor |\n| `(sensor_id, tick)` | Two sensors can share a tick |\n\nPredict which fails first if you insert (1,2,90) or (4,2,90) separately. The first duplicates a reading. The second names an unknown sensor.\n\n### 2. Retrieve the hottest reading\n\n```sql\nSELECT sensor_id, value FROM sample\nWHERE value >= 60 ORDER BY value DESC, sensor_id, tick LIMIT 1;\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `WHERE` | Filter individual readings |\n| `ORDER BY` | Rank hottest first with explicit tie breakers |\n| `LIMIT 1` | Return only the leading row |\n\nThe result is sensor 1 at 80. Removing ORDER BY loses the guarantee of which reading wins.\n\n### 3. Keep even silent sensors\n\n```sql\nSELECT s.name, count(r.tick), avg(r.value)\nFROM sensor AS s LEFT JOIN sample AS r ON r.sensor_id = s.id\nGROUP BY s.id, s.name ORDER BY s.id;\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `LEFT JOIN` | Keep every sensor even without a matching reading |\n| `count(r.tick)` | Count non-null ticks |\n| `avg(r.value)` | Average the available values per group |\n\nCPU gives 2 and 70, GPU gives 1 and 65, case gives 0 and NULL. COUNT(*) would count the placeholder row. Put `AND r.value > 70` in ON to keep silent sensors. Putting it in WHERE removes them.\n\n### 4. Rehearse an atomic correction\n\n```sql\nBEGIN;\nINSERT INTO sample VALUES (1,2,82)\nON CONFLICT (sensor_id,tick)\nDO UPDATE SET value = EXCLUDED.value RETURNING *;\nROLLBACK;\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `EXCLUDED.value` | Proposed incoming value |\n| `RETURNING` | Show the affected row immediately |\n| `ROLLBACK` | Undo this transaction |\n\nThe returned row says 82. Rerun the first SELECT and it still says 80. COMMIT would retain the change for this session.\n\n### 5. Read the cost of a lookup\n\n```sql\nEXPLAIN (ANALYZE, BUFFERS)\nSELECT * FROM sample WHERE sensor_id = 1 ORDER BY tick;\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `EXPLAIN` | Show the execution plan |\n| `ANALYZE` | Actually execute and measure this query |\n| `BUFFERS` | Report block activity |\n\nThe composite key already supplies an index ordered by sensor then tick. Scanning three rows may still be cheaper. Compare estimated and actual row counts before adding another index."
+    }
+  ],
+  "sources": [
+    {
+      "name": "PostgreSQL tutorial",
+      "url": "https://www.postgresql.org/docs/current/tutorial.html",
+      "coverage": "Introductory progression and syntax"
+    }
+  ]
+}
