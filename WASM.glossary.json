@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "domain": "Software.WASM",
+  "terms": [
+    {
+      "id": "wasm-namesake",
+      "label": "WebAssembly",
+      "grade": 1,
+      "scope": "WASM",
+      "category": "Crash course",
+      "aliases": [
+        "WASM",
+        "WebAssembly text format",
+        "wat2wasm"
+      ],
+      "description": "## WebAssembly through ordinary engineering English\n\nFollow one sample through the same calculation as Frontier.WASM. The C loop accumulates squares. WAT is a readable spelling of WebAssembly instructions. The browser executes their binary encoding in a .wasm file.\n\n### 1. Start with one step\n\n```wat\n(module\n  (func (export \"step\") (param $sum i32) (param $x i32) (result i32)\n    local.get $sum\n    local.get $x\n    local.get $x\n    i32.mul\n    i32.add))\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `module` | Group declarations into one compilation unit |\n| `export \"step\"` | Let the host call this function by name |\n| `(param $x i32)` | Accept a 32-bit integer named x |\n| `(result i32)` | Leave one integer result |\n\nSave this first block as step.wat. With WABT run `wat2wasm step.wat -o step.wasm`. Reverse the translation with `wasm2wat step.wasm`. Parameter names may become indices 0 and 1.\n\n### 2. Hand-execute step(5, 3)\n\n```wat\nlocal.get 0\nlocal.get 1\nlocal.get 1\ni32.mul\ni32.add\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `local.get 0` | Push the running sum [5] |\n| `local.get 1` | Push x twice across the two reads [5, 3, 3] |\n| `i32.mul` | Pop two operands and push their product [5, 9] |\n| `i32.add` | Combine the two remaining values [14] |\n\nTry swapping the last two instructions. The machine now computes 5 × (3 + 3) = 30. Both programs validate because every operand still has the right type.\n\n### 3. Call the binary from JavaScript\n\n```javascript\nconst response = await fetch(\"./step.wasm\");\nconst bytes = await response.arrayBuffer();\nconst { module: compiled, instance } =\n  await WebAssembly.instantiate(bytes);\nconst { step } = instance.exports;\nconsole.log(step(5, 3));\nconsole.log([2, 3, 4].reduce(step, 0));\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `compiled` | Reusable compiled code |\n| `instance` | A live realization with callable exports |\n| `reduce(step, 0)` | Feed each result into the next call starting at zero |\n\nRun in a browser console on a page served alongside step.wasm. Expect 14 and 29. The intermediate sums are 4, 13 and 29. JavaScript owns the loop here.\n\n### 4. Move the loop boundary\n\n```wat\n(import \"host\" \"read\" (func $read (param i32) (result i32)))\n(import \"host\" \"emit\" (func $emit (param i32 i32)))\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `$read` | Call out to obtain sample i |\n| `$emit` | Send index and running sum back to the host |\n\nThese are declarations inside a different module. In the Frontier.WASM playground, JavaScript calls run(n) once. The compiled C loop calls host.read and host.emit for each sample. Supply those functions at instantiation as `{host: {read, emit}}`. A missing required function prevents linking.\n\n### 5. Read the same results from memory\n\n```javascript\nconst e = instance.exports;\nconst base = e.buffer_ptr();\nconst count = e.buffer_len();\nconst view = new DataView(e.memory.buffer);\nconst totals = Array.from({ length: count },\n  (_, i) => view.getInt32(base + 4 * i, true));\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `buffer_ptr()` | Byte offset of the first sample in linear memory |\n| `4 * i` | Skip i four-byte C integers |\n| `true` | Decode little-endian bytes |\n\nThis excerpt uses the playground instance after run, not the tiny step module. Linear memory holds bytes. The operand stack holds temporary values. Recreate views after memory grows because the old buffer may be detached.\n\n### 6. Predict a change in the playground\n\n```c\ntotal += x * x;\nsamples[count++] = total;\nhost_emit(i, total);\n```\n\n| Code | Ordinary English |\n| --- | --- |\n| `x * x` | Square this input |\n| `count++` | Use the current slot then advance |\n| `host_emit` | Report the same value just written |\n\n[Open Frontier.WASM](https://raw.githack.com/JadanPoll/-Frontier.WASM/refs/heads/main/index.html). Replace x * x with x * 3 and compile again. For hypothetical inputs 2, 3, 4 the trace changes to 6, 15, 27. The final return, last callback and last memory entry should agree for nonempty input."
+    }
+  ],
+  "sources": [
+    {
+      "name": "MDN · Understanding WebAssembly text format",
+      "url": "https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Understanding_the_text_format",
+      "coverage": "Introductory progression and syntax"
+    },
+    {
+      "name": "Frontier.WASM",
+      "url": "https://github.com/JadanPoll/-Frontier.WASM/blob/main/index.html",
+      "coverage": "C loop, host callbacks and memory exports"
+    }
+  ]
+}
